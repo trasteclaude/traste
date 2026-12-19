@@ -613,8 +613,8 @@ function playAlong(box,sg,onDone){
   <div class="strip" id="paS">${seq.map((n,i)=>`<span data-i="${i}">${esc(n)}</span>`).join('')}</div>
   <label class="mute" for="paB">Tempo: <b id="paBv">${st.bpm}</b> pulsos por minuto</label><input type="range" id="paB" min="50" max="140" value="${st.bpm}">
   <div class="seg" data-k="per"><button data-p="4" aria-pressed="${st.per==4}">4 pulsos por acorde</button><button data-p="2" aria-pressed="${st.per==2}">2 pulsos</button><button data-p="8" aria-pressed="${st.per==8}">8 pulsos</button></div>
-  <div class="seg" style="margin-top:8px"><button data-band="1" aria-pressed="${st.band}">Banda de fondo: bajo y percusión</button><button data-click="1" aria-pressed="${st.click}">Clic</button></div>
-  <button class="btn" id="paGo" style="width:100%;margin-top:12px">${st.on?'Parar':'Tocar con guía'}</button>
+  <div class="seg" style="margin-top:8px"><button data-band="1" aria-pressed="${st.band}">Banda de fondo: ${st.band?'encendida':'apagada'}</button><button data-click="1" aria-pressed="${st.click}">Clic</button></div>
+  <button class="btn" id="paGo" style="width:100%;margin-top:12px">${st.on?'Parar':st.band?'Tocar con guía y banda':'Tocar con guía'}</button>
   <p class="mute" style="font-size:14px">Entran 4 pulsos de cuenta y luego cambias cuando cambia el diagrama. La banda sigue los acordes al tempo que elijas. ¿Quieres la canción original? <a href="${yt}" target="_blank" rel="noopener">Búscala en YouTube</a> para escucharla antes; no se puede sincronizar con la guía.</p>`;};
  const go=()=>{const seq=sg.parts[st.part][1].split(' '),cnt=st.per*2;st.on=true;$('paGo').textContent='Parar';busy=true;let lastI=-1;
   metStart({bpm:st.bpm,sub:2,beats:4,lvl:k=>!st.click?-1:k%2?-1:(k%8==6?2:1),cb:k=>{if(!$('paN'))return metStop();
@@ -627,7 +627,7 @@ function playAlong(box,sg,onDone){
    if(st.band)band(style,seq[i],b%8,sg.capo||0)}})};
  box.onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.id=='paGo'){if(st.on){metStop();st.on=false;busy=false;draw()}else go();return}
-  if(t.dataset.band){st.band=!st.band;t.setAttribute('aria-pressed',st.band);return}
+  if(t.dataset.band){st.band=!st.band;t.setAttribute('aria-pressed',st.band);t.textContent=st.band?'Banda de fondo: encendida':'Banda de fondo: apagada';if(!st.on)$('paGo').textContent=st.band?'Tocar con guía y banda':'Tocar con guía';return}
   if(t.dataset.click){st.click=!st.click;t.setAttribute('aria-pressed',st.click);return}
   if(t.dataset.i!=null&&t.closest('[data-k=part]')){st.part=+t.dataset.i;metStop();st.on=false;draw()}
   if(t.dataset.p){st.per=+t.dataset.p;metStop();st.on=false;draw()}};
