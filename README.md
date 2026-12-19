@@ -1,7 +1,7 @@
 # Traste
 
-App para aprender guitarra con púa: lecciones guiadas, canciones con modo de tocar con guía, diccionario de acordes, metrónomo, afinador en directo y comprobación de acordes con el micrófono.
+App para aprender guitarra con púa, hecha con tu proyecto Guitarra: lecciones guiadas, pista de notas con estrellas, ritmos de corrido y bachata con metrónomo, canciones con acordes, guitarra acompañante y requinto, "Conoce el mástil" (encuentra la nota, escalas, requinto paso a paso) y diccionario de acordes.
 
-Todo funciona dentro del navegador: el sonido del micrófono se analiza en el propio teléfono y el progreso se guarda en el dispositivo.
+Todo funciona dentro del navegador y el progreso se guarda en el teléfono.
 
-En el iPhone: abre la página en Safari → Compartir → Añadir a pantalla de inicio.
+En el iPhone: abre la página en Safari → Compartir → Añadir a pantalla de inicio. Las versiones nuevas llegan solas al volver a abrirla.

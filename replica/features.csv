@@ -1,0 +1,17 @@
+id,feature,origen_idea,estado,nota
+F01,Pista de notas con puntuación,Yousician,yes,micrófono o autoevaluación
+F02,Lecciones por unidades,Yousician/Simply Guitar,yes,6 unidades 13 lecciones
+F03,Racha y XP,Yousician,yes,
+F04,Acordes de canciones con capo y transponer,Ultimate Guitar,yes,9 canciones de tu plan
+F05,Meter una canción (buscar/pegar/audio),Ultimate Guitar,yes,buscar necesita Claude
+F06,Guitarra acompañante que suena contigo,Simply Guitar,yes,bachata corrido balada cumbia
+F07,Requinto generado por canción,propio,yes,
+F08,Ritmos de corrido y bachata con metrónomo,propio,yes,10 ejercicios
+F09,Mástil con notas por dedo,LiteJam,yes,en pantalla
+F15,Juego Encuentra la nota,LiteJam (entrenador),yes,3 niveles
+F16,Unidad 7 Conoce el mástil,propio,yes,3 lecciones
+F10,Escalas y modos en el mástil,LiteJam,yes,10 escalas
+F11,Tab convertida en luz guía,LiteJam GlowTab,yes,
+F12,Modo espérame,LiteJam,yes,
+F13,Afinador,todas,no,quitado a petición
+F14,Guitarra física con LEDs,LiteJam,no,hardware
