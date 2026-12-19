@@ -1,5 +1,5 @@
 /* Traste: funciona sin conexión. Primero intenta la red (para recibir versiones nuevas) y si no hay, usa la copia guardada. */
-const C='traste-v7';
+const C='traste-v8';
 const A=['./','./index.html','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
