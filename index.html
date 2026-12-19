@@ -264,6 +264,50 @@ main h2{position:relative}
 .cpcur.good{animation:cpg .5s ease-out}@keyframes cpg{0%{box-shadow:0 0 0 0 rgba(47,106,85,.9)}100%{box-shadow:0 0 0 16px rgba(47,106,85,0)}}
 .cpcur.bad{animation:cpr .5s ease-out}@keyframes cpr{0%{box-shadow:0 0 0 0 rgba(165,64,44,.9)}100%{box-shadow:0 0 0 16px rgba(165,64,44,0)}}
 @media (max-width:560px){.stats span,#micChip{padding:4px 9px;font-size:13px;min-height:32px}.pgn b{font-size:22px}.logo small{display:none}}
+
+/* cifrado americano (siempre en noche) */
+.card.cifra{background:radial-gradient(120% 60% at 50% 0%,#29234f,transparent 70%),#13121d;color:#eef0f7;border:1px solid #2a2840;padding:18px 14px}
+.cfk{text-align:center;letter-spacing:.28em;text-transform:uppercase;font-weight:700;font-size:13px;color:#a5a3c4;margin:18px 0 10px}.cifra .cfk:first-child{margin-top:4px;font-size:15px}
+.cf7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cft{flex-direction:column;gap:0;min-height:86px;background:#1e1d2b;border-radius:14px;box-shadow:inset 0 4px 0 var(--nc),0 6px 18px -10px var(--nc);padding:8px 2px;color:#fff;transition:transform .15s}
+.cft b{font:800 clamp(26px,7vw,40px)/1 Rubik,sans-serif;color:var(--nc)}.cft span{font-size:14px;font-weight:600;margin-top:4px}
+.cft:hover,.cft.on{transform:translateY(-3px)}.cft.on{box-shadow:inset 0 4px 0 var(--nc),0 0 0 2px var(--nc),0 10px 24px -8px var(--nc)}
+.cftr{text-align:center;color:#a5a3c4;font-size:14px;margin:10px auto 0}.cftr b{color:#eef0f7}
+.cf12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.cf12 button{flex-direction:column;gap:0;min-height:54px;padding:4px 0;background:#252433;color:#fff;border-radius:8px;font-size:12px;line-height:1.15}
+.cf12 button b{font-size:15px;color:var(--nc,#fff)}.cf12 button.sh{background:#08080d;border:1px solid #3a3850}.cf12 button.on{outline:2px solid var(--nc,#fff);outline-offset:1px}
+.cfneck{background:#fbfaff;color:#20150e;border-radius:12px;padding:8px;margin-top:12px}.cfneck svg{width:100%;height:auto;display:block}
+.cfsym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
+.cfs{justify-content:flex-start;text-align:left;gap:12px;background:#1e1d2b;color:#eef0f7;border-radius:12px;padding:8px 12px;min-height:58px}
+.cfs b{font:800 24px Rubik,sans-serif;color:#5fd0ff;min-width:2.6em}.cfs span{display:grid;font-weight:600}.cfs small{font-weight:400;color:#a5a3c4;font-size:13px}
+.cfs:not([data-cc]){cursor:default}
+.cfos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cfos button{flex-direction:column;gap:2px;min-height:96px;background:#1e1d2b;color:#eef0f7;border-radius:12px}
+.cfos i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#3b3770;display:grid;place-items:center;font-weight:800;font-size:13px}
+.cfos b{font:800 28px/1 Rubik,sans-serif;color:var(--nc)}.cfos span{font-size:14px;color:#c9c8dc}
+@media (max-width:560px){.cf12{grid-template-columns:repeat(6,minmax(0,1fr))}.cft{min-height:74px;border-radius:11px}.cft span{font-size:12px}}
+/* piel Noche */
+:root[data-skin=noche]{--bg:#0f0e17;--ink:#eef0f7;--soft:#a5a3c4;--card:#1a1926;--line:#2c2a40;--red:#ff5a5f;--teal:#3ddc84;--sun:#ffd23f;--blue:#8b8cff;--amber:#ff9f43;--night:#08080d;--gold:#ffd23f;--paper:#fbfaff;color-scheme:dark}
+:root[data-skin=noche] body{background:radial-gradient(90% 420px at 50% 0%,#26214d,transparent 75%) no-repeat,#0f0e17}
+:root[data-skin=noche] .top{background:linear-gradient(180deg,#1d1a3a,#141327);border-bottom:2px solid #2c2a40;box-shadow:none;color:#eef0f7}
+:root[data-skin=noche] .logo{color:#fff}:root[data-skin=noche] .logo small{color:#a5a3c4}
+:root[data-skin=noche] .stats span,:root[data-skin=noche] #micChip{background:#22203a;border-color:#3a3760;color:#eef0f7}
+:root[data-skin=noche] .stats .rank{background:linear-gradient(90deg,#ff5a5f,#ff9f43,#ffd23f);color:#16121f;border:0}
+:root[data-skin=noche] .tabs{background:rgba(15,14,23,.85)}
+:root[data-skin=noche] .go{background:linear-gradient(180deg,#ff6b70,#e2454b);color:#fff}
+:root[data-skin=noche] .ok{background:linear-gradient(180deg,#46e08e,#27b566);color:#0c1a12}
+:root[data-skin=noche] .tg[aria-pressed=true]{background:#ffd23f;color:#16121f;border-color:#ffd23f}
+:root[data-skin=noche] .card{box-shadow:0 10px 30px -18px #000}
+:root[data-skin=noche] .next,:root[data-skin=noche] .newsong{background:radial-gradient(120% 90% at 80% 0%,#3a2f7a,transparent 60%),#16142a;border-color:#2c2a40;color:#eef0f7}
+:root[data-skin=noche] .week i{background:linear-gradient(180deg,#8b8cff,#5b5cdb)}
+:root[data-skin=noche] .rkbar i{background:linear-gradient(90deg,#ff5a5f,#ff9f43,#ffd23f,#3ddc84,#38bdf8,#8b8cff,#e879f9)}
+:root[data-skin=noche] .rksteps span.on{background:#ffd23f;color:#16121f;border-color:#ffd23f}
+:root[data-skin=noche] .orn{color:#a5a3c4}:root[data-skin=noche] .orn::before,:root[data-skin=noche] .orn::after{background:linear-gradient(90deg,transparent,#3a3760,transparent)}
+:root[data-skin=noche] h1,:root[data-skin=noche] h2,:root[data-skin=noche] h3,:root[data-skin=noche] .logo,:root[data-skin=noche] .rkname,:root[data-skin=noche] .kpis b,:root[data-skin=noche] .pgn b,:root[data-skin=noche] .scard b,:root[data-skin=noche] .cpn b,:root[data-skin=noche] .cph b,:root[data-skin=noche] .dg b,:root[data-skin=noche] .newsong b,:root[data-skin=noche] .gtlive b{font-family:Rubik,system-ui,sans-serif;font-weight:800}
+:root[data-skin=noche] .cpn b{color:#8b8cff}:root[data-skin=noche] .chips span:not(.m){background:#2c2a40}
+#skinBtn{min-height:36px;border-radius:99px;font-size:14px;background:rgba(0,0,0,.3);border:1px solid rgba(216,178,92,.45);color:#f3e6cc}
+:root[data-skin=noche] #skinBtn{background:#22203a;border-color:#3a3760;color:#eef0f7}
+@media (max-width:560px){#skinBtn{padding:4px 9px;font-size:13px;min-height:32px}}
 </style>
 </head>
 <body>
@@ -271,7 +315,7 @@ main h2{position:relative}
  <a class="logo" href="#hoy"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#2a170c" stroke="#d8b25c" stroke-width="1.4"/><circle cx="18" cy="18" r="12.6" fill="none" stroke="#d8b25c" stroke-width="3.2" stroke-dasharray="1.6 1.2"/><circle cx="18" cy="18" r="10.2" fill="none" stroke="#b0482e" stroke-width="1.1"/><circle cx="18" cy="18" r="14.9" fill="none" stroke="#b0482e" stroke-width=".8"/><circle cx="18" cy="18" r="8" fill="#0f0804"/></svg><span>Traste<small>escuela de guitarra</small></span></a>
  <div class="stats">
   <span class="rank" id="sRank">Aprendiz</span>  <span><b id="sRacha">0</b> días seguidos</span><span><b id="sXP">0</b> XP</span><span><b id="sStars">0</b> ★</span>
-  <button type="button" id="micChip" aria-pressed="false">Micrófono apagado</button>
+  <button type="button" id="micChip" aria-pressed="false">Micrófono apagado</button><button type="button" id="skinBtn" aria-label="Cambiar estilo de la app">🎨 Clásica</button>
  </div>
 </div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs">
@@ -1911,10 +1955,34 @@ function mountDraw(host,key){
  draw();
 }
 /* teoría para repasar */
+const NCOL={0:'#ff5a5f',2:'#ff9f43',4:'#ffd23f',5:'#3ddc84',7:'#38bdf8',9:'#8b8cff',11:'#e879f9'};
+const CSYM=[['C','Mayor','C = Do mayor','C'],['m','Menor','Am = La menor','Am'],['7','Séptima','G7 = Sol séptima','G7'],['maj7','Séptima mayor','Cmaj7 = Do maj7','Cmaj7'],['m7','Menor séptima','Am7 = La menor 7','Am7'],['sus4','Suspendido 4','Dsus4 = Re sus 4','Dsus4'],['sus2','Suspendido 2','Asus2 = La sus 2','Asus2'],['add9','Nota 9 añadida','Cadd9 = Do add 9','Cadd9'],['#','Sostenido (+1 traste)','F# = Fa sostenido',null],['♭','Bemol (−1 traste)','B♭ = Si bemol',null],['/','Bajo en otra nota','C/G = Do con bajo Sol',null],['9','Novena','C#m9 = Do# menor 9','C#m9']];
+function cifraHTML(){
+ const nat=[0,2,4,5,7,9,11],flat={1:'D♭',3:'E♭',6:'G♭',8:'A♭',10:'B♭'};
+ return `<div class="card cifra"><p class="cfk">Cifrado americano</p>
+ <div class="cf7">${nat.map(pc=>`<button type="button" class="cft" data-cn="${pc}" style="--nc:${NCOL[pc]}" aria-label="${pcName(pc)}, ${NN[pc]}: tocar y ver en el mástil"><b>${NN[pc]}</b><span>${pcName(pc)}</span></button>`).join('')}</div>
+ <p class="cftr">Truco: <b style="color:#ffd23f">A = La</b> → A B C D E F G = La Si Do Re Mi Fa Sol</p>
+ <p class="cfk">Las 12 notas</p>
+ <div class="cf12">${[0,1,2,3,4,5,6,7,8,9,10,11].map(pc=>`<button type="button" class="${flat[pc]?'sh':''}" data-cn="${pc}"${NCOL[pc]?` style="--nc:${NCOL[pc]}"`:''}><b>${['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][pc]}</b><span>${flat[pc]||pcName(pc)}</span></button>`).join('')}</div>
+ <p class="cftr">Entre E–F y B–C no hay sostenido · cada casilla = 1 traste</p>
+ <div class="cfneck" id="cfNeck" aria-live="polite"><p class="soft" style="margin:0;text-align:center">Toca una nota: la oyes y ves dónde está en el mástil hasta el traste 12.</p></div>
+ <p class="cfk">Qué significa cada símbolo</p>
+ <div class="cfsym">${CSYM.map(([k,t,e,c])=>`<button type="button" class="cfs"${c?` data-cc="${esc(c)}"`:''}${c?'':' tabindex="-1"'}><b>${esc(k)}</b><span>${esc(t)}<small>${esc(e)}${c?' · ▶':''}</small></span></button>`).join('')}</div>
+ <p class="cfk">Cuerdas al aire (1 = la más fina)</p>
+ <div class="cfos">${[6,5,4,3,2,1].map(st=>{const m=OPENM[6-st],pc=m%12;return `<button type="button" data-os="${st}" style="--nc:${NCOL[pc]}"><i>${st}</i><b>${NN[pc]}</b><span>${pcName(pc)}</span></button>`}).join('')}</div>
+ <p class="cftr">Frase para recordarlas: <b>Mi La Re Sol Si Mi</b> → “<b>E</b>l <b>A</b>migo <b>D</b>e <b>G</b>uitarra <b>B</b>aila <b>E</b>ncantado”</p></div>`}
+function cifraNote(pc){ac();if(!AC)return;const t=AC.currentTime+.02;pluck(48+((pc+12-0)%12),t,.45,[]);pluck(60+pc,t+.25,.35,[]);
+ const d=[];for(let st=6;st>=1;st--)for(let f=0;f<=12;f++)if((OPENM[6-st]+f)%12===pc)d.push([st,f,f?1:0,nb2(OPENM[6-st]+f)]);
+ const h=$('#cfNeck');if(h)h.innerHTML=`<p style="margin:0 0 4px;font-weight:700"><span style="color:${NCOL[pc]||'inherit'}">${NN[pc]}</span> = ${pcName(pc)}: ${d.length} sitios hasta el traste 12</p>${neckSVG(d,0,12)}`;
+ document.querySelectorAll('.cifra [data-cn]').forEach(b=>b.classList.toggle('on',+b.dataset.cn===pc))}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cifra button');if(!b)return;
+ if(b.dataset.cn!=null)cifraNote(+b.dataset.cn);
+ else if(b.dataset.cc){ac();if(AC)strum(b.dataset.cc,AC.currentTime+.02,.3,[])}
+ else if(b.dataset.os){ac();if(AC)pluck(OPENM[6-+b.dataset.os],AC.currentTime+.02,.5,[])}});
 function theoryHTML(){
  const lab=(arr)=>arr.map(([s,f])=>[s,f,f?1:0,nb2(mid(s,f))]);
  const AS=[[6,5],[5,0],[5,12],[4,7],[3,2],[2,10],[1,5]];
- return `<div class="teo">
+ return `<div class="teo">${cifraHTML()}
  <div class="card"><h3>1. Las 12 notas</h3><p>Do · Do# · Re · Re# · Mi · Fa · Fa# · Sol · Sol# · La · La# · Si, y vuelve a Do.<br>En cifrado americano: <b>C · C# · D · D# · E · F · F# · G · G# · A · A# · B</b>. Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = B.</p><p> Cada traste sube <b>una nota</b> de la lista. El <b>#</b> (sostenido) es un traste más arriba; el <b>♭</b> (bemol) uno más abajo.</p><p><b>Regla de oro:</b> entre <b>Mi-Fa</b> y <b>Si-Do</b> no hay nota en medio (1 traste). Entre las demás hay un # en medio (2 trastes).</p></div>
  <div class="card"><h3>2. Cuerda 6 y cuerda 5</h3><p>Apréndete estas dos de memoria: son las que dan el nombre a las cejillas.</p><div class="neck">${neckSVG(lab(C6.concat(C5)),0,12)}</div><p class="soft">Cuerda 6: Mi/E 0 · Fa/F 1 · Sol/G 3 · La/A 5 · Si/B 7 · Do/C 8 · Re/D 10 · Mi/E 12. Cuerda 5: La/A 0 · Si/B 2 · Do/C 3 · Re/D 5 · Mi/E 7 · Fa/F 8 · Sol/G 10 · La/A 12.</p><p><b>Usa los puntos del mástil como referencia:</b> en la cuerda 6, punto 3 = Sol (G), punto 5 = La (A), punto 7 = Si (B), punto 9 = Do# (C#), punto 12 = Mi (E). En la cuerda 5: punto 3 = Do (C), 5 = Re (D), 7 = Mi (E), 9 = Fa# (F#), 12 = La (A). Desde el punto, cuenta 1 o 2 trastes.</p></div>
  <div class="card"><h3>3. Encontrar todas las iguales (octavas)</h3><p>Desde la cuerda <b>6 o 5</b>: baja <b>dos cuerdas</b> (hacia la fina) y sube <b>2 trastes</b>. Desde la <b>4 o 3</b>: dos cuerdas y <b>3 trastes</b>, porque la cuerda 2 está afinada distinto. Y el <b>traste 12</b> es la cuerda al aire otra vez. Aquí, todos los La (A):</p><div class="neck">${neckSVG(lab(AS),0,12)}</div></div>
@@ -1999,6 +2067,8 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+function setSkin(k){S.pref=S.pref||{};S.pref.skin=k;document.documentElement.dataset.skin=k;$('#skinBtn').textContent=k==='noche'?'🎨 Noche':'🎨 Clásica';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='noche'?'#141327':'#3a2214'}
+$('#skinBtn').onclick=()=>{setSkin((S.pref&&S.pref.skin)==='noche'?'clasica':'noche');save()};
 $('#micChip').onclick=async()=>{await micToggle();if(location.hash==='#tocar'||location.hash==='#canciones')route()};
 
 /* ============ guardar y arrancar ============ */
@@ -2008,6 +2078,7 @@ function start(d){
  load();
  if(d&&d.S&&d.S.v&&(d.S.t||0)>=(S.t||0))S=Object.assign(S,d.S);
  if(d){if(d.curSong)curSong=d.curSong;if(d.curEx)curEx=d.curEx;if(typeof d.SQ==='string')SQ=d.SQ;if(d.IMP)IMP=Object.assign(IMP,d.IMP);if(d.songTab)songTab=d.songTab;if(d.LN)Object.assign(LN,d.LN,{src:d.LN.src==='glow'?'corr_req':d.LN.src})}
+ setSkin((S.pref&&S.pref.skin)||'clasica');
  route();setSaved('Tu progreso se guarda en este navegador.');connect();connectSample();
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
