@@ -315,7 +315,7 @@ main h2{position:relative}
 <header class="top"><div class="wrap hd">
  <a class="logo" href="#hoy">Traste</a>
  <div class="stats">
-  <span class="rank" id="sRank">Aprendiz</span>  <span><b id="sRacha">0</b> días seguidos</span><span><b id="sXP">0</b> XP</span><span><b id="sStars">0</b> ★</span>
+    <span><b id="sRacha">0</b> días seguidos</span><span><b id="sXP">0</b> XP</span><span><b id="sStars">0</b> ★</span>
   <button type="button" id="micChip" aria-pressed="false">Micrófono apagado</button><button type="button" id="skinBtn" aria-label="Cambiar estilo de la app">🎨 Clásica</button>
  </div>
 </div></header>
@@ -330,7 +330,7 @@ main h2{position:relative}
  <section class="view" id="v-mastil" hidden><h1>Conoce el mástil</h1></section>
 <section class="view" id="v-herramientas" hidden><h1>Acordes y metrónomo</h1></section>
 </main>
-<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft" id="appv">Versión <b>20</b> · 19 dic 2026</p></footer>
+<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft" id="appv">Versión <b>21</b> · 19 dic 2026</p></footer>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Lección"></div>
 
@@ -2068,7 +2068,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=20;let UPDS=false;
+const APPV=21;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
