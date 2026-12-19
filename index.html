@@ -724,7 +724,11 @@ async function gtrDevices(sel){try{const l=(await navigator.mediaDevices.enumera
  sel.innerHTML='<option value="">Entrada automática</option>'+l.map((d,i)=>`<option value="${esc(d.deviceId)}"${d.deviceId===cur?' selected':''}>${esc(d.label||'Entrada '+(i+1))}</option>`).join('')}catch(e){}}
 function renderGtr(host){
  host.innerHTML=`<p class="orn" style="margin-top:0">Tu guitarra</p><h2 style="margin-bottom:4px">Conéctala y te escucho</h2>
- <p class="soft">Une la guitarra al iPhone con un cable USB-C. Si el iPhone la reconoce como entrada de sonido, elígela aquí; si no, uso el micrófono. Tus auriculares siguen en el jack de la guitarra.</p>
+ <details class="note" style="margin:6px 0 10px"><summary><b>Con tu Sonicake QGT-01</b></summary>
+ <p style="margin:6px 0">Su USB-C solo carga la batería: no manda sonido. Así te escucho igual:</p>
+ <ol style="margin:0 0 6px;padding-left:20px"><li><b>Micrófono:</b> deja el iPhone cerca de la boca de la guitarra, a un palmo. Es lo más fácil.</li>
+ <li><b>Oír Traste en tus auriculares:</b> cable del iPhone (adaptador USB-C a 3,5 mm) a la entrada <b>Aux-In</b> de la guitarra. Oyes la banda, el metrónomo y tu guitarra juntos, y yo sigo escuchando por el micrófono.</li>
+ <li><b>Sonido directo, sin ruido:</b> salida de auriculares de la guitarra → interfaz de audio USB-C que tenga salida de auriculares → iPhone. Luego elige esa interfaz aquí abajo.</li></ol></details>
  <div class="row"><button type="button" class="go" id="gtOn">${MIC?'Dejar de escuchar':'Escuchar mi guitarra'}</button><select id="gtIn" aria-label="Entrada de audio"><option value="">Entrada automática</option></select></div>
  <div class="gtlive"><div class="gtmeter" aria-hidden="true"><i id="gtLv"></i></div><div><small class="soft">Nota que oigo</small><b id="gtNote">—</b></div><div><small class="soft">Acorde que oigo</small><b id="gtCh">—</b></div></div>
  <p class="soft" style="margin-top:8px">Prueba: toca la cuerda 6 al aire y debería salir <b>Mi (E)</b>. Si la barra apenas se mueve, sube el volumen de la guitarra.</p>`;
