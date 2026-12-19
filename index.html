@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Traste</title>
-<meta name="claude:search" content="Traste es una app para aprender guitarra con púa: lecciones guiadas paso a paso, biblioteca de canciones con acordes y modo de tocar con guía, diccionario de acordes con diagramas horizontales de colores por dedo, metrónomo, afinador y comprobación de acordes a partir de una grabación. Guarda racha, estrellas y récords de cambios de acorde. Parecida a una escuela de guitarra interactiva o un cancionero con acordes.">
+<meta name="claude:search" content="Traste es una app para aprender guitarra con púa: lecciones guiadas paso a paso, biblioteca de canciones con acordes y modo de tocar con guía, diccionario de acordes con diagramas horizontales de colores por dedo, metrónomo, afinador y comprobación de acordes a partir de una grabación. Guarda racha, estrellas y récords de cambios de acorde, y una lista diaria de ejercicios de mano izquierda sin guitarra. Parecida a una escuela de guitarra interactiva o un cancionero con acordes.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -112,6 +112,12 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);borde
 .strip span.on{background:var(--acc);color:#fff}
 .strip span.past{opacity:.4}
 .sv{font-size:13px;color:var(--mute);margin-top:12px}
+.todo{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}
+.todo .bx{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;font:900 22px Archivo;color:#06220f}
+.todo[aria-pressed=true] .bx{background:var(--ok);border-color:var(--ok)}
+.todo[aria-pressed=true] b{text-decoration:line-through;opacity:.6}
+.todo small{display:block}
+.hg{font:800 15px Archivo;color:var(--mute);margin:14px 0 4px}
 a{color:#ff8fbd}
 ul.tips{padding-left:20px;margin:8px 0}ul.tips li{margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -132,6 +138,8 @@ ul.tips{padding-left:20px;margin:8px 0}ul.tips li{margin:6px 0}
   </div>
   <h2>Sigue donde lo dejaste</h2>
   <div id="nextLes"></div>
+  <h2>Mano izquierda sin guitarra</h2>
+  <div class="card" id="hand"></div>
   <h2>Tu cambio más flojo</h2>
   <div id="weak"></div>
   <h2>Acorde del día</h2>
@@ -450,13 +458,25 @@ async function tunerLive(){
  TL.raf=requestAnimationFrame(loop);
 }
 /* ---------------- progreso ---------------- */
-let S={v:1,t:0,xp:0,done:{},days:{},best:{},checks:0};
+let S={v:1,t:0,xp:0,done:{},days:{},best:{},checks:0,hand:{}};
+const HAND=[
+ ['Elasticidad','Abanico','Abre los dedos al máximo 5 segundos y ciérralos en puño. 10 veces.'],
+ ['Elasticidad','Estiramiento entre dedos','Con la otra mano separa los pares 1-2, 2-3 y 3-4, 15 segundos cada uno. Te da la abertura para 3-4 trastes.'],
+ ['Elasticidad','Muñeca','Brazo estirado: tira suave de los dedos hacia atrás y luego hacia abajo, 20 segundos cada lado.'],
+ ['Fuerza','Pinza con el pulgar','Aprieta cada yema contra el pulgar, 5 segundos por dedo, 3 rondas. Es el gesto del pulgar detrás del mástil.'],
+ ['Fuerza','Pelota blanda o plastilina','Apriétala 10 veces con toda la mano y luego solo con las yemas.'],
+ ['Fuerza','Goma elástica','Goma alrededor de los 5 dedos: ábrelos contra ella 15 veces.'],
+ ['Coordinación','Dedos sobre la mesa','Mano apoyada: levanta un dedo cada vez sin mover los demás. El 3 y el 4 son los que más cuestan.'],
+ ['Coordinación','Araña en la mesa','Toca la mesa 1-2-3-4, luego 4-3-2-1 y luego 1-3-2-4, con el metrónomo lento.'],
+ ['Coordinación','Mano de tren','Mano vuelta hacia ti: toca el pulgar con el 1, 2, 3 y 4, y de vuelta, cada vez más rápido.'],
+ ['Coordinación','Formas en el aire','Forma C, Am o G sobre el antebrazo o la mesa, quita la mano y vuelve a ponerla. La mano memoriza la forma.']
+];
 const LS='traste.v1';
 function loadLocal(){try{const r=JSON.parse(localStorage.getItem(LS)||'null');if(r&&r.v)S=Object.assign(S,r)}catch(e){}}
 let dbDoc=null,dbReady=false,saveT=0;
 function save(){S.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(async()=>{if(dbDoc&&dbReady){try{await dbDoc.set(JSON.parse(JSON.stringify(S)));setSaved('Guardado en tu cuenta')}catch(e){setSaved('Guardado solo en este navegador')}}},800)}
 function setSaved(t){$('saved').textContent=t}
-function addMin(m){const k=today();S.days[k]=Math.round(((S.days[k]||0)+m)*100)/100;save();renderHoy()}
+function addMin(m){const k=today();S.days[k]=Math.max(0,Math.round(((S.days[k]||0)+m)*100)/100);save();renderHoy()}
 function streak(){let k=today(),n=0;if(!(S.days[k]>0))k=addDays(k,-1);while(S.days[k]>0){n++;k=addDays(k,-1)}return n}
 let busy=false;setInterval(()=>{if(document.visibilityState=='visible'&&(M.on||busy))addMin(.5)},30000);
 
@@ -530,7 +550,9 @@ const VIEWS=['hoy','lecciones','canciones','acordes','practica'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';VIEWS.forEach(n=>$('v-'+n).classList.toggle('on',n==v));document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v==v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
-function renderHoy(){
+function renderHand(){const k=today(),d=(S.hand||{})[k]||[];let g='';
+ $('hand').innerHTML=`<div class="row" style="justify-content:space-between"><p class="mute" style="margin:0">Unos 10 minutos. Suave y sin dolor: mejor un poco cada día.</p><b style="font:900 24px Archivo">${d.length}/${HAND.length}</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${d.length/HAND.length*100}%"></i></div>`+HAND.map(([gr,t,x],i)=>{const h=gr!=g?`<p class="hg">${gr}</p>`:'';g=gr;return h+`<button class="todo" data-hand="${i}" aria-pressed="${d.includes(i)}"><span class="bx">${d.includes(i)?'✓':''}</span><span><b>${t}</b><small class="mute">${x}</small></span></button>`}).join('')}
+function renderHoy(){renderHand();
  $('stRacha').textContent=streak();$('stHoy').textContent=Math.round(S.days[today()]||0);
  $('stStars').textContent=Object.values(S.done).reduce((a,b)=>a+b,0);
  const t=today(),D=['L','M','X','J','V','S','D'];let w='';for(let i=6;i>=0;i--){const k=addDays(t,-i),d=new Date(k+'T12:00:00');w+=`<div><i class="${S.days[k]>0?'on':''} ${i==0?'today':''}"></i>${D[(d.getDay()+6)%7]}</div>`}$('week').innerHTML=w;
@@ -684,11 +706,12 @@ $('cSel').onchange=e=>{chk=e.target.value;$('cDiag').innerHTML=chordSVG(shape(ch
 $('mnSel').onchange=e=>{mn=e.target.value;renderPractice()};
 
 /* clics globales */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-song],[data-chord],[data-strum],[data-minute],[data-tone]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-song],[data-chord],[data-strum],[data-minute],[data-tone],[data-hand]');if(!t)return;
  if(t.dataset.open){openLesson(t.dataset.open)}
  else if(t.dataset.song)openSong(t.dataset.song);
  else if(t.dataset.chord)openChord(t.dataset.chord);
  else if(t.dataset.strum)strum(shape(t.dataset.strum));
+ else if(t.dataset.hand){const i=+t.dataset.hand,k=today();S.hand=S.hand||{};const d=S.hand[k]=S.hand[k]||[];const j=d.indexOf(i);if(j<0){d.push(i);addMin(1)}else{d.splice(j,1);addMin(-1)}}
  else if(t.dataset.tone){try{const [s,f]=t.dataset.tone.split(':').map(Number);pluck(OPEN[s]+(f||0))}catch(er){}}
  else if(t.dataset.minute){const p=t.dataset.minute;openSheet('El minuto');$('shBody').innerHTML='<div id="mnS"></div>';const g=(LADDER.find(x=>pk(x[0],x[1])==p)||[])[4]||20;minuteBox($('mnS'),p.split('>'),g)}});
 
@@ -708,7 +731,7 @@ async function connect(){
  dbDoc=db.doc('data/users/'+id+'/traste');
  const tm=setTimeout(()=>setSaved('No se pudo leer tu cuenta: guardado en este navegador.'),10000);
  try{const snap=await dbDoc.get();clearTimeout(tm);
-  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));if(r.v&&(r.t||0)>(S.t||0)){S=Object.assign({v:1,t:0,xp:0,done:{},days:{},best:{},checks:0},r);renderAll()}}
+  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));if(r.v&&(r.t||0)>(S.t||0)){S=Object.assign({v:1,t:0,xp:0,done:{},days:{},best:{},checks:0,hand:{}},r);renderAll()}}
   dbReady=true;if(!snap.exists||(snap.data().t||0)<(S.t||0))save();else setSaved('Guardado en tu cuenta');
  }catch(e){clearTimeout(tm);setSaved('Guardado solo en este navegador')}
 }
