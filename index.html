@@ -170,7 +170,7 @@ footer{padding:10px 0 calc(40px + env(safe-area-inset-bottom));color:var(--soft)
 .acc .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}
 .note{background:#fff4cc;border-radius:10px;padding:8px 12px}
 .gnow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px;align-items:center}
-.teo{display:grid;gap:10px}.neck{overflow-x:auto}.neck svg.wide{min-width:760px}.teo .card{background:var(--bg)}
+.teo{display:grid;gap:10px}.tips2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:10px 0}.tip{background:var(--bg);border:1px solid var(--line)}.tipch{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:6px 0}.tipch .dg b{font-size:17px}.tipw{background:var(--card)}.neck{overflow-x:auto}.neck svg.wide{min-width:760px}.teo .card{background:var(--bg)}
 .drills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}.drills .card{padding:10px}.drills .dg{width:100%}.drl{margin-top:8px}.drl button{flex:1 1 auto;padding:6px 10px;font-size:15px}
 .gnow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}.gbig .dg{width:100%;padding:8px}.gbig .dg svg{max-width:460px}.gmini svg{width:100%;max-width:160px;opacity:.75;margin-top:6px}
 .gnm{font-size:56px;font-weight:800;line-height:1}.gnx{font-size:28px;font-weight:800;color:var(--soft)}
@@ -306,7 +306,7 @@ function fingText(sh){
  if(mute.length)out.push(`<span style="color:#d7263d">× no suenan: ${mute.join(', ')}</span>`);
  return `<div class="fing">${out.join('')}</div>`;
 }
-const dgCard=n=>{const sh=shape(n);return sh?`<button type="button" class="dg" data-ch="${esc(n)}" aria-label="Escuchar ${esc(n)}">${chordSVG(sh)}<b>${esc(n)}</b></button>`:''};
+const dgCard=n=>{const sh=shape(n);return sh?`<button type="button" class="dg" data-ch="${esc(n)}" aria-label="Escuchar ${esc(n)}">${chordSVG(sh)}<b>${esc(n)}</b><small>${esc(chEs(n))}</small></button>`:''};
 function neckSVG(dots,from=0,to=5){
  const W=640,H=196,nx=from===0?58:30,sp=(W-nx-14)/(to-from),sy=s=>24+(6-s)*26,fx=f=>f===0&&from===0?30:nx+(f-from-.5)*sp;
  let o=`<svg viewBox="0 0 ${W} ${H}"${to-from>=8?' class="wide"':''} role="img" aria-label="Mástil, cuerda 6 arriba, cuerda 1 abajo">`;
@@ -315,7 +315,8 @@ function neckSVG(dots,from=0,to=5){
  for(let f=from+1;f<=to;f++){const x=nx+(f-from)*sp;o+=`<line x1="${x}" x2="${x}" y1="12" y2="166" stroke="#b0b0b0" stroke-width="3"/><text x="${x-sp/2}" y="188" text-anchor="middle" font-size="14" fill="#5b636e">${f}</text>`;if([3,5,7,9].includes(f))o+=`<circle cx="${x-sp/2}" cy="89" r="6" fill="#d8c8aa"/>`}
  for(let s=1;s<=6;s++)o+=`<line x1="${from===0?20:nx}" x2="${W-14}" y1="${sy(s)}" y2="${sy(s)}" stroke="#666" stroke-width="${1+(s-1)*.5}"/><text x="4" y="${sy(s)+5}" font-size="13" font-weight="700" fill="#5b636e">${s}</text>`;
  dots.forEach(([s,f,d,l])=>{const x=fx(f),y=sy(s),open=f===0,c=open?'#fff':FC[d]||'#15181d',t=l??(open?'0':d);
-  o+=`<circle cx="${x}" cy="${y}" r="12" fill="${c}" ${open?'stroke="#15181d" stroke-width="2"':''}/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${String(t).length>2?10:13}" font-weight="800" fill="${open?'#15181d':'#fff'}">${esc(t)}</text>`});
+  const two=String(t).includes('|'),[t1,t2]=String(t).split('|');
+  o+=`<circle cx="${x}" cy="${y}" r="${two?13:12}" fill="${c}" ${open?'stroke="#15181d" stroke-width="2"':''}/>`+(two?`<text x="${x}" y="${y-1}" text-anchor="middle" font-size="9" font-weight="800" fill="${open?'#15181d':'#fff'}">${esc(t1)}</text><text x="${x}" y="${y+9}" text-anchor="middle" font-size="8" font-weight="600" fill="${open?'#15181d':'#fff'}">${esc(t2)}</text>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${String(t).length>2?10:13}" font-weight="800" fill="${open?'#15181d':'#fff'}">${esc(t)}</text>`)});
  return o+'</svg>';
 }
 function heroSVG(){
@@ -746,6 +747,165 @@ function mountPlayer(host,ex,onDone){
  return P;
 }
 
+/* ============ teoría del día: 2 tarjetas diarias de un banco de más de 370 ============ */
+const nb=pc=>`${pcName(pc)} (${NN[((pc%12)+12)%12]})`;
+/* nombres bien escritos por letra: en Fm la 3.ª es La♭ (Ab), no Sol# */
+const LET='CDEFGAB',ESL={C:'Do',D:'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'};
+const MAJN=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],MINN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+function spellAt(root,off,semi){const li=LET.indexOf(root[0]),L=LET[(li+off)%7],want=(parse(root).r+semi)%12;let d=((want-PCL[L])%12+12)%12;if(d>6)d-=12;return L+(d===1?'#':d===2?'##':d===-1?'b':d===-2?'bb':'')}
+const esN=n=>ESL[n[0]]+n.slice(1).replace(/b/g,'♭');
+const nbN=n=>`${esN(n)} (${n})`;
+function chEs(n){const [a,bs]=n.split('/'),x=parse(a);if(!x)return n;const q=x.q,rt=a.match(/^[A-G][#b]?/)[0];
+ const k=/dim/.test(q)?' disminuido':/^m7/.test(q)?' menor siete':/^m(?!aj)/.test(q)?' menor':/maj7/.test(q)?' mayor siete':/7/.test(q)?' siete':' mayor';
+ const b=bs&&parse(bs);return esN(rt)+k+(b?' con '+esN(bs.match(/^[A-G][#b]?/)[0])+' en el bajo':'')}
+const TIPCAT={imp:['Tienes que saberlo','#d7263d'],cur:['Curiosidad','#3a5bd9'],par:['Acordes parecidos','#1b998b'],pun:['Punto del mástil','#e09a00'],acn:['Notas del acorde','#6b4fbb'],ton:['Tonalidades','#0f7b8a'],cap:['Capo','#b4531b'],esc:['Escalas','#2f7d32'],con:['Consejo','#5b636e'],int:['Intervalos','#8a3b9c'],cej:['Cejillas','#a11d33']};
+const TIPS_FIXED=[
+ ['imp','Las 7 notas naturales son <b>Do Re Mi Fa Sol La Si</b>. En cifrado americano: <b>C D E F G A B</b>. Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = B.'],
+ ['imp','El cifrado americano empieza en La: <b>A = La</b>. Truco: A-B-C son La-Si-Do, y desde ahí sigues el abecedario.'],
+ ['imp','Afinación estándar de la cuerda 6 a la 1: <b>Mi La Re Sol Si Mi</b> (E A D G B E). Frase para recordarla: “<b>Mi La Re-Sol-Si Mi</b>”.'],
+ ['imp','Una <b>m</b> pequeña después de la letra es menor: <b>Am</b> = La menor. Sin nada es mayor: <b>A</b> = La mayor. Un <b>7</b> es acorde de séptima: <b>A7</b> = La siete.'],
+ ['imp','Un <b>semitono</b> es 1 traste. Un <b>tono</b> son 2 trastes. Toda la música se mide con eso.'],
+ ['imp','Entre <b>Mi-Fa</b> (E-F) y <b>Si-Do</b> (B-C) solo hay 1 traste. Entre las demás notas naturales hay 2 y una nota # en medio.'],
+ ['imp','<b>#</b> (sostenido) sube 1 traste: Do# está un traste después de Do. <b>♭</b> (bemol) baja 1 traste: Si♭ está un traste antes de Si.'],
+ ['imp','Do# y Re♭ son <b>la misma nota</b> con dos nombres (C# = D♭). Igual Re#=Mi♭, Fa#=Sol♭, Sol#=La♭ y La#=Si♭.'],
+ ['imp','Un acorde mayor se construye con la nota 1, 3 y 5 de su escala. Do mayor (C) = <b>Do Mi Sol</b> (C E G).'],
+ ['imp','La diferencia entre mayor y menor es <b>una sola nota</b>: la 3.ª baja 1 traste. C = Do Mi Sol; Cm = Do Mi♭ Sol.'],
+ ['imp','En una tonalidad mayor, los acordes principales son el <b>I, IV y V</b>. En Do (C): C, F y G. Con esos tres se tocan miles de canciones.'],
+ ['imp','El acorde <b>V7</b> (cinco siete) pide volver al I. En La menor es <b>E7</b>: por eso el E7 “empuja” hacia Am en bachatas y corridos.'],
+ ['imp','La <b>relativa menor</b> está 3 trastes por debajo de la mayor y comparte todas sus notas: Do (C) ↔ La menor (Am), Sol (G) ↔ Mi menor (Em).'],
+ ['imp','El <b>compás de 4/4</b> se cuenta “1 2 3 4”. Bachata, balada y cumbia van en 4. El corrido tradicional se siente en 2 (o en 3 en el vals ranchero).'],
+ ['imp','<b>Contar “1 y 2 y 3 y 4 y”</b> divide cada tiempo en dos: los números van con el pie, las “y” son los golpes de en medio. Así se leen los rasgueos.'],
+ ['imp','<b>BPM</b> = pulsos por minuto. 60 BPM es un clic por segundo. Practica lento: la velocidad sale sola cuando el movimiento es limpio.'],
+ ['imp','<b>Tablatura</b>: cada línea es una cuerda y el número es el traste. 0 es al aire. En tu app se escribe <b>cuerda-traste</b>: 3-2 = cuerda 3, traste 2.'],
+ ['imp','<b>Un dedo por traste</b>: en una posición, el dedo 1 va en el primer traste, el 2 en el siguiente, y así. Es la regla para escalas y requintos.'],
+ ['imp','La <b>cejilla</b> es el dedo 1 aplastando varias cuerdas en el mismo traste. Moviendo la forma de E o de Am con cejilla sacas cualquier acorde.'],
+ ['imp','La nota más grave de un acorde (la de la cuerda más gruesa que suena) es el <b>bajo</b>. En bachata y corrido el bajo se toca solo, antes del rasgueo.'],
+ ['imp','Una <b>octava</b> es la misma nota más aguda: 12 trastes más arriba o, en otra cuerda, dos cuerdas más abajo y 2 trastes más (desde la 6 o la 5).'],
+ ['imp','La <b>escala pentatónica</b> tiene 5 notas. La menor es la base de casi todos los requintos: La menor pentatónica = La Do Re Mi Sol (A C D E G).'],
+ ['imp','<b>Ligado ascendente</b> (hammer-on): tocas una nota y golpeas con otro dedo un traste más arriba sin volver a pulsar. <b>Descendente</b> (pull-off): al revés.'],
+ ['imp','Un <b>arpegio</b> son las notas del acorde una por una. La segunda guitarra de bachata arpegia: bajo y luego cuerdas 3, 2, 1.'],
+ ['imp','<b>Palm mute</b> (apagado): apoya el canto de la mano derecha sobre las cuerdas junto al puente. Da el sonido seco del corrido tumbado y la bachata.'],
+ ['imp','<b>Tónica</b> es la nota que da nombre a la tonalidad y donde la canción “descansa”. Si una canción está en Mi menor, suele terminar en Em.'],
+ ['imp','<b>Transportar</b> es subir o bajar todos los acordes la misma distancia. Si subes 2 trastes: Am→Bm, G→A, C→D.'],
+ ['imp','Los grados de una tonalidad mayor dan siempre este patrón: <b>I mayor, ii menor, iii menor, IV mayor, V mayor, vi menor</b>. En C: C Dm Em F G Am.'],
+ ['imp','<b>Cadencia andaluza</b>: Am – G – F – E. El bajo baja La, Sol, Fa, Mi. Sale en bachata, flamenco y rock.'],
+ ['imp','<b>Lectura de acordes con barra</b>: D/F# significa acorde de Re con Fa# en el bajo. La letra después de la barra es la nota más grave.'],
+ ['cur','La afinación estándar va por <b>cuartas</b> (5 trastes) salvo entre la cuerda 3 y la 2, que es una tercera mayor (4 trastes). Por eso esa cuerda “rompe” los patrones.'],
+ ['cur','De la cuerda 6 al aire a la cuerda 1 al aire hay exactamente <b>dos octavas</b>: las dos son Mi (E).'],
+ ['cur','El traste 12 está justo a la <b>mitad de la cuerda</b>. Si acortas la cuerda a la mitad, suena una octava más aguda.'],
+ ['cur','Cada traste acorta la cuerda un <b>5,6 %</b> aproximadamente. Por eso los trastes se van juntando hacia el cuerpo de la guitarra.'],
+ ['cur','La cuerda 5 al aire, La (A), vibra a <b>110 veces por segundo</b> (110 Hz). El La de referencia para afinar instrumentos es 440 Hz, dos octavas más arriba.'],
+ ['cur','La cuerda 6 al aire (Mi grave) vibra a unos <b>82 Hz</b>; la cuerda 1 al aire, a unos 330 Hz.'],
+ ['cur','La guitarra suena <b>una octava más grave</b> de lo que se escribe en el pentagrama. Por eso las partituras de guitarra llevan un 8 debajo de la clave de sol.'],
+ ['cur','Si tocas suavemente una cuerda justo encima del traste 12 sin pisarla, sale un <b>armónico</b>: un sonido como de campana. También pasa en los trastes 7 y 5.'],
+ ['cur','La forma de la guitarra clásica moderna la fijó el constructor español <b>Antonio de Torres</b> en el siglo XIX.'],
+ ['cur','La palabra <b>guitarra</b> viene, a través del árabe y el latín, del griego <b>kithára</b>, un instrumento de cuerda de la antigua Grecia.'],
+ ['cur','<b>Capo</b> viene del italiano <b>capotasto</b>, “cabeza del diapasón”: hace de cejuela nueva más arriba.'],
+ ['cur','La guitarra clásica usa cuerdas de <b>nailon</b>; la acústica de cuerdas de <b>acero</b>. No se deben intercambiar: el acero tensa mucho más el mástil.'],
+ ['cur','La <b>bachata</b> nació en la República Dominicana en los años 60. Al principio se tocaba en barrios y se la llamaba “música de amargue”.'],
+ ['cur','Un grupo de bachata clásico tiene <b>requinto</b> (guitarra principal), <b>segunda</b> (guitarra de ritmo), <b>bajo</b>, <b>bongó</b> y <b>güira</b>.'],
+ ['cur','La <b>güira</b> es un rallador de metal que se raspa con un peine. Es el sonido brillante que marca el ritmo del merengue y la bachata.'],
+ ['cur','El <b>corrido</b> es un canto mexicano que cuenta historias. Se hizo muy popular en la época de la Revolución Mexicana.'],
+ ['cur','El <b>corrido tumbado</b> mezcla el corrido con el hip hop y el trap. Se hizo famoso a finales de los 2010.'],
+ ['cur','En la música norteña y regional se usa el <b>bajo sexto</b>: una guitarra grave de 12 cuerdas agrupadas en 6 pares.'],
+ ['cur','El <b>requinto</b> del trío romántico es una guitarra más pequeña afinada más aguda. Por eso “requinto” también acabó significando la guitarra que hace los adornos.'],
+ ['cur','Las primeras guitarras eléctricas de cuerpo macizo que se vendieron en masa aparecieron a principios de los <b>años 50</b>.'],
+ ['cur','Los <b>callos</b> en las yemas suelen salir tras unas semanas de práctica diaria. Después pisar duele mucho menos.'],
+ ['cur','Los puntos del mástil (traste 3, 5, 7, 9 y doble en el 12) son <b>marcas para orientarse</b>, como los números de una regla.'],
+ ['cur','La <b>cadencia andaluza</b> (Am G F E) viene del flamenco y la usan desde boleros hasta canciones de rock.'],
+ ['cur','En el <b>flamenco</b> el rasgueo se hace abriendo los dedos uno detrás de otro: se llama <b>rasgueado</b>.'],
+ ['cur','Con solo <b>cuatro acordes</b> (I, V, vi, IV) se han escrito cientos de éxitos. En Sol: G, D, Em, C.'],
+ ['con','Antes de tocar, <b>calienta</b> 2 minutos: abre y cierra las manos y haz la araña 1-2-3-4 lenta.'],
+ ['con','Si una cuerda suena apagada en un acorde, <b>arquea más el dedo</b> que está al lado: seguramente la está tocando sin querer.'],
+ ['con','Pisa <b>justo detrás del traste</b> metálico, no en medio de la casilla. Necesitas menos fuerza y suena más limpio.'],
+ ['con','Para cambiar rápido de acorde, mira qué dedo <b>no tiene que moverse</b> y úsalo de ancla.'],
+ ['con','Practica el cambio difícil <b>solo</b> durante 1 minuto: ponlo, quítalo, ponlo. Luego mételo en la canción.'],
+ ['con','La mano derecha <b>nunca para</b> en el rasgueo: en los huecos pasa por encima de las cuerdas sin tocarlas. Así no pierdes el ritmo.'],
+ ['con','Agarra la púa entre el pulgar y el lado del índice, dejando asomar <b>solo la punta</b>.'],
+ ['con','Toca con el <b>metrónomo lento</b> hasta que salga 3 veces seguidas sin fallos. Luego sube 5 BPM.'],
+ ['con','<b>Poco y cada día</b> es mejor que mucho un solo día: 15 minutos diarios cambian tus manos en un mes.'],
+ ['con','Grábate con el móvil. Al escucharte notarás cosas que mientras tocas no oyes.'],
+ ['con','En el requinto, <b>alterna la púa</b> ↓↑ en las notas rápidas. Solo hacia abajo te cansa y suena desigual.'],
+ ['con','Si te duele la muñeca izquierda, <b>baja el codo</b> y acerca el pulgar al centro del mástil por detrás.'],
+ ['con','Di en voz alta el nombre de las notas mientras practicas una escala: Do, Re, Mi… o C, D, E. Así aprendes el mástil sin darte cuenta.'],
+ ['con','Antes de aprender una canción, <b>escúchala contando</b> “1 2 3 4” y fíjate dónde cambia el acorde.'],
+ ['con','Cambia de acorde <b>un poco antes</b> del tiempo 1: suelta la mano en la última “y” del compás.'],
+ ['con','Cambia las cuerdas cada pocos meses si tocas a diario: las viejas suenan apagadas y desafinan.'],
+ ['con','Termina siempre con algo que te salga bien: una canción que te guste. Así vuelves con ganas al día siguiente.'],
+ ['par','<b>E</b> (Mi) y <b>Am</b> (La menor) tienen <b>la misma forma</b>: en Am está una cuerda más abajo (hacia la fina). Cambias moviendo los tres dedos juntos.'],
+ ['par','<b>Am</b> y <b>Dm</b>: el dedo 2 se queda en el traste 2 y solo cambia de la cuerda 4 a la 3.'],
+ ['par','<b>G</b> y <b>D</b>: el dedo 3 se queda en el traste 3, solo baja de la cuerda 1 a la 2.'],
+ ['par','<b>C</b> y <b>Am</b> solo cambian un dedo: el 3 pasa de 5-3 a 3-2. Los dedos 1 y 2 no se mueven.'],
+ ['par','<b>E</b> y <b>E7</b>: quita el dedo 3 de E y ya tienes E7 (Mi siete).'],
+ ['par','<b>Em</b> y <b>E</b>: añade el dedo 1 en 3-1 a Em y se vuelve mayor. Una nota cambia todo el color.'],
+ ['par','<b>Am</b> y <b>A</b>: en Am el dedo 1 está en 2-1; en A los tres dedos se ponen en fila en el traste 2.'],
+ ['par','<b>D</b> y <b>Dm</b>: solo cambia la cuerda 1, de 1-2 (Fa#) a 1-1 (Fa). Por eso Dm suena triste.'],
+ ['par','<b>C</b> y <b>C7</b>: añade el meñique (4) en 3-3 a C y tienes C7.'],
+ ['par','<b>G</b> y <b>G7</b>: la diferencia está en la cuerda 1, que pasa del traste 3 (Sol/G) al traste 1 (Fa/F). Ese Fa es el que hace que G7 pida ir a C.'],
+ ['con','En la bachata, el golpe fuerte del <b>tiempo 4</b> es la seña del estilo. Márcalo más fuerte que los demás.'],
+ ['con','En el corrido, cuenta <b>“bajo-rasgueo, bajo-rasgueo”</b>. El segundo bajo alterna con la raíz para que el ritmo camine.'],
+ ['con','Para el bajeo de corrido, los bajos <b>caminan</b> de un acorde al otro por la escala: de La a Mi pasas por Sol y Fa#.'],
+ ['con','En el requinto, la nota larga del final de cada frase cae en una <b>nota del acorde</b>: así suena resuelto.'],
+ ['con','Si te pierdes en una canción, <b>no pares</b>: sigue rasgueando y vuelve a entrar en el siguiente “1”.'],
+ ['con','Para memorizar el mástil, aprende <b>una cuerda por semana</b>: primero la 6, luego la 5.'],
+ ['con','Las terceras de bachata (dos notas a la vez en las cuerdas 1 y 2) suenan bien porque las dos notas pertenecen a la escala.'],
+ ['con','Toca las escalas también <b>bajando</b>, no solo subiendo: en las canciones las frases bajan tanto como suben.'],
+ ['con','Si una cejilla no suena, gira un poco el dedo 1 hacia el lado del hueso: el lado es más duro que la yema.'],
+ ['con','Afloja la mano entre acordes: apretar de más cansa y desafina las notas hacia arriba.']
+];
+function buildTips(){
+ const T=TIPS_FIXED.map(([c,t])=>({c,t}));
+ /* punto del mástil: cada cuerda en los trastes con punto */
+ for(let s=6;s>=1;s--)[3,5,7,9,12].forEach(f=>{const m=mid(s,f);T.push({c:'pun',t:`En el punto del <b>traste ${f}</b>, la <b>cuerda ${s}</b> es <b>${nb(m)}</b>.${f===12?' Es la misma nota que la cuerda al aire, una octava más aguda.':f===5&&s!==3&&s>1?` Suena igual que la cuerda ${s-1} al aire.`:''}`,d:[[s,f,1,pcName(m)+'|'+NN[m%12]]]})});
+ /* notas naturales en cada cuerda (hasta el 12) */
+ for(let s=6;s>=1;s--)NAT.forEach(pc=>{const fs=[];for(let f=0;f<=12;f++)if(mid(s,f)%12===pc)fs.push(f);T.push({c:'pun',t:`${nb(pc)} en la <b>cuerda ${s}</b>: ${fs.map(f=>f===0?'al aire':'traste '+f).join(' y ')}.${fs.some(f=>[3,5,7,9,12].includes(f))?' Usa el punto del mástil como referencia.':' Cuéntalo desde el punto más cercano.'}`,d:fs.map(f=>[s,f,f?1:0,pcName(pc)+'|'+NN[pc]])})});
+ /* acordes parecidos: dedos en común y notas en común */
+ const ks=Object.keys(CH);
+ for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const a=ks[i],b=ks[j],A=CH[a][1],B=CH[b][1],same=[];
+  A.forEach((p,k)=>{const q=B[k];if(p&&q&&p[0]===q[0]&&p[1]===q[1])same.push(`dedo ${p[1]} en ${6-k}-${p[0]}`)});
+  if(same.length)T.push({c:'par',t:`<b>${a}</b> (${chEs(a)}) y <b>${b}</b> (${chEs(b)}) comparten ${same.length>1?'estos dedos: '+same.join(' y '):'el '+same[0]}. Al cambiar, ${same.length>1?'déjalos':'déjalo'} quieto${same.length>1?'s':''}.`,ch:[a,b]});
+  else{const pa=pcsOf(a),pb=pcsOf(b),cm=pa.filter(x=>pb.includes(x));if(cm.length>=2&&a.split('/')[0]!==b.split('/')[0])T.push({c:'par',t:`<b>${a}</b> y <b>${b}</b> comparten ${cm.length} notas: ${cm.map(nb).join(', ')}. Por eso suenan bien uno detrás del otro.`,ch:[a,b]})}}
+ /* notas de cada acorde mayor y menor, bien escritas */
+ for(let r=0;r<12;r++){[['',MAJN[r],[[0,0],[2,4],[4,7]]],['m',MINN[r],[[0,0],[2,3],[4,7]]]].forEach(([q,rt,iv])=>{const n=rt+q;T.push({c:'acn',t:`<b>${n}</b> (${chEs(n)}) = ${iv.map(([o,k])=>nbN(spellAt(rt,o,k))).join(' + ')}.${q?' La 3.ª está a 3 trastes de la raíz: por eso suena triste.':' La 3.ª está a 4 trastes de la raíz: por eso suena alegre.'}`,ch:[n]})})}
+ /* séptimas */
+ for(let r=0;r<12;r++){const rt=MAJN[r],n=rt+'7',to=spellAt(rt,3,5);T.push({c:'acn',t:`<b>${n}</b> (${chEs(n)}) = ${[[0,0],[2,4],[4,7],[6,10]].map(([o,k])=>nbN(spellAt(rt,o,k))).join(' + ')}. Es el acorde que lleva a <b>${to}</b> o <b>${to}m</b>.`,ch:[n]})}
+ /* tonalidades mayores y relativas */
+ for(let r=0;r<12;r++){const I=MAJN[r],ii=spellAt(I,1,2)+'m',iii=spellAt(I,2,4)+'m',IV=spellAt(I,3,5),V=spellAt(I,4,7),vi=spellAt(I,5,9)+'m',V7vi=spellAt(I,2,4)+'7';
+  T.push({c:'ton',t:`En <b>${nbN(I)} mayor</b> los acordes son: <b>${I}</b> · ${ii} · ${iii} · <b>${IV}</b> · <b>${V}</b> · ${vi}. Los más usados: ${I}, ${IV}, ${V} y ${vi}.`,ch:[I,IV,V,vi]});
+  T.push({c:'ton',t:`<b>${vi}</b> es la relativa menor de <b>${I}</b>: tienen las mismas notas. Una canción en ${vi} usa casi los mismos acordes que una en ${I}, más el <b>${V7vi}</b>.`,ch:[I,vi]})}
+ /* escalas */
+ for(let r=0;r<12;r++){const M=MAJN[r],m=MINN[r],ms=[0,1,2,3,4,5,6].map((o,i)=>spellAt(M,o,[0,2,4,5,7,9,11][i])),ps=[0,2,3,4,6].map((o,i)=>spellAt(m,o,[0,3,5,7,10][i]));
+  T.push({c:'esc',t:`Escala de <b>${nbN(M)} mayor</b>: ${ms.map(esN).join(' ')} (${ms.join(' ')}).`});
+  T.push({c:'esc',t:`Pentatónica de <b>${nbN(m)} menor</b>: ${ps.map(esN).join(' ')} (${ps.join(' ')}). ${(()=>{const f=((r-4)%12+12)%12;return f?`En la cuerda 6 empieza en el traste ${f}.`:'En la cuerda 6 empieza al aire (y en el traste 12).'})()}`})}
+ /* intervalos */
+ const INT=['unísono','segunda menor','segunda mayor','tercera menor','tercera mayor','cuarta justa','tritono','quinta justa','sexta menor','sexta mayor','séptima menor','séptima mayor','octava'];
+ for(let k=1;k<=12;k++)T.push({c:'int',t:`<b>${k} ${k>1?'trastes':'traste'}</b> = ${INT[k]}. Desde La (A) llegas a <b>${nbN(spellAt('A',[0,1,1,2,2,3,3,4,5,5,6,6,7][k],k))}</b>; desde Mi (E), a <b>${nbN(spellAt('E',[0,1,1,2,2,3,3,4,5,5,6,6,7][k],k))}</b>.`});
+ /* cejillas */
+ for(let r=0;r<12;r++)['','m'].forEach(q=>{const n=(q?MINN:MAJN)[r]+q,f6=(r-4+12)%12,f5=(r-9+12)%12;T.push({c:'cej',t:`<b>${n}</b> (${chEs(n)}) con cejilla: forma de E${q} ${f6?'en el traste <b>'+f6+'</b>':'al aire'} (raíz en la cuerda 6), o forma de A${q} ${f5?'en el traste <b>'+f5+'</b>':'al aire'} (raíz en la cuerda 5).`,ch:[n]})});
+ /* V7 de cada tonalidad menor */
+ for(let r=0;r<12;r++){const rt=MINN[r],i=rt+'m',iv=spellAt(rt,3,5)+'m',V7=spellAt(rt,4,7)+'7';T.push({c:'ton',t:`En <b>${nbN(rt)} menor</b> la vuelta típica de bachata y corrido es <b>${i} · ${iv} · ${V7} · ${i}</b>. El ${V7} lleva la nota ${nbN(spellAt(rt,6,11))}, que “empuja” a volver a ${i}.`,ch:[i,iv,V7]})}
+ /* capo */
+ [['G','Sol'],['C','Do'],['D','Re'],['Am','La menor'],['Em','Mi menor']].forEach(([n])=>{for(let c=1;c<=7;c++){const sounds=tp1(n,c);T.push({c:'cap',t:`Con <b>capo en el traste ${c}</b>, la forma de <b>${n}</b> suena <b>${sounds}</b> (${chEs(sounds)}).`,ch:[n]})}});
+ return T;
+}
+let TIPS=null;
+const tipsAll=()=>TIPS||(TIPS=(()=>{const T=buildTips();let x=12345;const rnd=()=>(x=(x*1103515245+12345)%2147483648)/2147483648;for(let i=T.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[T[i],T[j]]=[T[j],T[i]]}
+ /* que los esenciales salgan primero, uno de cada dos días */
+ const imp=T.filter(t=>t.c==='imp'),rest=T.filter(t=>t.c!=='imp'),out=[];while(imp.length||rest.length){if(imp.length)out.push(imp.shift());if(rest.length)out.push(rest.shift());if(rest.length)out.push(rest.shift());if(rest.length)out.push(rest.shift())}return out})());
+function tipCard(t,i){const [cn,cc]=TIPCAT[t.c];return `<div class="card tip"><span class="tag" style="background:${cc}">${cn}</span><p style="margin-top:6px">${t.t}</p>${t.d?(()=>{const fs=t.d.map(x=>x[1]),lo=Math.min(...fs),hi=Math.max(...fs),from=hi-lo>6?0:Math.max(0,lo-2),to=hi-lo>6?12:Math.max(from+5,hi+1);return `<div class="neck">${neckSVG(t.d,from,to)}</div>`})():''}${t.ch?`<div class="tipch">${t.ch.filter(n=>shape(n)).slice(0,4).map(dgCard).join('')}</div>`:''}<small class="soft">Ficha ${i+1} de ${tipsAll().length}</small></div>`}
+let TIPOFF=0;
+function renderTipsWidget(host){const T=tipsAll(),base=(dayNum*2)%T.length,i0=(base+TIPOFF)%T.length,i1=(i0+1)%T.length;
+ host.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Teoría del día</h2><div class="row"><button type="button" class="ghost" id="tipPrev" aria-label="Fichas anteriores">‹</button><button type="button" class="ghost" id="tipNext">Otras 2 ›</button></div></div>
+ <div class="tips2">${tipCard(T[i0],i0)}${tipCard(T[i1],i1)}</div><p class="soft">2 fichas nuevas cada día. Todas están en Mástil → Teoría y juegos → Fichas.</p>`;
+ $('#tipNext').onclick=()=>{TIPOFF+=2;renderTipsWidget(host)};$('#tipPrev').onclick=()=>{TIPOFF-=2;renderTipsWidget(host)};
+}
+function renderTipsList(host,cat,q){const T=tipsAll(),L=T.map((t,i)=>[t,i]).filter(([t])=>(cat==='todas'||t.c===cat)&&(!q||t.t.replace(/<[^>]+>/g,'').toLowerCase().includes(q.toLowerCase())));
+ host.innerHTML=`<div class="row"><label class="row">Tema <select id="tcat"><option value="todas">Todas (${T.length})</option>${Object.entries(TIPCAT).map(([k,v])=>`<option value="${k}"${k===cat?' selected':''}>${v[0]} (${T.filter(t=>t.c===k).length})</option>`).join('')}</select></label><input id="tq" placeholder="Buscar: Am, cejilla, traste 5…" value="${esc(q||'')}" aria-label="Buscar fichas" style="flex:1 1 200px"></div>
+ <p class="soft">${L.length} fichas.</p><div class="tips2">${L.slice(0,40).map(([t,i])=>tipCard(t,i)).join('')}</div>${L.length>40?'<p class="soft">Mostrando 40. Busca o elige un tema para ver otras.</p>':''}`;
+ $('#tcat').onchange=e=>{LN.tcat=e.target.value;renderTipsList(host,LN.tcat,LN.tq||'')};
+ $('#tq').onchange=e=>{LN.tq=e.target.value;renderTipsList(host,LN.tcat||'todas',LN.tq)};
+}
+
 /* ============ vista: Hoy ============ */
 function renderHoy(){
  const nx=nextLesson(),exd=EX[DAILY[dayNum%DAILY.length]];
@@ -762,7 +922,9 @@ function renderHoy(){
   <a class="card" href="#canciones" id="hoySong"><span class="tag" style="background:var(--teal)">Canción en práctica</span><h2>${esc(sg.t)}</h2><p class="soft">${esc(sg.a)}</p><div class="chips">${uniq(seqOf(sg)).map(c=>`<span class="${isMinor(c)?'m':''}">${esc(c)}</span>`).join('')}</div></a>
   <a class="card" href="#mastil"><span class="tag" style="background:var(--teal)">Nuevo</span><h2>Conoce el mástil</h2><p>Encuentra la nota, escalas para el requinto y tus requintos paso a paso, con estrellas y XP.</p></a>
   <a class="card" href="#herramientas"><span class="tag" style="background:var(--blue)">Antes de tocar</span><h2>Acordes</h2><p>Cada acorde con 3 ejercicios: básico, en bachata y en corrido. Y el metrónomo.</p></a>
- </div>`;
+ </div>
+ <section class="card tipw" id="tipW" aria-label="Teoría del día" style="margin-top:14px"></section>`;
+ renderTipsWidget($('#tipW'));
  if(nx)$('#goLesson').onclick=()=>openLesson(nx.u,nx.li);
  $('#daily').onclick=()=>{curEx=exd.id};
  $('#hoySong').onclick=()=>{curSong=sg.id;songTab='guia'};
@@ -1323,7 +1485,7 @@ function lnBase(){
  }else{const ev=lnSeq();ev.forEach(e=>{cells[e.s+'-'+e.f]={d:e.d,on:false,ghost:true,m:mid(e.s,e.f)}})}
  return cells;
 }
-function lnLabel(c,s,f){return LN.lab==='nota'?pcName(c.m):LN.lab==='grado'?GRD[((c.m-(parse(LN.mode==='ac'?LN.ch.split('/')[0]:LN.root)?.r||0))%12+12)%12]:LN.lab==='traste'?String(f):(c.d?String(c.d):'0')}
+function lnLabel(c,s,f){return LN.lab==='nota'?nb2(c.m):LN.lab==='grado'?GRD[((c.m-(parse(LN.mode==='ac'?LN.ch.split('/')[0]:LN.root)?.r||0))%12+12)%12]:LN.lab==='traste'?String(f):(c.d?String(c.d):'0')}
 function lnPaint(hit=[],next=[],bad){
  const B=lnBase(),H=new Set(hit.map(e=>e.s+'-'+e.f)),N=new Map(next.map(e=>[e.s+'-'+e.f,e]));
  $('#lneck').querySelectorAll('.lc').forEach(g=>{const k=g.dataset.k,[s,f]=k.split('-').map(Number);let c=B[k];const nx=N.get(k),hx=hit.find(e=>e.s+'-'+e.f===k);
@@ -1338,7 +1500,7 @@ function lnPaint(hit=[],next=[],bad){
   ci.setAttribute('stroke-dasharray',nx&&!lit?'5 4':'');
   ci.setAttribute('r',lit?16:13);
   if(lit)ci.setAttribute('filter','url(#glw)');else ci.removeAttribute('filter');
-  tx.textContent=lit||c.on||nx||c.ghost||LN.lab!=='dedo'?lnLabel(c,s,f):'';tx.setAttribute('fill',c.d||!(lit||c.on||nx)?'#fff':'#15181d');tx.setAttribute('font-size',tx.textContent.length>2?10:13)});
+  setLab(tx,lit||c.on||nx||c.ghost||LN.lab!=='dedo'?lnLabel(c,s,f):'');tx.setAttribute('fill',c.d||!(lit||c.on||nx)?'#fff':'#15181d');tx.setAttribute('font-size',tx.textContent.length>2?10:13)});
 }
 function lnSrcs(){const o=Object.values(EX).filter(e=>e.ev&&e.ev.some(n=>n.s&&n.f!=null)&&!/^(song|rq|tab)-/.test(e.id)).map(e=>[e.id,e.t]);if(GLOW)o.unshift(['glow',GLOW.t]);o.push(['pegar','Pegar mi tablatura']);return o}
 function lnSeq(){
@@ -1382,10 +1544,12 @@ function gameNeck(host,top,bottom){
  const cells=[...host.querySelectorAll('.lc')];
  const paint=(mk,faint)=>cells.forEach(g=>{const k=g.dataset.k,[s,f]=k.split('-').map(Number),m=mk[k],ci=g.firstChild,tx=g.lastChild;
   ci.removeAttribute('filter');ci.setAttribute('r',13);ci.setAttribute('stroke-dasharray','');
-  if(m){g.style.opacity=1;ci.setAttribute('fill',m.c);ci.setAttribute('stroke','#fff');ci.setAttribute('stroke-width',3);tx.textContent=m.t;tx.setAttribute('fill',m.c==='#ffd23f'?'#15181d':'#fff');tx.setAttribute('font-size',String(m.t).length>2?10:13);if(m.g)ci.setAttribute('filter',`url(#${fid})`)}
+  if(m){g.style.opacity=1;ci.setAttribute('fill',m.c);ci.setAttribute('stroke','#fff');ci.setAttribute('stroke-width',3);setLab(tx,m.t);tx.setAttribute('fill',m.c==='#ffd23f'?'#15181d':'#fff');if(m.g)ci.setAttribute('filter',`url(#${fid})`)}
   else{g.style.opacity=faint(s,f)?.2:0;ci.setAttribute('fill','#8b939e');ci.setAttribute('stroke','none');tx.textContent=''}});
  return {paint,q:host.querySelector('.qzq'),sub:host.querySelector('.qzs'),neck:host.querySelector('.lneck')};
 }
+const setLab=(tx,t)=>{t=String(t);if(t.includes('|')){const [a,b]=t.split('|'),x=tx.getAttribute('x');tx.innerHTML=`<tspan x="${x}" dy="-4" font-size="10">${esc(a)}</tspan><tspan x="${x}" dy="11" font-size="8">${esc(b)}</tspan>`}else{tx.textContent=t;tx.setAttribute('font-size',t.length>2?10:13)}};
+const nb2=m=>pcName(m)+'|'+NN[((m%12)+12)%12];
 const fin3=m=>m===0?3:m<=2?2:1;
 /* 1. adivina la nota */
 function mountQuiz(host,lv,onDone){
@@ -1407,26 +1571,26 @@ function mountQuiz(host,lv,onDone){
   G.sub.querySelector('.qzr').onclick=()=>{q=0;ok=0;cur=null;next()};
  }
  G.neck.onclick=e=>{const g=e.target.closest('.lc');if(!g||busy||q>=TOT)return;const [s,f]=g.dataset.k.split('-').map(Number);if(!inR(s,f))return;ac();const m=mid(s,f);
-  if(s===cur.s&&m%12===cur.pc){busy=true;if(!miss)ok++;if(AC)pluck(m,AC.currentTime+.01,.45);G.paint({[s+'-'+f]:{c:'#1b998b',t:pcName(m),g:1}},inR);q++;setTimeout(next,750)}
-  else{miss++;if(AC)pluck(m,AC.currentTime+.01,.25,null,.15);const mk={[s+'-'+f]:{c:'#d7263d',t:pcName(m)}};
-   if(miss>=2)for(let x=lo;x<=hi;x++)if(mid(cur.s,x)%12===cur.pc)mk[cur.s+'-'+x]={c:'#ffd23f',t:pcName(cur.pc)};
-   G.paint(mk,inR);G.sub.textContent=s!==cur.s?`Esa es la cuerda ${s}; busca en la cuerda ${cur.s}.`:`Ese es ${pcName(m)}. ${miss>=2?'La respuesta está en amarillo.':'Cuenta trastes desde la cuerda al aire.'}`}};
+  if(s===cur.s&&m%12===cur.pc){busy=true;if(!miss)ok++;if(AC)pluck(m,AC.currentTime+.01,.45);G.paint({[s+'-'+f]:{c:'#1b998b',t:nb2(m),g:1}},inR);q++;setTimeout(next,750)}
+  else{miss++;if(AC)pluck(m,AC.currentTime+.01,.25,null,.15);const mk={[s+'-'+f]:{c:'#d7263d',t:nb2(m)}};
+   if(miss>=2)for(let x=lo;x<=hi;x++)if(mid(cur.s,x)%12===cur.pc)mk[cur.s+'-'+x]={c:'#ffd23f',t:nb2(cur.pc)};
+   G.paint(mk,inR);G.sub.textContent=s!==cur.s?`Esa es la cuerda ${s}; busca en la cuerda ${cur.s}.`:`Ese es ${nb(m)}. ${miss>=2?'La respuesta está en amarillo.':'Cuenta trastes desde la cuerda al aire.'}`}};
  next();
 }
 /* 2. todas las notas iguales: todos los Do, todos los Si… */
 function mountAll(host,pick){
  const G=gameNeck(host),inR=(s,f)=>f<=12;let pc,want,found,miss,done;
  function start(){pc=pick==='azar'?NAT[Math.floor(Math.random()*7)]:+pick;want=[];for(let s=1;s<=6;s++)for(let f=0;f<=12;f++)if(mid(s,f)%12===pc)want.push(s+'-'+f);found={};miss=0;done=false;draw()}
- function draw(extra){const mk={};Object.keys(found).forEach(k=>{const [s,f]=k.split('-').map(Number);mk[k]={c:'#1b998b',t:pcName(pc)}});Object.assign(mk,extra||{});G.paint(mk,inR);
-  G.q.innerHTML=`Encuentra <b>todos los ${pcName(pc)}</b> <span class="soft">(${NN[pc]})</span> hasta el traste 12 <br><small class="soft">${Object.keys(found).length} de ${want.length} · ${miss} fallos</small>`}
+ function draw(extra){const mk={};Object.keys(found).forEach(k=>{const [s,f]=k.split('-').map(Number);mk[k]={c:'#1b998b',t:nb2(pc)}});Object.assign(mk,extra||{});G.paint(mk,inR);
+  G.q.innerHTML=`Encuentra <b>todos los ${pcName(pc)}</b> <span class="soft">(todos los ${NN[pc]})</span> hasta el traste 12 <br><small class="soft">${Object.keys(found).length} de ${want.length} · ${miss} fallos</small>`}
  G.sub.innerHTML='Atajo: desde la cuerda 6 o 5, baja dos cuerdas (hacia la fina) y sube 2 trastes: es la misma nota. <button type="button" class="ghost qzv">Ver la solución</button>';
- const sol=()=>{done=true;const mk={};want.forEach(k=>{if(!found[k])mk[k]={c:'#ffd23f',t:pcName(pc)}});draw(mk);G.sub.innerHTML='En amarillo, las que faltaban. <button type="button" class="go qzr">Otra nota</button>';G.sub.querySelector('.qzr').onclick=()=>{rebind();start()}};
+ const sol=()=>{done=true;const mk={};want.forEach(k=>{if(!found[k])mk[k]={c:'#ffd23f',t:nb2(pc)}});draw(mk);G.sub.innerHTML='En amarillo, las que faltaban. <button type="button" class="go qzr">Otra nota</button>';G.sub.querySelector('.qzr').onclick=()=>{rebind();start()}};
  const rebind=()=>{G.sub.innerHTML='Atajo: desde la cuerda 6 o 5, baja dos cuerdas (hacia la fina) y sube 2 trastes: es la misma nota. <button type="button" class="ghost qzv">Ver la solución</button>';G.sub.querySelector('.qzv').onclick=sol};
  rebind();
  G.neck.onclick=e=>{const g=e.target.closest('.lc');if(!g||done)return;const k=g.dataset.k,[s,f]=k.split('-').map(Number);if(f>12)return;ac();const m=mid(s,f);
   if(m%12===pc){if(found[k])return;found[k]=1;if(AC)pluck(m,AC.currentTime+.01,.45);draw();
-   if(Object.keys(found).length===want.length){done=true;const st=fin3(miss),xp=award('all-'+NN[pc],st);G.q.innerHTML=`<span class="stars">${starStr(st)}</span> ¡Encontraste los ${want.length} ${pcName(pc)}! ${miss} fallos · <b>+${xp} XP</b>`;G.sub.innerHTML='<button type="button" class="go qzr">Otra nota</button>';G.sub.querySelector('.qzr').onclick=()=>{rebind();start()}}}
-  else{miss++;if(AC)pluck(m,AC.currentTime+.01,.25,null,.15);draw({[k]:{c:'#d7263d',t:pcName(m)}})}};
+   if(Object.keys(found).length===want.length){done=true;const st=fin3(miss),xp=award('all-'+NN[pc],st);G.q.innerHTML=`<span class="stars">${starStr(st)}</span> ¡Encontraste los ${want.length} ${nb(pc)}! ${miss} fallos · <b>+${xp} XP</b>`;G.sub.innerHTML='<button type="button" class="go qzr">Otra nota</button>';G.sub.querySelector('.qzr').onclick=()=>{rebind();start()}}}
+  else{miss++;if(AC)pluck(m,AC.currentTime+.01,.25,null,.15);draw({[k]:{c:'#d7263d',t:nb2(m)}})}};
  start();
 }
 /* 3. dibuja el patrón de memoria */
@@ -1454,14 +1618,14 @@ function mountDraw(host,key){
 }
 /* teoría para repasar */
 function theoryHTML(){
- const lab=(arr)=>arr.map(([s,f])=>[s,f,f?1:0,pcName(mid(s,f))]);
+ const lab=(arr)=>arr.map(([s,f])=>[s,f,f?1:0,nb2(mid(s,f))]);
  const AS=[[6,5],[5,0],[5,12],[4,7],[3,2],[2,10],[1,5]];
  return `<div class="teo">
- <div class="card"><h3>1. Las 12 notas</h3><p>Do · Do# · Re · Re# · Mi · Fa · Fa# · Sol · Sol# · La · La# · Si, y vuelve a Do. Cada traste sube <b>una nota</b> de la lista. El <b>#</b> (sostenido) es un traste más arriba; el <b>♭</b> (bemol) uno más abajo.</p><p><b>Regla de oro:</b> entre <b>Mi-Fa</b> y <b>Si-Do</b> no hay nota en medio (1 traste). Entre las demás hay un # en medio (2 trastes).</p></div>
- <div class="card"><h3>2. Cuerda 6 y cuerda 5</h3><p>Apréndete estas dos de memoria: son las que dan el nombre a las cejillas.</p><div class="neck">${neckSVG(lab(C6.concat(C5)),0,12)}</div><p class="soft">Cuerda 6: Mi 0 · Fa 1 · Sol 3 · La 5 · Si 7 · Do 8 · Re 10 · Mi 12. Cuerda 5: La 0 · Si 2 · Do 3 · Re 5 · Mi 7 · Fa 8 · Sol 10 · La 12. Usa los puntos del mástil (3, 5, 7, 9, 12) para orientarte.</p></div>
- <div class="card"><h3>3. Encontrar todas las iguales (octavas)</h3><p>Desde la cuerda <b>6 o 5</b>: baja <b>dos cuerdas</b> (hacia la fina) y sube <b>2 trastes</b>. Desde la <b>4 o 3</b>: dos cuerdas y <b>3 trastes</b>, porque la cuerda 2 está afinada distinto. Y el <b>traste 12</b> es la cuerda al aire otra vez. Aquí, todos los La:</p><div class="neck">${neckSVG(lab(AS),0,12)}</div></div>
- <div class="card"><h3>4. El traste 5 es la siguiente cuerda</h3><p>El traste 5 de una cuerda suena igual que la siguiente cuerda al aire (6-5 = La = 5-0). La excepción es la cuerda 3: ahí es el <b>traste 4</b> (3-4 = Si = 2-0). Así pasas de una cuerda a otra sin perderte.</p></div>
- <div class="card"><h3>5. Patrones</h3><p><b>Escala mayor:</b> 2-2-1-2-2-2-1 trastes (Do Re Mi Fa Sol La Si Do). <b>Menor natural:</b> la misma escala empezando en la 6.ª nota (La menor = las notas de Do mayor desde La). <b>Pentatónica menor:</b> la menor sin la 2.ª ni la 6.ª: 5 notas que nunca suenan mal sobre los acordes de la canción. <b>Menor armónica:</b> la menor con la 7.ª subida medio tono (Sol → Sol#): el sabor de la bachata.</p></div>
+ <div class="card"><h3>1. Las 12 notas</h3><p>Do · Do# · Re · Re# · Mi · Fa · Fa# · Sol · Sol# · La · La# · Si, y vuelve a Do.<br>En cifrado americano: <b>C · C# · D · D# · E · F · F# · G · G# · A · A# · B</b>. Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = B.</p><p> Cada traste sube <b>una nota</b> de la lista. El <b>#</b> (sostenido) es un traste más arriba; el <b>♭</b> (bemol) uno más abajo.</p><p><b>Regla de oro:</b> entre <b>Mi-Fa</b> y <b>Si-Do</b> no hay nota en medio (1 traste). Entre las demás hay un # en medio (2 trastes).</p></div>
+ <div class="card"><h3>2. Cuerda 6 y cuerda 5</h3><p>Apréndete estas dos de memoria: son las que dan el nombre a las cejillas.</p><div class="neck">${neckSVG(lab(C6.concat(C5)),0,12)}</div><p class="soft">Cuerda 6: Mi/E 0 · Fa/F 1 · Sol/G 3 · La/A 5 · Si/B 7 · Do/C 8 · Re/D 10 · Mi/E 12. Cuerda 5: La/A 0 · Si/B 2 · Do/C 3 · Re/D 5 · Mi/E 7 · Fa/F 8 · Sol/G 10 · La/A 12.</p><p><b>Usa los puntos del mástil como referencia:</b> en la cuerda 6, punto 3 = Sol (G), punto 5 = La (A), punto 7 = Si (B), punto 9 = Do# (C#), punto 12 = Mi (E). En la cuerda 5: punto 3 = Do (C), 5 = Re (D), 7 = Mi (E), 9 = Fa# (F#), 12 = La (A). Desde el punto, cuenta 1 o 2 trastes.</p></div>
+ <div class="card"><h3>3. Encontrar todas las iguales (octavas)</h3><p>Desde la cuerda <b>6 o 5</b>: baja <b>dos cuerdas</b> (hacia la fina) y sube <b>2 trastes</b>. Desde la <b>4 o 3</b>: dos cuerdas y <b>3 trastes</b>, porque la cuerda 2 está afinada distinto. Y el <b>traste 12</b> es la cuerda al aire otra vez. Aquí, todos los La (A):</p><div class="neck">${neckSVG(lab(AS),0,12)}</div></div>
+ <div class="card"><h3>4. El traste 5 es la siguiente cuerda</h3><p>El traste 5 de una cuerda suena igual que la siguiente cuerda al aire (6-5 = La/A = 5-0). La excepción es la cuerda 3: ahí es el <b>traste 4</b> (3-4 = Si/B = 2-0). Así pasas de una cuerda a otra sin perderte.</p></div>
+ <div class="card"><h3>5. Patrones</h3><p><b>Escala mayor:</b> 2-2-1-2-2-2-1 trastes (Do Re Mi Fa Sol La Si Do = C D E F G A B C). <b>Menor natural:</b> la misma escala empezando en la 6.ª nota (La menor = las notas de Do mayor desde La). <b>Pentatónica menor:</b> la menor sin la 2.ª ni la 6.ª: 5 notas que nunca suenan mal sobre los acordes de la canción. <b>Menor armónica:</b> la menor con la 7.ª subida medio tono (Sol → Sol#): el sabor de la bachata.</p></div>
  </div>`;
 }
 function renderMastil(){
@@ -1470,7 +1634,7 @@ function renderMastil(){
  let ctl='';
  if(LN.mode==='esc')ctl=`<div class="row"><label class="row">Tono <select id="lroot">${NN.map(n=>`<option value="${n}"${n===LN.root?' selected':''}>${esc(ESN[n])} (${n})</option>`).join('')}</select></label>
   <label class="row">Escala <select id="lsc">${Object.entries(SC).map(([k,v])=>`<option value="${k}"${k===LN.sc?' selected':''}>${v[0]}</option>`).join('')}</select></label> <span class="stars" title="Tu mejor resultado">${starStr(S.ex['m-'+LN.root+'-'+LN.sc])}</span></div>
-  <p style="margin:8px 0"><b>${esc(SC[LN.sc][0])} de ${esc(ESN[LN.root])}:</b> ${esc(SC[LN.sc][2])}. El aro blanco es ${esc(ESN[LN.root])}, la nota donde la escala “descansa”.</p>
+  <p style="margin:8px 0"><b>${esc(SC[LN.sc][0])} de ${esc(ESN[LN.root])}:</b> ${esc(SC[LN.sc][2])}. El aro blanco es ${esc(nb(parse(LN.root).r))}, la nota donde la escala “descansa”.</p>
   <div class="row" role="group" aria-label="Posición">${W.map((f,i)=>`<button type="button" class="ghost tg lpos" data-p="${i}" aria-pressed="${LN.pos===i}">${f===0?'Primera posición':'Traste '+f}</button>`).join('')}<button type="button" class="ghost tg lpos" data-p="-1" aria-pressed="${LN.pos<0}">Todo el mástil</button></div>`;
  else if(LN.mode==='ac')ctl=`<div class="row"><label class="row" for="lch">Acorde</label><input id="lch" value="${esc(LN.ch)}" style="width:120px" aria-label="Acorde"><button type="button" class="ok" id="lst">Rasguear</button></div>
   <p class="soft" style="margin:8px 0">En color, la forma que ya conoces, con tus dedos. En gris, las mismas notas por todo el mástil: ahí salen otras formas del acorde y las notas seguras para el requinto.</p>`;
@@ -1481,7 +1645,7 @@ function renderMastil(){
  $('#v-mastil').innerHTML=`<h1>Conoce el mástil</h1>
  <p>Dónde está cada nota, cada escala y cada acorde en tu guitarra, con los colores de tus dedos: <span class="fing" style="display:inline-flex">${[1,2,3,4].map(d=>`<span><i class="dot" style="background:${FC[d]}">${d}</i></span>`).join('')}</span></p>
  <div class="row" role="tablist" aria-label="Qué practicar" style="margin-bottom:12px">${Object.entries(M2).map(([k,t])=>`<button type="button" role="tab" class="ghost tg lmode" data-m="${k}" aria-selected="${LN.mode===k}" aria-pressed="${LN.mode===k}">${t}</button>`).join('')}</div>
- ${LN.mode==='quiz'?`<div class="card"><div class="row" role="group" aria-label="Juego">${Object.entries({teo:'Teoría',nota:'Adivina la nota',todas:'Todas las iguales',dibuja:'Dibuja el patrón'}).map(([k,t])=>`<button type="button" class="ghost tg lgm" data-g="${k}" aria-pressed="${LN.game===k}">${t}</button>`).join('')}</div>
+ ${LN.mode==='quiz'?`<div class="card"><div class="row" role="group" aria-label="Juego">${Object.entries({teo:'Teoría',fichas:'Fichas',nota:'Adivina la nota',todas:'Todas las iguales',dibuja:'Dibuja el patrón'}).map(([k,t])=>`<button type="button" class="ghost tg lgm" data-g="${k}" aria-pressed="${LN.game===k}">${t}</button>`).join('')}</div>
   ${LN.game==='nota'?`<div class="row" role="group" aria-label="Nivel" style="margin-top:10px">${Object.entries(QZ).map(([k,v])=>`<button type="button" class="ghost tg lqz" data-q="${k}" aria-pressed="${LN.qz===k}">${v[0]} <span class="stars">${starStr(S.ex['quiz-'+k])}</span></button>`).join('')}</div><p class="soft" style="margin:8px 0">${esc(QZ[LN.qz][1])}. 10 preguntas; cuentan las que aciertas a la primera.</p>`:''}
   ${LN.game==='todas'?`<div class="row" style="margin-top:10px"><label class="row">Nota <select id="lall"><option value="azar">Al azar</option>${NAT.map(pc=>`<option value="${pc}"${String(pc)===LN.allN?' selected':''}>Todos los ${pcName(pc)} (${NN[pc]})</option>`).join('')}</select></label></div>`:''}
   ${LN.game==='dibuja'?`<div class="row" style="margin-top:10px"><label class="row">Patrón <select id="lpat">${Object.entries(PATS).map(([k,v])=>`<option value="${k}"${k===LN.pat?' selected':''}>${esc(v[0])}</option>`).join('')}</select></label> <span class="stars">${starStr(S.ex['draw-'+LN.pat])}</span></div>`:''}
@@ -1491,7 +1655,7 @@ function renderMastil(){
   <div class="row" style="margin-top:10px">
    ${LN.mode!=='ac'?`<button type="button" class="go" id="lgo">▶ Escuchar y ver</button><button type="button" class="ghost tg" id="lwait" aria-pressed="${LN.wait}">Paso a paso</button>${LN.wait?'<button type="button" class="ok" id="lnext">Siguiente ›</button>':''}
    <label class="row">Velocidad <input type="range" id="lbpm" min="40" max="160" value="${LN.bpm}" aria-label="Pulsos por minuto"> <b id="lbv">${LN.bpm}</b></label>`:''}
-   <label class="row">Ver <select id="llab">${[['dedo','Dedo'],['nota','Nota'],['grado','Grado'],['traste','Traste']].map(([k,t])=>`<option value="${k}"${k===LN.lab?' selected':''}>${t}</option>`).join('')}</select></label>
+   <label class="row">Ver <select id="llab">${[['dedo','Dedo'],['nota','Nota (Do/C)'],['grado','Grado'],['traste','Traste']].map(([k,t])=>`<option value="${k}"${k===LN.lab?' selected':''}>${t}</option>`).join('')}</select></label>
   </div>
   <p id="lprog" class="soft" aria-live="polite" style="min-height:1.5em;margin-top:8px"></p>${how}
  </div>`}`;
@@ -1502,7 +1666,7 @@ function renderMastil(){
   document.querySelectorAll('.lqz').forEach(b=>b.onclick=()=>{LN.qz=b.dataset.q;re()});
   const la=$('#lall');if(la)la.onchange=e=>{LN.allN=e.target.value;re()};
   const lp=$('#lpat');if(lp)lp.onchange=e=>{LN.pat=e.target.value;re()};
-  if(LN.game==='nota')mountQuiz($('#lquiz'),LN.qz);else if(LN.game==='todas')mountAll($('#lquiz'),LN.allN);else if(LN.game==='dibuja')mountDraw($('#lquiz'),PATS[LN.pat]?LN.pat:'pAm5');
+  if(LN.game==='fichas')renderTipsList($('#lquiz'),LN.tcat||'todas',LN.tq||'');else if(LN.game==='nota')mountQuiz($('#lquiz'),LN.qz);else if(LN.game==='todas')mountAll($('#lquiz'),LN.allN);else if(LN.game==='dibuja')mountDraw($('#lquiz'),PATS[LN.pat]?LN.pat:'pAm5');
   return}
  lnPaint();
  document.querySelectorAll('.lpos').forEach(b=>b.onclick=()=>{LN.pos=+b.dataset.p;re()});
