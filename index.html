@@ -1442,8 +1442,8 @@ const drillBtns=n=>`<div class="row drl">${drills(n).map(([id,t])=>`<button type
 document.addEventListener('click',e=>{const b=e.target.closest('[data-drill]');if(!b)return;e.stopPropagation();closeSheet();curEx=b.dataset.drill;if(location.hash==='#tocar')renderTocar();else location.hash='#tocar';setTimeout(()=>$('#exT')?.scrollIntoView({block:'start'}),60)},true);
 
 /* ============ práctica de acordes: 4 acordes, metrónomo, flash y transiciones ============ */
-const CPP={andaluza:['Cadencia andaluza',['Am','G','F','E']],bachata:['Bachata',['Am','Dm','E','Am']],corrido:['Corrido',['Em','C','G','D']],pop:['Pop',['G','D','Em','C']],bonitos:['Acordes bonitos',['C#m9','F#m9','B7add13','Emaj7']]};
-const CPS={ch:['Am','G','F','E'],per:4,bpm:70,snd:true,vc:.8,vk:.7,tr:0,ph:0,ci:0,xp:0,mem:false,mph:0,act:0,tr0:0};
+const CPP={bachata:['Bachata',['Am','Dm','E','Am']],corrido:['Corrido',['Em','C','G','D']],bonitos:['Acordes bonitos',['C#m9','F#m9','B7add13','Emaj7']]};
+const CPS={ch:['Am','Dm','E','Am'],per:4,bpm:70,snd:true,vc:.8,vk:.7,tr:0,ph:0,ci:0,xp:0,mem:false,mph:0,act:0,tr0:0};
 let CPR=null;
 function cpStop(){if(!CPR)return;if(AC)CPS.act+=Math.max(0,AC.currentTime-CPR.t0);clearInterval(CPR.tm);CPR.list.forEach(s=>{try{s.stop()}catch(e){}});try{CPR.g1.disconnect();CPR.g2.disconnect()}catch(e){}CPR=null;
  const earn=Math.floor(CPS.tr/4)-CPS.xp;if(earn>0){CPS.xp+=earn;addXP(earn)}
