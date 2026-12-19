@@ -373,20 +373,22 @@ const fingerText=c=>c.pos.map((p,i)=>{const st=6-i;if(p==null)return `cuerda ${s
 
 /* ---------------- audio ---------------- */
 let A=null;
-function ac(){if(!A){const C=window.AudioContext||window.webkitAudioContext;A=new C()}if(A.state==='suspended')A.resume();return A}
+function ac(){if(!A){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const C=window.AudioContext||window.webkitAudioContext;A=new C();try{const b=A.createBuffer(1,1,22050),s=A.createBufferSource();s.buffer=b;s.connect(A.destination);s.start(0)}catch(e){}}if(A.state!=='running'){try{const r=A.resume();r&&r.catch&&r.catch(()=>{})}catch(e){}}return A}
+const audioOk=()=>A&&A.state==='running';
 const pluckCache={};
 function pluck(m,t,vol=.28){
- const a=ac(),sr=a.sampleRate;
+try{ const a=ac(),sr=a.sampleRate;
  let buf=pluckCache[m];
  if(!buf){const f=hz(m),N=Math.round(sr/f),len=Math.floor(sr*2.4);buf=a.createBuffer(1,len,sr);const d=buf.getChannelData(0),r=new Float32Array(N);for(let i=0;i<N;i++)r[i]=Math.random()*2-1;let p=0;for(let i=0;i<len;i++){const q=(p+1)%N,v=r[p];d[i]=v;r[p]=.4985*(v+r[q]);p=q}pluckCache[m]=buf}
- const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=vol;s.connect(g).connect(a.destination);s.start(t||a.currentTime);
+ const s=a.createBufferSource(),g=a.createGain();s.buffer=buf;g.gain.value=vol;s.connect(g).connect(a.destination);s.start(t||a.currentTime);}catch(e){}
 }
 function strum(c){try{const a=ac(),t=a.currentTime+.03;notesOf(c).forEach((n,i)=>pluck(n.m,t+i*.035))}catch(e){}}
 /* metrónomo con programación precisa */
 const M={on:false,bpm:70,beats:4,acc:1,sub:1,tick:0,next:0,timer:0,cb:null,lvl:null};
 function blip(t,l){const a=A,o=a.createOscillator(),g=a.createGain();o.frequency.value=l==2?1760:l==1?1180:880;const v=l==2?.55:l==1?.32:.14;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.06)}
-function metStart(o){metStop();Object.assign(M,{sub:1,acc:1,beats:4,cb:null,lvl:null,silent:0},o);ac();M.on=true;M.tick=0;M.next=A.currentTime+.12;M.timer=setInterval(sched,25);sched()}
-function sched(){while(M.on&&M.next<A.currentTime+.12){const k=M.tick,per=M.beats*M.sub,inBar=k%per;let l=M.lvl?M.lvl(k):(inBar%M.sub?0:(M.acc&&inBar==(M.acc-1)*M.sub)?2:1);if(l>=0&&!(M.silent&&k<M.silent))blip(M.next,l);const ms=Math.max(0,(M.next-A.currentTime)*1000);const cb=M.cb;setTimeout(()=>{if(M.on&&cb===M.cb&&cb)cb(k)},ms);M.next+=60/M.bpm/M.sub;M.tick++}}
+function metStart(o){metStop();Object.assign(M,{sub:1,acc:1,beats:4,cb:null,lvl:null,silent:0},o);try{ac()}catch(e){}M.on=true;M.tick=0;M.next=performance.now()+150;M.timer=setInterval(sched,25);sched()}
+/* el reloj va por performance.now(): las guías se mueven aunque el audio esté bloqueado o en silencio */
+function sched(){const now=performance.now();if(M.next<now-500)M.next=now;while(M.on&&M.next<now+120){const k=M.tick,per=M.beats*M.sub,inBar=k%per;let l=M.lvl?M.lvl(k):(inBar%M.sub?0:(M.acc&&inBar==(M.acc-1)*M.sub)?2:1);const ms=Math.max(0,M.next-now);if(l>=0&&!(M.silent&&k<M.silent)&&audioOk()){try{blip(A.currentTime+ms/1000,l)}catch(e){}}const cb=M.cb;setTimeout(()=>{if(M.on&&cb===M.cb&&cb)cb(k)},ms);M.next+=60000/M.bpm/M.sub;M.tick++}}
 function metStop(){M.on=false;clearInterval(M.timer);M.cb=null}
 
 /* ---------------- análisis de audio ---------------- */
