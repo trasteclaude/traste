@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Traste">
-<meta name="theme-color" content="#3a2214">
+<meta name="theme-color" content="#141327">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Traste</title>
 <meta name="claude:search" content="App para aprender guitarra con púa que junta tres cosas: un camino de lecciones guiadas paso a paso, una pista de notas que se desplaza y puntúa lo que tocas con el micrófono o con una grabación, y un cancionero de acordes con transponer, capo, autoscroll y diagramas por dedo; metes una canción buscándola, pegando su cifrado o tablatura, o con una grabación, y te da los acordes, el ritmo de la guitarra acompañante con sus bajos y un requinto en cuerda-traste. Incluye ritmos propios de corrido y bachata para guitarra acompañante y requinto, con rasgueo y metrónomo, y un diccionario de acordes. Pantalla con pista oscura, acordes de colores por dedo y racha de días, al estilo de las apps de aprender guitarra jugando.">
@@ -2068,7 +2068,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 function setSkin(k){S.pref=S.pref||{};S.pref.skin=k;document.documentElement.dataset.skin=k;$('#skinBtn').textContent=k==='noche'?'🎨 Noche':'🎨 Clásica';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='noche'?'#141327':'#3a2214'}
-$('#skinBtn').onclick=()=>{setSkin((S.pref&&S.pref.skin)==='noche'?'clasica':'noche');save()};
+$('#skinBtn').onclick=()=>{setSkin(((S.pref&&S.pref.skin)||'noche')==='noche'?'clasica':'noche');save()};
 $('#micChip').onclick=async()=>{await micToggle();if(location.hash==='#tocar'||location.hash==='#canciones')route()};
 
 /* ============ guardar y arrancar ============ */
@@ -2078,7 +2078,7 @@ function start(d){
  load();
  if(d&&d.S&&d.S.v&&(d.S.t||0)>=(S.t||0))S=Object.assign(S,d.S);
  if(d){if(d.curSong)curSong=d.curSong;if(d.curEx)curEx=d.curEx;if(typeof d.SQ==='string')SQ=d.SQ;if(d.IMP)IMP=Object.assign(IMP,d.IMP);if(d.songTab)songTab=d.songTab;if(d.LN)Object.assign(LN,d.LN,{src:d.LN.src==='glow'?'corr_req':d.LN.src})}
- setSkin((S.pref&&S.pref.skin)||'clasica');
+ setSkin((S.pref&&S.pref.skin)||'noche');
  route();setSaved('Tu progreso se guarda en este navegador.');connect();connectSample();
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
