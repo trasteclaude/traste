@@ -330,7 +330,7 @@ main h2{position:relative}
  <section class="view" id="v-mastil" hidden><h1>Conoce el mástil</h1></section>
 <section class="view" id="v-herramientas" hidden><h1>Acordes y metrónomo</h1></section>
 </main>
-<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft" id="appv">Versión <b>21</b> · 19 dic 2026</p></footer>
+<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft" id="appv">Versión <b>22</b> · 19 dic 2026</p></footer>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Lección"></div>
 
@@ -452,7 +452,20 @@ function heroSVG(){
 
 /* ============ audio ============ */
 let AC=null,OUT=null;
-function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();if(!OUT){OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(AC.destination)}}catch(e){AC=null}return AC}
+function ac(){try{
+ try{if(navigator.audioSession)navigator.audioSession.type=MIC?'play-and-record':'playback'}catch(e){}
+ if(AC&&(AC.state==='closed'||AC.state==='interrupted')){try{AC.close()}catch(e){}AC=null;OUT=null}
+ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ if(AC.state!=='running'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}
+ if(!AC._u){AC._u=1;try{const b=AC.createBuffer(1,1,22050),x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(0)}catch(e){}}
+ if(!OUT){OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(AC.destination)}}catch(e){AC=null}return AC}
+['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,()=>{if(AC&&AC.state!=='running'&&AC.state!=='closed'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}},{capture:true,passive:true}));
+let ACW={t:-1,n:0};
+setInterval(()=>{if(!AC||document.visibilityState!=='visible')return;const busy=(PL&&PL.run)||CPR;if(!busy){ACW.n=0;hideSnd();return}
+ if(AC.currentTime===ACW.t||AC.state!=='running'){ACW.n++;if(AC.state!=='closed'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}if(ACW.n>=2)showSnd()}else{ACW.n=0;hideSnd()}ACW.t=AC.currentTime},700);
+function showSnd(){if($('#sndFix'))return;const d=document.createElement('div');d.id='sndFix';d.className='upd';d.innerHTML='<b>🔇 El iPhone pausó el sonido</b><button type="button" class="go">Toca para seguir</button>';
+ d.querySelector('button').onclick=()=>{const st=AC&&AC.state;if(st!=='running'&&st!=='suspended'){stopAll();AC=null;OUT=null}ac();const p=AC&&AC.resume();Promise.resolve(p).then(()=>{if(AC&&AC.state!=='running'){stopAll();try{AC.close()}catch(e){}AC=null;OUT=null;ac()}}).catch(()=>{});hideSnd()};document.body.appendChild(d)}
+function hideSnd(){const d=$('#sndFix');if(d)d.remove()}
 const hz=m=>440*2**((m-69)/12);
 const KS={};
 function ksBuf(m){if(KS[m])return KS[m];const sr=AC.sampleRate,len=Math.floor(sr*2.4),b=AC.createBuffer(1,len,sr),d=b.getChannelData(0),N=Math.max(2,Math.round(sr/hz(m))),r=new Float32Array(N);for(let i=0;i<N;i++)r[i]=Math.random()*2-1;const damp=m<52?.998:.996;for(let i=0;i<len;i++){const j=i%N,v=r[j];r[j]=damp*.5*(v+r[(j+1)%N]);d[i]=v}return KS[m]=b}
@@ -887,7 +900,7 @@ function mountPlayer(host,ex,onDone){
    g.globalAlpha=1;
   });
   g.fillStyle='#20150e';g.fillRect(0,0,26,H);g.font='700 13px Rubik,sans-serif';g.fillStyle='#a9b1bb';g.textAlign='center';for(let s=1;s<=6;s++)g.fillText(s,13,y(s)+5);
-  if(P.run&&beat<0){g.fillStyle='rgba(21,24,29,.55)';g.fillRect(hx+30,0,W,H);g.fillStyle='#ffd23f';g.font='800 72px Rubik,sans-serif';g.fillText(Math.ceil(-beat),(hx+W)/2,H/2+24)}
+  if(P.run&&beat<0){g.fillStyle='rgba(21,24,29,.55)';g.fillRect(hx+30,0,W,H);g.fillStyle='#ffd23f';g.font='800 72px Rubik,sans-serif';g.fillText(Math.min(4,Math.ceil(-beat)),(hx+W)/2,H/2+24)}
   if(!P.run&&beat<0){g.fillStyle='rgba(255,255,255,.85)';g.font='600 16px Rubik,sans-serif';g.textAlign='right';g.fillText('Pulsa Empezar: 4 clics y entras',W-14,H-8)}
  }
  const ro=new ResizeObserver(()=>{if(!P.run)draw(-1.5)});ro.observe(cv);
@@ -2068,7 +2081,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=21;let UPDS=false;
+const APPV=22;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
