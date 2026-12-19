@@ -189,6 +189,16 @@ footer{padding:10px 0 calc(40px + env(safe-area-inset-bottom));color:var(--soft)
 .zone{margin-top:12px}.ztag{display:inline-block;background:#d8f0ec;color:#0f6158;font-weight:800;border-radius:99px;padding:6px 14px}
 .seg{display:inline-flex}.seg button{border-radius:0}.seg button:first-child{border-radius:12px 0 0 12px}.seg button:last-child{border-radius:0 12px 12px 0}
 @media (prefers-reduced-motion:reduce){.cpcur.flash,.cpbig.show,#cpTr.pop{animation-duration:.01s}}
+
+.cpcur.fade1 svg,.cpnext.fade1 svg{opacity:.3;transition:opacity .6s}.cpcur.fade2 svg,.cpnext.fade2 svg{opacity:0;transition:opacity .6s}.cpcur.fade2,.cpnext.fade2{position:relative}.cpcur.fade2::after,.cpnext.fade2::after{content:'🧠 ¿Cómo era? Ponlo sin mirar';position:absolute;left:0;right:0;top:55%;text-align:center;font-weight:700;color:#6b7280}
+.cpmem{display:block;letter-spacing:0;color:var(--teal);font-weight:700;font-size:14px;min-height:1.2em}
+.colab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:12px}.colcard{background:#fff;color:#15181d;border:1px solid var(--line);display:grid;gap:6px}.colcard svg{width:100%}.col2{border:2px solid var(--teal)}
+.colarrow{font-size:28px;font-weight:800;color:var(--teal)}.coldiff{margin:4px 0 8px;padding-left:20px}
+@media (max-width:560px){.colab{grid-template-columns:1fr}.colarrow{text-align:center;transform:rotate(90deg)}}
+.zmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.zrow{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;display:grid;grid-template-columns:1fr auto auto auto;gap:4px;align-items:center;padding:6px 8px;min-height:44px}
+.zrow b{display:grid;line-height:1.05;font-size:14px;text-align:left}.zrow b small{font-weight:600;color:var(--soft);font-size:11px}
+.zrow i{width:12px;height:12px;border-radius:50%;border:2px solid var(--zc)}.zrow i.on{background:var(--zc)}.zrow.cur{border-color:var(--ink)}
 .teo{display:grid;gap:10px}.tips2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:10px 0}.tip{background:var(--bg);border:1px solid var(--line)}.tipch{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin:6px 0}.tipch .dg b{font-size:17px}.tipw{background:var(--card)}.neck{overflow-x:auto}.neck svg.wide{min-width:760px}.teo .card{background:var(--bg)}
 .drills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}.drills .card{padding:10px}.drills .dg{width:100%}.drl{margin-top:8px}.drl button{flex:1 1 auto;padding:6px 10px;font-size:15px}
 .gnow{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}.gbig .dg{width:100%;padding:8px}.gbig .dg svg{max-width:460px}.gmini svg{width:100%;max-width:160px;opacity:.75;margin-top:6px}
@@ -779,7 +789,7 @@ function spellAt(root,off,semi){const li=LET.indexOf(root[0]),L=LET[(li+off)%7],
 const esN=n=>ESL[n[0]]+n.slice(1).replace(/b/g,'♭');
 const nbN=n=>`${esN(n)} (${n})`;
 function chEs(n){const [a,bs]=n.split('/'),x=parse(a);if(!x)return n;const q=x.q,rt=a.match(/^[A-G][#b]?/)[0];
- const k=/dim/.test(q)?' disminuido':/^m9/.test(q)?' menor nueve':/^7add13/.test(q)?' siete con trece':/^m7/.test(q)?' menor siete':/^m(?!aj)/.test(q)?' menor':/maj7/.test(q)?' mayor siete':/7/.test(q)?' siete':' mayor';
+ const k=/dim/.test(q)?' disminuido':/sus2/.test(q)?' sus2':/sus4/.test(q)?' sus4':/^madd9/.test(q)?' menor con novena':/^add9/.test(q)?' con novena':/^m9/.test(q)?' menor nueve':/^7add13/.test(q)?' siete con trece':/^m7/.test(q)?' menor siete':/^m(?!aj)/.test(q)?' menor':/maj7/.test(q)?' mayor siete':/7/.test(q)?' siete':' mayor';
  const b=bs&&parse(bs);return esN(rt)+k+(b?' con '+esN(bs.match(/^[A-G][#b]?/)[0])+' en el bajo':'')}
 const TIPCAT={imp:['Tienes que saberlo','#d7263d'],cur:['Curiosidad','#3a5bd9'],par:['Acordes parecidos','#1b998b'],pun:['Punto del mástil','#e09a00'],acn:['Notas del acorde','#6b4fbb'],ton:['Tonalidades','#0f7b8a'],cap:['Capo','#b4531b'],esc:['Escalas','#2f7d32'],con:['Consejo','#5b636e'],int:['Intervalos','#8a3b9c'],cej:['Cejillas','#a11d33']};
 const TIPS_FIXED=[
@@ -1433,19 +1443,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-drill]');i
 
 /* ============ práctica de acordes: 4 acordes, metrónomo, flash y transiciones ============ */
 const CPP={andaluza:['Cadencia andaluza',['Am','G','F','E']],bachata:['Bachata',['Am','Dm','E','Am']],corrido:['Corrido',['Em','C','G','D']],pop:['Pop',['G','D','Em','C']],bonitos:['Acordes bonitos',['C#m9','F#m9','B7add13','Emaj7']]};
-const CPS={ch:['Am','G','F','E'],per:4,bpm:70,snd:true,vc:.8,vk:.7,tr:0,ph:0,ci:0,xp:0};
+const CPS={ch:['Am','G','F','E'],per:4,bpm:70,snd:true,vc:.8,vk:.7,tr:0,ph:0,ci:0,xp:0,mem:false,mph:0,act:0,tr0:0};
 let CPR=null;
-function cpStop(){if(!CPR)return;clearInterval(CPR.tm);CPR.list.forEach(s=>{try{s.stop()}catch(e){}});try{CPR.g1.disconnect();CPR.g2.disconnect()}catch(e){}CPR=null;
+function cpStop(){if(!CPR)return;if(AC)CPS.act+=Math.max(0,AC.currentTime-CPR.t0);clearInterval(CPR.tm);CPR.list.forEach(s=>{try{s.stop()}catch(e){}});try{CPR.g1.disconnect();CPR.g2.disconnect()}catch(e){}CPR=null;
  const earn=Math.floor(CPS.tr/4)-CPS.xp;if(earn>0){CPS.xp+=earn;addXP(earn)}
- const b=$('#cpGo');if(b){b.textContent='▶ Seguir';b.classList.remove('ok')}document.querySelectorAll('.cpd').forEach(d=>d.classList.remove('now'))}
+ const b=$('#cpGo');if(b){b.textContent='▶ Seguir';b.classList.remove('ok')}document.querySelectorAll('.cpd').forEach(d=>d.classList.remove('now'));
+ const tpm=CPS.act>=30?Math.round(CPS.tr/(CPS.act/60)):0,rec=$('#cpRec');
+ if(tpm&&tpm>(S.cpBest||0)){S.cpBest=tpm;save();if(rec){rec.innerHTML=`¡Nuevo récord! <b>${tpm}</b> cambios por minuto`;cpFlash(rec,'pop');cpFlash($('#cpBig'),'show')}}
+ else if(rec)rec.innerHTML=tpm?`Esta vez: <b>${tpm}</b> por minuto · récord <b>${S.cpBest}</b>`:`Récord: <b>${S.cpBest||0}</b> cambios por minuto (cuenta a partir de 30 segundos)`}
 function cpCard(n,big){const sh=shape(n);return sh?`<div class="cph"><b>${esc(chEs(n))}</b> <span class="soft">(${esc(n)})</span></div>${chordSVG(sh)}${big&&CH[n]?`<p class="soft" style="margin:4px 0 0">${esc(CH[n][0])}</p>`:''}`:`<p>${esc(n)}: sin dibujo</p>`}
-function cpShow(ci){const n=CPS.ch[ci],nx=CPS.ch[(ci+1)%4];$('#cpCur').innerHTML=cpCard(n,true);$('#cpNext').innerHTML=cpCard(nx);
+function cpShow(ci){const n=CPS.ch[ci],nx=CPS.ch[(ci+1)%4],lv=CPS.mem?Math.min(2,CPS.mph):0;$('#cpCur').innerHTML=cpCard(n,true);$('#cpNext').innerHTML=cpCard(nx);['#cpCur','#cpNext'].forEach(id=>{const e=$(id);e.classList.toggle('fade1',lv===1);e.classList.toggle('fade2',lv===2)});const ml=$('#cpMem');if(ml)ml.textContent=CPS.mem?(lv===0?'Memoria: mira bien los dibujos…':lv===1?'Memoria: los dibujos se borran…':'¡De memoria! Solo ves el nombre'):'';
  document.querySelectorAll('.cpseq span').forEach((s,i)=>s.classList.toggle('on',i===ci))}
 function cpFlash(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
 function cpStart(){
  stopAll();ac();if(!AC)return;
  const g1=AC.createGain(),g2=AC.createGain();g1.gain.value=CPS.vc;g2.gain.value=CPS.vk;g1.connect(OUT);g2.connect(OUT);
- const spb=60/CPS.bpm,me={g1,g2,list:[],q:[],t:AC.currentTime+.15,k:CPS.ci*CPS.per,first:true};CPR=me;
+ const spb=60/CPS.bpm,me={g1,g2,list:[],q:[],t:AC.currentTime+.15,t0:AC.currentTime,k:CPS.ci*CPS.per,first:true};CPR=me;
  me.tm=setInterval(()=>{if(CPR!==me)return;while(me.t<AC.currentTime+.25){const per=CPS.per,bi=me.k%per,ci=Math.floor(me.k/per)%4;
    click(me.t,bi===0,me.list,g2);if(bi===0&&CPS.snd)strum(CPS.ch[ci],me.t,.3,me.list,0,false,0,g1);
    me.q.push([me.t,me.k]);me.t+=spb;me.k++}
@@ -1456,7 +1469,7 @@ function cpStart(){
    document.querySelectorAll('.cpd').forEach((d,i)=>d.classList.toggle('now',i===bi));
    if(bi===0){CPS.ci=ci;cpShow(ci);
     if(!me.first){CPS.tr++;$('#cpTr').textContent=CPS.tr;cpFlash($('#cpCur'),'flash');cpFlash($('#cpTr'),'pop');
-     if(ci===0){CPS.ph++;$('#cpPh').textContent='Frases: '+CPS.ph;cpFlash($('#cpBig'),'show')}}
+     if(ci===0){CPS.ph++;CPS.mph++;$('#cpPh').textContent='Frases: '+CPS.ph;cpFlash($('#cpBig'),'show');cpShow(ci)}}
     me.first=false}}
   requestAnimationFrame(paint)};paint();
 }
@@ -1469,13 +1482,14 @@ function renderPractice(host){
  <div class="row" style="margin-top:10px" role="group" aria-label="Frases preparadas">${Object.entries(CPP).map(([k,[t,c]])=>`<button type="button" class="ghost cpp" data-k="${k}">${t}</button>`).join('')}</div>
  <div class="row cpsel" style="margin-top:8px">${CPS.ch.map((c,i)=>`<label class="row">${i+1} <select data-i="${i}" aria-label="Acorde ${i+1}">${all.concat(all.includes(c)?[]:[c]).map(n=>`<option value="${esc(n)}"${n===c?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`).join('')}</div>
  <div class="cpseq">${CPS.ch.map((c,i)=>`<span class="${i===CPS.ci?'on':''}">${esc(c)}</span>`).join('<i>›</i>')}</div>
- <p class="cplab">ACORDE ACTUAL</p>
+ <p class="soft" id="cpRec" style="margin:8px 0 0">Récord: <b>${S.cpBest||0}</b> cambios por minuto (cuenta a partir de 30 segundos)</p>
+ <p class="cplab">ACORDE ACTUAL <span id="cpMem" class="cpmem"></span></p>
  <div class="cpcur" id="cpCur"></div>
  <p class="cplab nx">↓ SIGUIENTE</p>
  <div class="cpnext" id="cpNext"></div>
  <div class="row" style="margin-top:12px"><button type="button" class="go" id="cpGo">▶ Empezar</button><button type="button" class="ghost" id="cpRe">Reiniciar</button>
   <label class="row">Tempo <input type="range" id="cpBpm" min="40" max="160" step="5" value="${CPS.bpm}" aria-label="Pulsos por minuto"><b id="cpBv">${CPS.bpm}</b></label></div>
- <div class="row" style="margin-top:8px"><button type="button" class="ghost tg" id="cpSnd" aria-pressed="${CPS.snd}">🔊 Sonido de acordes</button>
+ <div class="row" style="margin-top:8px"><button type="button" class="ghost tg" id="cpSnd" aria-pressed="${CPS.snd}">🔊 Sonido de acordes</button><button type="button" class="ghost tg" id="cpMm" aria-pressed="${CPS.mem}">🧠 Modo memoria</button>
   <label class="row">Acordes <input type="range" id="cpVc" min="0" max="1.5" step=".1" value="${CPS.vc}" aria-label="Volumen de los acordes"></label>
   <label class="row">Clic <input type="range" id="cpVk" min="0" max="1.5" step=".1" value="${CPS.vk}" aria-label="Volumen del metrónomo"></label></div>
  <p class="soft" style="margin-top:8px">Cambia de acorde en el clic fuerte. La tarjeta destella en cada cambio y cuenta una transición; al terminar los 4 acordes destella toda la pantalla: frase completa. Cada 4 transiciones ganas 1 XP.</p>
@@ -1486,9 +1500,10 @@ function renderPractice(host){
  host.querySelectorAll('.cpp').forEach(b=>b.onclick=()=>{CPS.ch=CPP[b.dataset.k][1].slice();CPS.ci=0;restart()});
  host.querySelectorAll('.cpsel select').forEach(s=>s.onchange=()=>{CPS.ch[+s.dataset.i]=s.value;restart()});
  $('#cpGo').onclick=()=>CPR?cpStop():cpStart();
- $('#cpRe').onclick=()=>{cpStop();CPS.tr=0;CPS.ph=0;CPS.ci=0;CPS.xp=0;renderPractice(host)};
+ $('#cpRe').onclick=()=>{cpStop();CPS.tr=0;CPS.ph=0;CPS.ci=0;CPS.xp=0;CPS.mph=0;CPS.act=0;renderPractice(host)};
  $('#cpBpm').oninput=e=>{CPS.bpm=+e.target.value;$('#cpBv').textContent=CPS.bpm};$('#cpBpm').onchange=()=>{if(CPR){cpStop();cpStart()}};
  $('#cpSnd').onclick=e=>{CPS.snd=!CPS.snd;e.currentTarget.setAttribute('aria-pressed',CPS.snd)};
+ $('#cpMm').onclick=e=>{CPS.mem=!CPS.mem;CPS.mph=0;e.currentTarget.setAttribute('aria-pressed',CPS.mem);cpShow(CPS.ci)};
  $('#cpVc').oninput=e=>{CPS.vc=+e.target.value;if(CPR)CPR.g1.gain.value=CPS.vc};
  $('#cpVk').oninput=e=>{CPS.vk=+e.target.value;if(CPR)CPR.g2.gain.value=CPS.vk};
 }
@@ -1520,12 +1535,72 @@ function zonesHTML(){const r=parse(LN.root).r,ints=SC[LN.sc][1];
  ${ZONES.map(([t],zi)=>`<div class="card zone"><span class="ztag">${t}</span>
   <div class="row" style="margin:10px 0"><button type="button" class="ok" data-zplay="${zi}">▶ Escuchar zona</button><button type="button" class="ghost tg" data-zloop="${zi}" aria-pressed="${ZST[zi].loop}">⟳ Bucle</button>
   <div class="seg" role="group" aria-label="Dirección">${[['u','↑'],['d','↓'],['ud','↑↓']].map(([k,l])=>`<button type="button" class="ghost tg" data-zdir="${zi}" data-d="${k}" aria-pressed="${ZST[zi].dir===k}" aria-label="${k==='u'?'Subiendo':k==='d'?'Bajando':'Subir y bajar'}">${l}</button>`).join('')}</div></div>
-  <div class="neck" id="zn${zi}">${zoneSVG(zi)}</div></div>`).join('')}`}
+  <div class="neck" id="zn${zi}">${zoneSVG(zi)}</div><button type="button" class="ghost tg" data-zdone="${zi}" aria-pressed="${S.ex[zoneKey(LN.sc,LN.root,zi)]>0}">${S.ex[zoneKey(LN.sc,LN.root,zi)]>0?'✓ Me la sé':'Ya me la sé'}</button></div>`).join('')}${mapHTML()}`}
 function bindZones(){
  document.querySelectorAll('[data-zplay]').forEach(b=>b.onclick=()=>zonePlay(+b.dataset.zplay));
+ document.querySelectorAll('[data-zdone]').forEach(b=>b.onclick=()=>{const k=zoneKey(LN.sc,LN.root,+b.dataset.zdone);if(S.ex[k]>0){S.ex[k]=0;save()}else award(k,3);renderMastil()});
+ document.querySelectorAll('[data-zk]').forEach(b=>b.onclick=()=>{LN.root=b.dataset.zk;LN.pos=0;renderMastil();$('.zone')?.scrollIntoView({block:'start'})});
  document.querySelectorAll('[data-zloop]').forEach(b=>b.onclick=()=>{const z=+b.dataset.zloop;ZST[z].loop=!ZST[z].loop;b.setAttribute('aria-pressed',ZST[z].loop)});
  document.querySelectorAll('[data-zdir]').forEach(b=>b.onclick=()=>{const z=+b.dataset.zdir;ZST[z].dir=b.dataset.d;document.querySelectorAll(`[data-zdir="${z}"]`).forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===ZST[z].dir))});
 }
+
+/* ============ viste tu acorde: el mismo acorde con otro color ============ */
+const COLX={
+ Am7:['La menor siete',[null,0,[2,2],0,[1,1],0]],Asus2:['La sus2',[null,0,[2,1],[2,2],0,0]],Asus4:['La sus4',[null,0,[2,1],[2,2],[3,3],0]],Amaj7:['La mayor siete',[null,0,[2,2],[1,1],[2,3],0]],
+ Em7:['Mi menor siete',[0,[2,1],[2,2],0,[3,3],0]],Emadd9:['Mi menor con novena',[0,[2,1],[2,2],0,0,[2,3]]],Esus4:['Mi sus4',[0,[2,2],[2,3],[2,4],0,0]],
+ Dm7:['Re menor siete',[null,null,0,[2,2],[1,1],[1,1]]],Dmaj7:['Re mayor siete',[null,null,0,[2,1],[2,2],[2,3]]],Dsus2:['Re sus2',[null,null,0,[2,1],[3,3],0]],Dsus4:['Re sus4',[null,null,0,[2,1],[3,3],[3,4]]],
+ Cmaj7:['Do mayor siete',[null,[3,3],[2,2],0,0,0]],Cadd9:['Do con novena',[null,[3,2],[2,1],0,[3,3],0]],Gmaj7:['Sol mayor siete',[[3,2],[2,1],0,0,0,[2,3]]]
+};
+Object.assign(CH,COLX);
+const COLORS={Am:['Am7','Asus2','Asus4'],A:['A7','Amaj7','Asus4'],Em:['Em7','Emadd9'],E:['E7','Emaj7','Esus4'],Dm:['Dm7'],D:['D7','Dmaj7','Dsus2','Dsus4'],C:['C7','Cmaj7','Cadd9'],G:['G7','Gmaj7']};
+const DEG={0:'1 (raíz)',1:'b9',2:'9 (2.ª)',3:'b3',4:'3',5:'4 (sus4)',6:'#11',7:'5',8:'b13',9:'13 (6.ª)',10:'b7',11:'7 mayor'};
+const COLFEEL={m7:'más suave y relajado, muy de bachata y bolero',maj7:'brillante y soñador, de balada',7:'con tensión: pide moverse al siguiente acorde',sus2:'abierto, ni triste ni alegre',sus4:'suspendido: pide volver al acorde normal',add9:'con brillo, sin perder su carácter'};
+const colKind=n=>/maj7/.test(n)?'maj7':/m7/.test(n)?'m7':/sus2/.test(n)?'sus2':/sus4/.test(n)?'sus4':/add9/.test(n)?'add9':/7/.test(n)?'7':'';
+function colDiff(base,col){const A=CH[base][1],B=CH[col][1],r=parse(base).r,out=[];
+ B.forEach((q,i)=>{const p=A[i],s=6-i,fa=p===null?null:p===0?0:p[0],fb=q===null?null:q===0?0:q[0];if(fa===fb)return;
+  if(fb===null){out.push(`cuerda ${s}: ya no suena`);return}
+  const m=OPENM[i]+fb,deg=DEG[((m-r)%12+12)%12];out.push(`cuerda ${s}: ${fa===null?'antes no sonaba':fa===0?'al aire':'traste '+fa} → <b>${fb===0?'al aire':'traste '+fb}</b>, ${nb(m)} = <b>${deg}</b>`)});
+ return out}
+let COLB='Am',COLC='Am7';
+function renderColors(host){
+ const cols=COLORS[COLB];if(!cols.includes(COLC))COLC=cols[0];
+ const diff=colDiff(COLB,COLC),kind=colKind(COLC);
+ host.innerHTML=`<p class="soft">Un acorde puede vestirse de otro color cambiando <b>una sola nota</b>, casi siempre una cuerda al aire. Así suenan los acordes “bonitos” de la bachata y las baladas.</p>
+ <div class="row" role="group" aria-label="Acorde base">${Object.keys(COLORS).map(b=>`<button type="button" class="ghost tg colb" data-b="${b}" aria-pressed="${b===COLB}">${b}</button>`).join('')}</div>
+ <div class="row" role="group" aria-label="Color" style="margin-top:8px">${cols.map(c=>`<button type="button" class="ghost tg colc" data-c="${c}" aria-pressed="${c===COLC}">${c}</button>`).join('')}</div>
+ <div class="colab"><div class="card colcard"><span class="tag" style="background:var(--night)">Normal</span><div class="cph"><b>${esc(chEs(COLB))}</b> <span class="soft">(${COLB})</span></div>${chordSVG(shape(COLB))}<button type="button" class="ghost" data-colp="a">Escuchar</button></div>
+  <div class="colarrow" aria-hidden="true">→</div>
+  <div class="card colcard col2"><span class="tag" style="background:var(--teal)">Con color</span><div class="cph"><b>${esc(CH[COLC][0])}</b> <span class="soft">(${COLC})</span></div>${chordSVG(shape(COLC),diffDots(COLB,COLC))}<button type="button" class="ghost" data-colp="b">Escuchar</button></div></div>
+ <div class="card" style="margin-top:10px;background:var(--bg)"><h3>Qué cambia</h3><ul class="coldiff">${diff.map(d=>`<li>${d}</li>`).join('')||'<li>La misma posición con otro dedo.</li>'}</ul><p>Suena <b>${esc(COLFEEL[kind]||'distinto')}</b>.</p>
+ <div class="row"><button type="button" class="ok" data-colp="ab">▶ Normal y luego con color</button><button type="button" class="ghost" id="colTry">Probarlo en la práctica de acordes</button></div></div>`;
+ host.querySelectorAll('.colb').forEach(b=>b.onclick=()=>{COLB=b.dataset.b;COLC=COLORS[COLB][0];renderColors(host)});
+ host.querySelectorAll('.colc').forEach(b=>b.onclick=()=>{COLC=b.dataset.c;renderColors(host)});
+ host.querySelectorAll('[data-colp]').forEach(b=>b.onclick=()=>{ac();if(!AC)return;const t=AC.currentTime+.05,k=b.dataset.colp;
+  if(k==='a')strum(COLB,t,.3);else if(k==='b')strum(COLC,t,.3);else{strum(COLB,t,.3);strum(COLB,t+.9,.22,null,0,true);strum(COLC,t+2,.3);strum(COLC,t+2.9,.22,null,0,true)}});
+ $('#colTry').onclick=()=>{let hit=false;CPS.ch=CPS.ch.map(c=>{if(c===COLB){hit=true;return COLC}return c});if(!hit)CPS.ch[0]=COLC;CPS.ci=0;renderPractice($('#cpH'));$('#cpT').scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})};
+}
+/* aro amarillo en las cuerdas que cambian */
+function diffDots(a,b){const A=CH[a][1],B=CH[b][1],o=[];B.forEach((q,i)=>{const p=A[i],fa=p===null?null:p===0?0:p[0],fb=q===null?null:q===0?0:q[0];if(fa!==fb&&fb!==null)o.push({s:6-i,f:fb})});return o}
+
+/* ============ tu mapa mental: 12 tonalidades × 3 zonas ============ */
+const ZCOL=['#d7263d','#1b998b','#3a5bd9'];
+function zoneKey(sc,root,zi){return 'z-'+sc+'-'+root+'-'+zi}
+function fullMapSVG(){const r=parse(LN.root).r,pcs=SC[LN.sc][1].map(i=>(r+i)%12),W=980,from=0,to=15,nx=58,sp=(W-nx-14)/(to-from),sy=s=>24+(6-s)*26,fx=f=>f===0?30:nx+(f-.5)*sp;
+ let bands=ZONES.map(([t,a,b],zi)=>{const x1=a===0?16:nx+(a-1)*sp,x2=nx+b*sp;return `<rect x="${x1}" y="6" width="${x2-x1}" height="166" rx="10" fill="${ZCOL[zi]}" opacity=".13"/><text x="${(x1+x2)/2}" y="192" text-anchor="middle" font-size="14" font-weight="800" fill="${ZCOL[zi]}">${t.split(' · ')[0]}</text>`}).join('');
+ const dots=[];for(let s=1;s<=6;s++)for(let f=0;f<=14;f++){const m=mid(s,f);if(pcs.includes(m%12)){const zi=f<=4?0:f<=9?1:2;dots.push(`<circle cx="${fx(f)}" cy="${sy(s)}" r="${m%12===r?11:8}" fill="${ZCOL[zi]}" ${m%12===r?'stroke="#15181d" stroke-width="3"':''}/>`)}}
+ let o=`<svg viewBox="0 0 ${W} 200" role="img" aria-label="Las tres zonas en todo el mástil">${bands}`;
+ o+=`<rect x="${nx-5}" y="12" width="6" height="154" fill="#8a7a62"/>`;
+ for(let f=1;f<=to;f++){const x=nx+f*sp;o+=`<line x1="${x}" x2="${x}" y1="12" y2="166" stroke="#b0b0b0" stroke-width="2"/>`}
+ for(let s=1;s<=6;s++)o+=`<line x1="20" x2="${W-14}" y1="${sy(s)}" y2="${sy(s)}" stroke="#666" stroke-width="${1+(s-1)*.4}"/><text x="4" y="${sy(s)+5}" font-size="13" font-weight="700" fill="#5b636e">${s}</text>`;
+ return o+dots.join('')+'</svg>'}
+function mapHTML(){const done=k=>S.ex[k]>0;
+ const n=NN.reduce((a,_,r)=>a+ZONES.filter((z,zi)=>done(zoneKey(LN.sc,NN[r],zi))).length,0);
+ return `<div class="card" style="margin-top:12px"><h2 style="margin:0 0 4px">Tu mapa mental</h2>
+ <p class="soft">Las 3 zonas son el mismo dibujo repetido por el mástil: donde acaba una empieza la otra. El círculo con borde es la raíz.</p>
+ <div class="neck" style="overflow-x:auto"><div style="min-width:640px">${fullMapSVG()}</div></div>
+ <h3 style="margin-top:10px">${esc(SC[LN.sc][0])}: ${n} de 36 zonas dominadas</h3>
+ <div class="zmap" role="grid" aria-label="Tonalidades y zonas">${NN.map((k,r)=>`<button type="button" class="zrow${k===LN.root?' cur':''}" data-zk="${k}" aria-label="${esc(nb(r))}"><b>${esc(pcName(r))}<small>${k}</small></b>${ZONES.map((z,zi)=>`<i class="${done(zoneKey(LN.sc,k,zi))?'on':''}" style="--zc:${ZCOL[zi]}"></i>`).join('')}</button>`).join('')}</div>
+ <p class="soft">Cuando te salga una zona sin mirar, márcala con “Ya me la sé” y se pinta en el mapa. Toca una tonalidad para ir a ella.</p></div>`}
 
 /* ============ vista: Metrónomo y acordes ============ */
 const M={bpm:80,n:4};let MT=null;
@@ -1541,6 +1616,7 @@ function renderTools(){
  const SN=['Mi','La','Re','Sol','Si','Mi'];
  $('#v-herramientas').innerHTML=`<h1>Acordes y metrónomo</h1>
  <section class="card cpwrap" aria-labelledby="cpT"><h2 id="cpT">Práctica de acordes</h2><div id="cpH"></div></section>
+ <section class="card" aria-labelledby="colT" style="margin-bottom:18px"><h2 id="colT">Viste tu acorde</h2><div id="colH"></div></section>
  <div class="grid">
   <section class="card" aria-labelledby="meT"><h2 id="meT">Metrónomo</h2>
    <div class="row"><button type="button" class="ghost" id="mm" aria-label="Más lento">−</button><div class="bpm" id="mv">${M.bpm}</div><button type="button" class="ghost" id="mp" aria-label="Más rápido">+</button><input type="range" id="mr" min="40" max="200" value="${M.bpm}" aria-label="Pulsos por minuto"></div>
@@ -1557,7 +1633,7 @@ function renderTools(){
   <p class="soft">Cada acorde tiene 3 ejercicios: <b>Básico</b> (ponerlo limpio), <b>Bachata</b> y <b>Corrido</b> (metido en una vuelta de su estilo, con su rasgueo y el metrónomo). Toca el dibujo para oírlo.</p>
   <div class="drills">${Object.keys(CH).map(n=>`<div class="card">${dgCard(n)}${drillBtns(n)}</div>`).join('')}</div>
  </section>`;
- renderPractice($('#cpH'));
+ renderPractice($('#cpH'));renderColors($('#colH'));
  const setB=v=>{M.bpm=Math.max(40,Math.min(200,v|0));$('#mv').textContent=M.bpm;$('#mr').value=M.bpm};
  $('#mm').onclick=()=>setB(M.bpm-5);$('#mp').onclick=()=>setB(M.bpm+5);$('#mr').oninput=e=>setB(+e.target.value);
  document.querySelectorAll('.mn').forEach(b=>b.onclick=()=>{M.n=+b.dataset.n;const was=!!MT;metroStop();renderTools();if(was)metroStart()});
