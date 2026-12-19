@@ -308,6 +308,7 @@ main h2{position:relative}
 #skinBtn{min-height:36px;border-radius:99px;font-size:14px;background:rgba(0,0,0,.3);border:1px solid rgba(216,178,92,.45);color:#f3e6cc}
 :root[data-skin=noche] #skinBtn{background:#22203a;border-color:#3a3760;color:#eef0f7}
 @media (max-width:560px){#skinBtn{padding:4px 9px;font-size:13px;min-height:32px}}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -329,7 +330,7 @@ main h2{position:relative}
  <section class="view" id="v-mastil" hidden><h1>Conoce el mástil</h1></section>
 <section class="view" id="v-herramientas" hidden><h1>Acordes y metrónomo</h1></section>
 </main>
-<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p></footer>
+<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft" id="appv">Versión <b>20</b> · 19 dic 2026</p></footer>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Lección"></div>
 
@@ -2067,6 +2068,10 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+const APPV=20;let UPDS=false;
+async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
+function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
+ d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
 function setSkin(k){S.pref=S.pref||{};S.pref.skin=k;document.documentElement.dataset.skin=k;$('#skinBtn').textContent=k==='noche'?'🎨 Noche':'🎨 Clásica';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=k==='noche'?'#141327':'#3a2214'}
 $('#skinBtn').onclick=()=>{setSkin(((S.pref&&S.pref.skin)||'noche')==='noche'?'clasica':'noche');save()};
 $('#micChip').onclick=async()=>{await micToggle();if(location.hash==='#tocar'||location.hash==='#canciones')route()};
@@ -2079,6 +2084,7 @@ function start(d){
  if(d&&d.S&&d.S.v&&(d.S.t||0)>=(S.t||0))S=Object.assign(S,d.S);
  if(d){if(d.curSong)curSong=d.curSong;if(d.curEx)curEx=d.curEx;if(typeof d.SQ==='string')SQ=d.SQ;if(d.IMP)IMP=Object.assign(IMP,d.IMP);if(d.songTab)songTab=d.songTab;if(d.LN)Object.assign(LN,d.LN,{src:d.LN.src==='glow'?'corr_req':d.LN.src})}
  setSkin((S.pref&&S.pref.skin)||'noche');
+ checkUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
  route();setSaved('Tu progreso se guarda en este navegador.');connect();connectSample();
  try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
