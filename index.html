@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#141327">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Traste</title>
-<meta name="claude:search" content="App para aprender guitarra con púa que junta tres cosas: un camino de lecciones guiadas paso a paso, una pista de notas que se desplaza y puntúa lo que tocas con el micrófono o con una grabación, y un cancionero de acordes con transponer, capo, autoscroll y diagramas por dedo; metes una canción buscándola, pegando su cifrado o tablatura, o con una grabación, y te da los acordes, el ritmo de la guitarra acompañante con sus bajos y un requinto en cuerda-traste. Incluye ritmos propios de corrido y bachata para guitarra acompañante y requinto, con rasgueo y metrónomo, y un diccionario de acordes. Pantalla con pista oscura, acordes de colores por dedo y racha de días, al estilo de las apps de aprender guitarra jugando.">
+<meta name="claude:search" content="App para aprender guitarra con púa que junta tres cosas: un camino de lecciones guiadas paso a paso, una pista de notas que se desplaza y puntúa lo que tocas con una grabación, y un cancionero de acordes con transponer, capo, autoscroll y diagramas por dedo; metes una canción buscándola, pegando su cifrado o tablatura, o con una grabación, y te da los acordes, el ritmo de la guitarra acompañante con sus bajos y un requinto en cuerda-traste. Incluye ritmos propios de corrido y bachata para guitarra acompañante y requinto, con rasgueo y metrónomo, y un diccionario de acordes. Pantalla con pista oscura, acordes de colores por dedo y racha de días, al estilo de las apps de aprender guitarra jugando.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161c);--ink:light-dark(#20150e,#eef1f4);--soft:light-dark(#6e5845,#a9b1bb);--card:light-dark(#f3f4f6,#1b2028);--line:light-dark(#dfe2e6,#2c333d);--red:#d7263d;--teal:#1b998b;--sun:#ffd23f;--blue:#3a5bd9;--amber:#e09a00;--night:#20150e}
@@ -309,6 +309,7 @@ main h2{position:relative}
 :root[data-skin=noche] #skinBtn{background:#22203a;border-color:#3a3760;color:#eef0f7}
 @media (max-width:560px){#skinBtn{padding:4px 9px;font-size:13px;min-height:32px}}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#micChip,.micbtn,#cpLis,#gtrW{display:none!important}
 </style>
 </head>
 <body>
@@ -507,17 +508,8 @@ function lcs(a,b){const d=Array(b.length+1).fill(0);for(const x of a){let prev=0
 
 /* micrófono */
 let MIC=null;
-async function micOn(){
- ac();if(MIC)return MIC;
- try{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
-  const base={echoCancellation:false,noiseSuppression:false,autoGainControl:false},dev=S.pref&&S.pref.inDev;let st;
-  try{st=await navigator.mediaDevices.getUserMedia({audio:dev?{...base,deviceId:{exact:dev}}:base})}catch(e){if(!dev)throw e;st=await navigator.mediaDevices.getUserMedia({audio:base})}
-  const src=AC.createMediaStreamSource(st),an=AC.createAnalyser();an.fftSize=8192;an.smoothingTimeConstant=0;src.connect(an);
-  MIC={st,an,big:new Float32Array(8192),fd:new Float32Array(4096),mag:new Float32Array(4096)};
- }catch(e){MIC=null;micHelp()}
- micUI();return MIC;
-}
+/* sin micrófono: la app nunca pide acceso al micro */
+async function micOn(){MIC=null;return null}
 function micOff(){if(MIC){MIC.st.getTracks().forEach(t=>t.stop());MIC=null}micUI()}
 function listen(withChroma){
  MIC.an.getFloatTimeDomainData(MIC.big);
@@ -835,7 +827,7 @@ function mountPlayer(host,ex,onDone){
   <button type="button" class="tg micbtn ghost" aria-pressed="${!!MIC}">${MIC?'Micrófono: sí':'Micrófono: no'}</button>
   <label class="btn ghost">Analizar grabación<input type="file" class="pfile" accept="audio/*,video/*" hidden></label>
  </div>
- <p class="hud soft">${MIC?'Te escucho. Toca cada nota o rasgueo cuando llegue a la línea amarilla. En los rasgueos puntúo que suenen a tiempo. Con micrófono, mejor con el sonido guía apagado o con auriculares.':'Sin micrófono: practica con la pista y valórate al final, o sube una grabación tuya.'}</p>
+ <p class="hud soft">${MIC?'Te escucho. Toca cada nota o rasgueo cuando llegue a la línea amarilla. En los rasgueos puntúo que suenen a tiempo. Con micrófono, mejor con el sonido guía apagado o con auriculares.':'Practica con la pista y valórate al final, o sube una grabación tuya.'}</p>
  <div class="res"></div>`;
  const q=s=>host.querySelector(s),cv=q('canvas'),g=cv.getContext('2d');
  P.last=Math.max(...ex.ev.map(e=>e.b+(e.n||1)));
@@ -918,7 +910,7 @@ function mountPlayer(host,ex,onDone){
  function finish(){
   P.run=false;q('.pgo').textContent='▶ Otra vez';
   if(MIC){const J=P.ev.filter(e=>!e.z),tot=J.length,h=J.filter(e=>e.st===1).length;result(h/tot,`${h} de ${tot} bien`)}
-  else{q('.res').innerHTML=`<div class="card score"><h3>¿Qué tal te salió?</h3><p>Sin micrófono no puedo oírte: valórate tú. Sé sincero, así sabes qué repetir.</p><div class="row"><button type="button" class="ghost" data-r="1">Me costó</button><button type="button" class="ghost" data-r="2">Regular</button><button type="button" class="ok" data-r="3">Limpio</button></div></div>`;
+  else{q('.res').innerHTML=`<div class="card score"><h3>¿Qué tal te salió?</h3><p>Valórate tú. Sé sincero, así sabes qué repetir.</p><div class="row"><button type="button" class="ghost" data-r="1">Me costó</button><button type="button" class="ghost" data-r="2">Regular</button><button type="button" class="ok" data-r="3">Limpio</button></div></div>`;
    q('.res').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>result(null,'Tu valoración',+b.dataset.r))}
  }
  function result(acc,label,self){
@@ -1166,7 +1158,7 @@ let curEx='corr_base';
 function renderTocar(){
  if(!EX[curEx])curEx='corr_base';
  const G=[['Corridos','Corridos · guitarra acompañante'],['CorridosR','Corridos · requinto (guitarra principal)'],['Bachata','Bachata · guitarra acompañante'],['BachataR','Bachata · requinto (guitarra principal)'],['Notas','Notas y escalas'],['Acordes','Cambios de acordes'],['Canciones','Trozos de tus canciones'],['Tu acorde','Tus acordes']];
- $('#v-tocar').innerHTML=`<h1>Tocar</h1><p class="soft">Ritmos de corrido y bachata hechos para ti, de acompañante y de requinto, con su rasgueo y el metrónomo. La pista te enseña qué tocar y cuándo. Con micrófono te escucha y te puntúa; sin él, practica y valórate, o sube una grabación tuya para que la analice.</p>
+ $('#v-tocar').innerHTML=`<h1>Tocar</h1><p class="soft">Ritmos de corrido y bachata hechos para ti, de acompañante y de requinto, con su rasgueo y el metrónomo. La pista te enseña qué tocar y cuándo. Practica y valórate, o sube una grabación tuya para que la analice.</p>
  <div class="picker">${G.filter(([g])=>Object.values(EX).some(e=>e.g===g)).map(([g,t])=>`<div><h3>${t}</h3><div class="row">${Object.values(EX).filter(e=>e.g===g).map(e=>`<button type="button" class="pick ghost" data-x="${e.id}" aria-pressed="${e.id===curEx}">${esc(e.t)} <span class="stars">${starStr(S.ex[e.id])}</span></button>`).join('')}</div></div>`).join('')}</div>
  <h2 id="exT">${esc(EX[curEx].t)}</h2><p class="soft" id="exD">${esc(EX[curEx].desc)}</p>${howHTML(EX[curEx])}<div id="pl" style="margin-top:14px"></div>`;
  mountPlayer($('#pl'),EX[curEx]);
@@ -1657,7 +1649,7 @@ function renderPractice(host){
  <div class="row" style="margin-top:8px"><button type="button" class="ghost tg" id="cpSnd" aria-pressed="${CPS.snd}">🔊 Sonido de acordes</button><button type="button" class="ghost tg" id="cpMm" aria-pressed="${CPS.mem}">🧠 Modo memoria</button><button type="button" class="ghost tg" id="cpLis" aria-pressed="${CPS.lis}">🎧 Escúchame</button>
   <label class="row">Acordes <input type="range" id="cpVc" min="0" max="1.5" step=".1" value="${CPS.vc}" aria-label="Volumen de los acordes"></label>
   <label class="row">Clic <input type="range" id="cpVk" min="0" max="1.5" step=".1" value="${CPS.vk}" aria-label="Volumen del metrónomo"></label></div>
- <p class="soft" style="margin-top:8px">Cambia de acorde en el clic fuerte. La tarjeta destella en cada cambio y cuenta una transición; al terminar los 4 acordes destella toda la pantalla: frase completa. Cada 4 transiciones ganas 1 XP. Con 🎧 Escúchame conectas tu guitarra (o el micrófono) y solo te dice “limpio” cuando suenan bien las notas del acorde; lo apunta en tu progreso.</p>
+ <p class="soft" style="margin-top:8px">Cambia de acorde en el clic fuerte. La tarjeta destella en cada cambio y cuenta una transición; al terminar los 4 acordes destella toda la pantalla: frase completa. Cada 4 transiciones ganas 1 XP.</p>
  <div class="cpbig" id="cpBig" aria-hidden="true"></div>`;
  cpShow(CPS.ci);
  const restart=()=>{const was=!!CPR;cpStop();renderPractice(host);if(was)cpStart()};
@@ -2092,7 +2084,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=23;let UPDS=false;
+const APPV=24;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
