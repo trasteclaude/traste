@@ -321,7 +321,7 @@ main h2{position:relative}
  </div>
 </div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs">
- <a href="#hoy">Hoy</a><a href="#aprender">Aprender</a><a href="#tocar">Tocar</a><a href="#canciones">Canciones</a><a href="#mastil">Mástil</a><a href="#herramientas">Acordes</a>
+ <a href="#hoy">Hoy</a><a href="#aprender">Aprender</a><a href="#tocar">Tocar</a><a href="#canciones">Canciones</a><a href="#mastil">Mástil</a><a href="#herramientas">Acordes</a><a href="#profe">Profe</a>
 </div></nav>
 <main class="wrap">
  <section class="view" id="v-hoy"><h1>Hoy</h1></section>
@@ -330,6 +330,7 @@ main h2{position:relative}
  <section class="view" id="v-canciones" hidden><h1>Canciones</h1></section>
  <section class="view" id="v-mastil" hidden><h1>Conoce el mástil</h1></section>
 <section class="view" id="v-herramientas" hidden><h1>Acordes y metrónomo</h1></section>
+<section class="view" id="v-profe" hidden><h1>Tu profe</h1></section>
 </main>
 <footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft">Sonido de guitarra: muestras de acústica de acero “MusyngKite” (CC BY-SA 3.0), vía midi-js-soundfonts.</p><p class="soft" id="appv">Versión <b>23</b> · 19 dic 2026</p></footer>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"></div>
@@ -1084,6 +1085,56 @@ function renderTipsList(host,cat,q){const T=tipsAll(),L=T.map((t,i)=>[t,i]).filt
  $('#tq').onchange=e=>{LN.tq=e.target.value;renderTipsList(host,LN.tcat||'todas',LN.tq)};
 }
 
+
+/* ============ El profe: trucos y sensaciones (voz propia de la app) ============ */
+const PROFE=[
+ {c:'Sentir la guitarra',col:'var(--red)',L:[
+  ['Escucha antes de tocar','Antes de empezar, toca una cuerda al aire y no hagas nada hasta que se apague del todo. Ese final también es música. Empezar así pone tu oído en modo escuchar, y todo lo que toques después sonará más tuyo.'],
+  ['La guitarra se toca con el cuerpo','Apoya el pecho en la caja y toca un Em fuerte: notarás la vibración en las costillas. La guitarra es el único instrumento que abrazas. Toca para esa vibración, no para la pantalla.'],
+  ['Un acorde, tres colores','Toca el mismo Em cerca del puente (brillante y metálico), sobre la boca (redondo) y cerca del mástil (suave y oscuro). Sin cambiar ni una nota has cambiado la emoción. Elige el sitio según lo que quieras contar.'],
+  ['Más lento de lo que puedes','La música bonita casi nunca es la más rápida. Toca Am, Dm, E7 a la mitad de tu tempo y deja respirar cada acorde. Si suena bonito lento, luego sonará bonito rápido.'],
+  ['Deja morir el final','Después del último acorde, deja la mano quieta dos segundos antes de apagar. Los buenos guitarristas no cortan el final: lo dejan apagarse solo.'],
+  ['Una sola nota bonita','Elige una nota, por ejemplo 2-1 (Do), y tócala de diez maneras: suave, fuerte, moviendo el dedo para que vibre, deslizando desde el traste de al lado. Una nota bien dicha emociona más que veinte corridas.'],
+  ['Canta lo que tocas','Tararea la nota del bajo mientras rasgueas. Al principio cuesta; un día notas que la guitarra y tu voz dicen lo mismo, y ahí empieza la música de verdad.']]},
+ {c:'Trucos de la mano izquierda',col:'var(--teal)',L:[
+  ['Pisa pegado al traste','A 2-3 mm del metal necesitas la mitad de fuerza y no zumba. Si te duelen mucho los dedos, casi siempre estás pisando en el centro de la casilla.'],
+  ['Afloja hasta que zumbe','Pon un acorde y ve aflojando hasta que empiece a zumbar. Luego aprieta solo un poquito más. Esa es la fuerza que necesitas; el resto es tensión que cansa la mano.'],
+  ['Dedos en sello','Coloca los dedos del acorde a la vez, como un sello que cae, no uno por uno. Practícalo en el aire, encima de las cuerdas, antes de tocar.'],
+  ['El dedo ancla','Si dos acordes comparten un dedo en el mismo sitio, no lo levantes. Si solo cambia de traste en la misma cuerda, deslízalo sin soltar. Los cambios rápidos se ganan así, no con fuerza.'],
+  ['Pulgar como pinza suave','El pulgar va detrás del mástil, más o menos detrás del dedo 2. Si se te pone blanca la uña del pulgar, estás apretando de más.'],
+  ['Mira el siguiente acorde','Un tiempo antes de cambiar, mira dónde va la mano. Los dedos siguen a los ojos.'],
+  ['Callos sin prisa','Mejor 15 minutos al día que dos horas el domingo. Las yemas se endurecen en unas semanas; si duele de verdad, para y vuelve mañana.']]},
+ {c:'Trucos de la púa',col:'var(--blue)',L:[
+  ['Púa corta','Deja asomar solo 2-3 mm de punta. Menos punta es más control y menos enganches.'],
+  ['La muñeca manda','El rasgueo sale de la muñeca, como sacudir agua de la mano, no del codo. El brazo solo acompaña.'],
+  ['La mano nunca para','Al rasguear, la mano sube y baja siempre al ritmo, aunque en algunos golpes no toque las cuerdas. Así nunca pierdes el compás.'],
+  ['Púa un poco inclinada','Inclina la púa un poco para que corte la cuerda en diagonal. Suena más suave y se engancha menos.'],
+  ['El canto de la mano','Apoya el canto de la mano derecha sobre las cuerdas, justo al lado del puente, y rasguea. Suena seco y percusivo: es el sabor del corrido y del rock.']]},
+ {c:'Bachata y corridos',col:'var(--sun,#e09a00)',L:[
+  ['El 4 de la bachata','En bachata el golpe del 4 lleva el peso. Cuenta en voz alta “1, 2, 3, CUATRO” mientras tocas, hasta que el cuerpo lo sienta sin contar.'],
+  ['El bajo también canta','En bachata y corrido, la nota más grave del acorde es medio ritmo. Tócala limpia y un poco más fuerte que el resto.'],
+  ['El requinto respira','Un requinto bonito tiene huecos. Toca una frase, deja un compás vacío y repítela. El silencio entre frases es lo que la hace hablar.'],
+  ['Seco y apagado','En los corridos tumbados, apaga las cuerdas justo después de cada rasgueo levantando un poco los dedos de la mano izquierda. Ese “chas” corto es el estilo.']]},
+ {c:'Cuando cuesta',col:'var(--red)',L:[
+  ['Lo de hoy sale mañana','Lo que practicas se asienta mientras duermes. Si hoy un cambio no sale, mañana saldrá mejor sin hacer nada más. No es falta de talento: es el cerebro trabajando.'],
+  ['Grábate y compara','Una vez al mes, grábate tocando lo mismo. Escuchar cómo sonabas hace un mes es la mejor motivación que existe.'],
+  ['Para antes de frustrarte','Si llevas cinco intentos y no sale, baja el tempo a la mitad o cambia de ejercicio. Vuelve después: la mano sigue aprendiendo.'],
+  ['Toca algo que te encante','Al final de cada práctica, toca dos minutos algo que te guste de verdad, aunque sea un solo acorde. La práctica es para llegar ahí.']]},
+ {c:'Rituales',col:'var(--teal)',L:[
+  ['Afina siempre primero','Una guitarra desafinada hace que todo suene mal y crees que eres tú. Un minuto afinando es el mejor regalo para tu oído.'],
+  ['Déjala a la vista','Fuera de la funda, en un soporte. Si la ves, la coges. Muchos días de práctica empiezan solo por eso.'],
+  ['Los cinco minutos','Cuando no tengas ganas, prométete solo cinco minutos. Casi siempre te quedarás más, y si no, cinco minutos también cuentan.']]}
+];
+const PROFE_ALL=PROFE.flatMap((g,gi)=>g.L.map(([t,x],i)=>({id:gi+'-'+i,t,x,c:g.c,col:g.col})));
+const profeCard=(n,big)=>`<div class="card profe"><span class="tag" style="background:${n.col}">${esc(n.c)}</span><h3 style="margin:8px 0 4px${big?';font-size:22px':''}">${esc(n.t)}</h3><p style="margin:0">${esc(n.x)}</p><button type="button" class="ghost pfav" data-pf="${n.id}" aria-pressed="${!!(S.pfav&&S.pfav[n.id])}" style="margin-top:8px">${S.pfav&&S.pfav[n.id]?'♥ Me lo guardo':'♡ Me lo guardo'}</button></div>`;
+function renderProfe(){
+ const fav=PROFE_ALL.filter(n=>S.pfav&&S.pfav[n.id]);
+ $('#v-profe').innerHTML=`<h1>Tu profe</h1><p class="soft">Lo que te diría un profesor de guitarra sentado a tu lado: trucos que ahorran meses y la parte que no sale en las tabs, cómo se siente tocar. Lee uno, coge la guitarra y pruébalo.</p>
+ ${fav.length?`<section class="unit"><h2>Los que te guardaste</h2><div class="tips2">${fav.map(n=>profeCard(n)).join('')}</div></section>`:''}
+ ${PROFE.map((g,gi)=>`<section class="unit"><h2 style="color:${g.col}">${esc(g.c)}</h2><div class="tips2">${g.L.map((_,i)=>profeCard(PROFE_ALL.find(n=>n.id===gi+'-'+i))).join('')}</div></section>`).join('')}`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;S.pfav=S.pfav||{};const id=b.dataset.pf;if(S.pfav[id])delete S.pfav[id];else S.pfav[id]=1;save();
+ document.querySelectorAll(`[data-pf="${id}"]`).forEach(x=>{x.setAttribute('aria-pressed',!!S.pfav[id]);x.textContent=S.pfav[id]?'♥ Me lo guardo':'♡ Me lo guardo'});if(location.hash==='#profe')renderProfe()});
 /* ============ vista: Hoy ============ */
 function renderHoy(){
  const nx=nextLesson(),exd=EX[DAILY[dayNum%DAILY.length]];
@@ -1102,6 +1153,7 @@ function renderHoy(){
   <a class="card" href="#mastil"><span class="tag" style="background:var(--teal)">Nuevo</span><h2>Conoce el mástil</h2><p>Encuentra la nota, escalas para el requinto y tus requintos paso a paso, con estrellas y XP.</p></a>
   <a class="card" href="#herramientas"><span class="tag" style="background:var(--blue)">Antes de tocar</span><h2>Acordes</h2><p>Cada acorde con 3 ejercicios: básico, en bachata y en corrido. Y el metrónomo.</p></a>
  </div>
+ <section style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tu profe dice</h2><a href="#profe">Ver todos</a></div>${profeCard(PROFE_ALL[dayNum%PROFE_ALL.length],1)}</section>
  <section class="card tipw" id="tipW" aria-label="Teoría del día" style="margin-top:14px"></section>`;
  renderTipsWidget($('#tipW'));renderProg($('#progW'));renderGtr($('#gtrW'));
  if(nx)$('#goLesson').onclick=()=>openLesson(nx.u,nx.li);
@@ -2071,13 +2123,13 @@ function renderMastil(){
 addEventListener('keydown',e=>{if(e.code==='Space'&&LW&&location.hash==='#mastil'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName)){e.preventDefault();$('#lnext')?.click()}});
 
 /* ============ navegación ============ */
-const VIEWS=['hoy','aprender','tocar','canciones','mastil','herramientas'];
+const VIEWS=['hoy','aprender','tocar','canciones','mastil','herramientas','profe'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
  stopAll();closeSheet();
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({hoy:renderHoy,aprender:renderLearn,tocar:renderTocar,canciones:renderSongs,mastil:renderMastil,herramientas:renderTools})[v]();
+ ({hoy:renderHoy,aprender:renderLearn,tocar:renderTocar,canciones:renderSongs,mastil:renderMastil,herramientas:renderTools,profe:renderProfe})[v]();
  renderTop();snap();
 }
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -2087,7 +2139,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=25;let UPDS=false;
+const APPV=26;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
