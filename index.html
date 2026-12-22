@@ -740,7 +740,8 @@ const SONGS=[
  {id:'llevame',t:'Llévame contigo',a:'Romeo Santos',k:'G',capo:3,bpm:120,note:'Con capo 3 tocas formas fáciles, sin cejilla.',src:[['acordesweb.com','https://acordesweb.com/cancion/romeo-santos/llevame-contigo']],parts:[['Verso','D G D Em D C Am G C D D G D Em D C Am G C D'],['Coro','G D C Am D G D C Am D Em D C D Em D C G C G D'],['Verso 2','G D Em D C Am C D']]},
  {id:'tormenta',t:'La tormenta',a:'Aventura',k:'G',capo:5,bpm:120,note:'Original en Do: con capo 5 tocas formas fáciles.',src:[['lacuerda.net','https://acordes.lacuerda.net/aventura/la_tormenta.shtml']],parts:[['Verso','G D Am Em D G D Am Em D'],['Precoro','Am Am F F G D'],['Puente','Am Em Am Em D'],['Coro','Am Em D Am Em D Am Em D']]},
  {id:'perdedor',t:'El perdedor',a:'Aventura',k:'Am',capo:5,bpm:125,note:'Original en Re menor: con capo 5 tocas formas fáciles.',src:[['lacuerda.net','https://acordes.lacuerda.net/aventura/el_perdedor.shtml']],parts:[['Intro','C D Em C D Em'],['Verso','Am F G Am F G Am F G Am F G Am G F G'],['Coro','C G F G C G F G Am G Am F G F G C G F G'],['Interludio','Am G F G']]},
- {id:'beso',t:'El beso que no le di',a:'Romeo Santos',k:'Em',capo:0,bpm:120,note:'La más larga: usa Bm y Cm fáciles y D/F#.',src:[['guitartabsexplorer.com','https://www.guitartabsexplorer.com/santos-romeo/el-beso-que-no-le-di-chords']],parts:[['Intro','Em C D Em Em C D Bm C C D Am Am Em Em'],['Verso','Bm C G D/F# Em Bm C D D D7 Bm'],['Estribillo','Em C D Em C G D Em Am Bm Em C D Em C D7 C Cm D Em'],['Solo','C D Bm C C D Am Am Em Em C Em C Em C Em C Em'],['Final','Em D Em D Em D Em D Em D Em']]}
+ {id:'beso',t:'El beso que no le di',a:'Romeo Santos',k:'Em',capo:0,bpm:120,note:'La más larga: usa Bm y Cm fáciles y D/F#.',src:[['guitartabsexplorer.com','https://www.guitartabsexplorer.com/santos-romeo/el-beso-que-no-le-di-chords']],parts:[['Intro','Em C D Em Em C D Bm C C D Am Am Em Em'],['Verso','Bm C G D/F# Em Bm C D D D7 Bm'],['Estribillo','Em C D Em C G D Em Am Bm Em C D Em C D7 C Cm D Em'],['Solo','C D Bm C C D Am Am Em Em C Em C Em C Em C Em'],['Final','Em D Em D Em D Em D Em D Em']]},
+ {id:'intheend',t:'In the End',a:'Linkin Park',k:'Em',capo:0,bpm:104,style:'rock',note:'Em con formas abiertas. Para tocarla con el disco, afina las 6 cuerdas medio tono más abajo (el original va en Re# menor).',src:[['hooktheory.com','https://hooktheory.com/theorytab/view/linkin-park/in-the-end']],parts:[['Intro','Em D C D Em D C D'],['Verso','Em D C D Em D C D'],['Estribillo','Em G D C D Em G D C B7'],['Puente','C Em D C D Em D C D Em G D C D Em G D C']]}
 ];
 
 /* ============ estado ============ */
@@ -1170,7 +1171,7 @@ let curSong=null,SQ='',SP=null,songTab='guia',IMP={m:'pegar',t:'',a:'',x:'',q:''
 const allSongs=()=>SONGS.concat(S.my||[]);
 const seqOf=sg=>sg.parts.flatMap(p=>p[1].split(/\s+/).filter(Boolean));
 const uniq=a=>[...new Set(a)];
-const DEFSTY={timidez:'bachata',marlboro:'corrido',debate:'bachata',vuelva:'bachata',nina:'bachata',llevame:'bachata',tormenta:'bachata',perdedor:'bachata',beso:'bachata'};
+const DEFSTY={timidez:'bachata',marlboro:'corrido',debate:'bachata',vuelva:'bachata',nina:'bachata',llevame:'bachata',tormenta:'bachata',perdedor:'bachata',beso:'bachata',intheend:'rock'};
 const pref=sg=>{const p=S.pref[sg.id]||(S.pref[sg.id]={tr:0,capo:sg.capo||0,bpm:sg.bpm||100});if(!p.style)p.style=sg.style||DEFSTY[sg.id]||'balada';return p};
 
 /* estilos de la guitarra acompañante: 8 corcheas por compás */
@@ -1178,6 +1179,7 @@ const STY={
  bachata:{t:'Bachata',bpm:125,pat:['B','','↓','↑','B5','','↓','↑'],tip:'Bajo en el 1 y en el 3; en los “y”, rasgueo corto y apagado con el canto de la mano (palm mute) en las cuerdas 4 a 1. Es un ritmo base para empezar: la segunda guitarra de bachata suele arpegiar.'},
  corrido:{t:'Corrido tumbado',bpm:90,pat:['B','','↓','','B5','','↓',''],tip:'Se cuenta en 2: bajo, rasgueo, bajo, rasgueo. Alterna el bajo entre la raíz y el segundo bajo, y apaga un poco las cuerdas para que suene seco.'},
  balada:{t:'Balada / pop',bpm:80,pat:['↓','','↓','↑','','↑','↓','↑'],tip:'El rasgueo más usado: abajo, abajo-arriba, arriba-abajo-arriba. La mano derecha nunca para: en los huecos pasa sin tocar las cuerdas.'},
+ rock:{t:'Rock',bpm:104,pat:['B','','↓','↑','B5','','↓','↑'],tip:'Bajo en el 1 y en el 3 con la púa apagando un poco con el canto de la mano (palm mute); en el 2 y el 4 rasgueo fuerte hacia abajo y un arriba corto en las cuerdas agudas.'},
  cumbia:{t:'Cumbia',bpm:95,pat:['B','↑','↓','↑','B5','↑','↓','↑'],tip:'Bajo en el 1 y en el 3, y el acorde a contratiempo, corto y picado.'}
 };
 function bassPos(n){
@@ -1201,6 +1203,7 @@ function bassAt(m,dur,t,list){const o=AC.createOscillator(),o2=AC.createOscillat
 function bandSlot(style,name,sl,t,list){
  const bn=name.includes('/')?name.split('/')[1]:name,x=parse(bn)||{r:4},minor=isMinor(name.split('/')[0]),root=28+((x.r-4+12)%12),fifth=root+7;
  if(style==='corrido'){if(sl===0)bassAt(root,.4,t,list);if(sl===4)bassAt(fifth>=40?fifth-12:fifth,.4,t,list);if(sl%2===0)hitAt('guira',sl%4===0?.12:.07,t,list);if(sl===2||sl===6)hitAt('bongoB',.25,t,list);return}
+ if(style==='rock'){if(sl===0||sl===3||sl===4)bassAt(root,.35,t,list);hitAt('guira',.05,t,list);if(sl===0||sl===5)hitAt('bombo',.5,t,list);if(sl===2||sl===6)hitAt('bongoB',.3,t,list);return}
  if(style==='cumbia'){hitAt('guira',sl%2?.11:.06,t,list);if(sl===0)bassAt(root,.3,t,list);if(sl===3)bassAt(fifth>=40?fifth-12:fifth,.2,t,list);if(sl===4)bassAt(fifth>=40?fifth-12:fifth,.3,t,list);if(sl===2||sl===6)hitAt('bongoA',.2,t,list);return}
  if(style==='balada'){if(sl===0)bassAt(root,.8,t,list);if(sl===4)bassAt(fifth>=40?fifth-12:fifth,.7,t,list);if(sl%2===0)hitAt('guira',.05,t,list);if(sl===4)hitAt('bongoB',.22,t,list);return}
  hitAt('guira',sl%2?.05:.1,t,list);
@@ -2084,7 +2087,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=24;let UPDS=false;
+const APPV=25;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
