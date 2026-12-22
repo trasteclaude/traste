@@ -310,6 +310,7 @@ main h2{position:relative}
 @media (max-width:560px){#skinBtn{padding:4px 9px;font-size:13px;min-height:32px}}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #micChip,.micbtn,#cpLis,#gtrW{display:none!important}
+.ht{background:#0b0d11;border-radius:16px;padding:8px 6px;overflow:hidden;color:#fff;margin-bottom:10px}.ht svg{display:block;width:100%;height:auto;font-family:Rubik,Inter,sans-serif}.htn{display:flex;gap:10px;align-items:baseline;padding:2px 6px 4px}.htnow{font-size:26px}.htnx{color:#a9b1bb;font-size:15px}.vht .stage{display:none}.vpista .htw{display:none}.gvht .gbig{display:none}
 </style>
 </head>
 <body>
@@ -816,14 +817,111 @@ function openChord(n){
 function stopAll(){if(PL)PL.stop();cpStop();zoneStop();songStop();metroStop();pvStop();guideStop();if(LP||LW)lightStop()}
 
 /* ============ la pista (motor de juego) ============ */
+
+/* ============ mano y tab (como un vídeo tutorial): la misma vista en Tocar y en Canciones ============ */
+const HTFD={1:'#ff6577',2:'#35d3bd',3:'#8aa2ff',4:'#ffb938',P:'#c3cad3'},HTLET=['','e','B','G','D','A','E'];
+const htView=()=>S.view==='pista'?'pista':'ht';
+const htPos=n=>{const sh=shape(n);return sh?sh.p.map((p,i)=>p===null?null:{c:6-i,f:p?p[0]:0,d:p?p[1]:0}).filter(Boolean):[]};
+function htPart(steps,hits){
+ const fs=steps.flatMap(st=>st.pos).filter(p=>p.f&&p.d!=='P').map(p=>p.f),mx=fs.length?Math.max(...fs):1,mn=fs.length?Math.min(...fs):1;
+ const B=mx<=5?1:Math.max(1,Math.min(mn,mx-4)),N=Math.max(5,mx-B+1);
+ const riff=!steps.some(st=>st.ch),nf=steps.filter(st=>!st.ch).map(st=>st.pos[0]).filter(p=>p&&p.f);
+ return {steps,evs:hits,total:Math.max(4,...steps.map(st=>st.t+st.b)),riff,B,N,base:nf.length?Math.max(B,Math.min(...nf.map(p=>p.f-(p.d||1)+1))):B};
+}
+/* eventos del reproductor de Tocar → pasos de la mano y golpes de la tab */
+function htFromEv(evs){const steps=[],hits=[];let last=null;
+ evs.forEach(e=>{if(e.z)return;let pos,ch=null,name;
+  if(e.ch){ch=e.ch;name=e.ch;pos=htPos(e.ch)}else{pos=[{c:e.s,f:e.f,d:e.f?(e.d||Math.min(4,e.f)):0}];name=e.s+'-'+e.f}
+  if(last&&ch&&last.ch===ch&&last.t+last.b>=e.b-.01)last.b=Math.max(last.b,e.b+(e.n||1)-last.t);else{last={t:e.b,b:e.n||1,ch,name,pos};steps.push(last)}
+  const i=steps.length-1;
+  if(e.k)hits.push({t:e.b,i,lab:e.k==='u'?'↑':'↓',pos:e.k==='u'?pos.filter(p=>p.c<=3):pos});
+  else if(e.ch)for(let j=0;j<(e.n||1);j++)hits.push({t:e.b+j,i,lab:'↓'});
+  else hits.push({t:e.b,i})});
+ return htPart(steps,hits)}
+/* acordes de una canción + rasgueo del estilo → pasos y golpes (bajos y rasgueos) */
+function htFromSong(seq,per,pat){const steps=[],hits=[];
+ seq.forEach((n,i)=>{const pos=htPos(n),st={t:i*per,b:per,ch:n,name:n,pos};steps.push(st);const bp=bassPos(n);
+  for(let k=0;k<per*2;k++){const x=pat[k%8];if(!x)continue;const t=st.t+k/2;
+   if((x==='B'||x==='B5')&&bp){const o=x==='B'?bp.b:bp.a;hits.push({t,i,pos:[{c:o.s,f:o.f,d:o.d}]})}
+   else if(x==='↓')hits.push({t,i,lab:'↓',pos:pos.filter(p=>p.c<=4)});
+   else if(x==='↑')hits.push({t,i,lab:'↑',pos:pos.filter(p=>p.c<=3)})}});
+ return htPart(steps,hits)}
+function htGeo(H,P){const W=Math.max(320,Math.min(760,H.el.clientWidth||380)),x0=44,N=P.N,fw=(W-x0-8)/N,dy=Math.min(30,W/16),y0=44;
+ return {W,x0,N,fw,dy,y0,B:P.B,fx:f=>x0+(f-P.B+.58)*fw,y:c=>y0+(6-c)*dy,bot:y0+5*dy}}
+function htTips(P,st,G){
+ const by={};st.pos.forEach(p=>{if(p.f)(by[p.f]=by[p.f]||new Set()).add(p.d)});
+ const px=(f,d)=>{const a=[...by[f]].sort(),n=a.length;return G.fx(f)+(n>1?(a.indexOf(d)-(n-1)/2)*.27*G.fw:0)};
+ const dots=st.pos.map(p=>({...p,x:p.f?px(p.f,p.d):G.x0-13,y:G.y(p.c)})),tips={};
+ const act=dots.filter(p=>p.f&&p.d!=='P');
+ for(let d=1;d<=4;d++){const a=act.filter(p=>p.d==d).sort((p,q)=>q.c-p.c)[0];if(a)tips[d]={x:a.x,y:a.y,on:1}}
+ const ref=act[0],b0=P.riff||!ref?P.base:Math.max(G.B,ref.f-ref.d+1);
+ for(let d=1;d<=4;d++)if(!tips[d]){
+  let x=G.fx(Math.min(G.B+G.N-1,b0+d-1));
+  for(let k=d-1;k>0;k--)if(tips[k]){x=Math.max(x,tips[k].x+G.fw*.3*(d-k));break}
+  for(let k=d+1;k<5;k++)if(tips[k]&&tips[k].on){x=Math.min(x,tips[k].x-G.fw*.3*(k-d));break}
+  tips[d]={x,y:P.riff?G.y([0,4,4,3,2][d])+G.dy*.5:G.bot+G.dy*.55,on:0}}
+ return {tips,dots}}
+function htFinger(k,t,w1,w2){const L=[],R=[],n=10,m={x:(k.x*.35+t.x*.65),y:k.y*.55+t.y*.45};
+ for(let i=0;i<=n;i++){const u=i/n,v=1-u,x=v*v*k.x+2*u*v*m.x+u*u*t.x,y=v*v*k.y+2*u*v*m.y+u*u*t.y;
+  const dx=2*v*(m.x-k.x)+2*u*(t.x-m.x),dy=2*v*(m.y-k.y)+2*u*(t.y-m.y),l=Math.hypot(dx,dy)||1,w=w1+(w2-w1)*u+Math.sin(u*Math.PI*2)*w2*.06;
+  L.push([x+dy/l*w,y-dx/l*w]);R.push([x-dy/l*w,y+dx/l*w])}
+ const f=p=>p.map(q=>q.toFixed(1)).join(' ');
+ return 'M'+L.map(f).join('L')+`A${w2} ${w2} 0 0 1 ${f(R[n])}L`+R.reverse().map(f).join('L')+'Z'}
+function htHand(P,st,tips,dots,G){
+ const {W,x0,N,fw,dy,y0,y,bot}=G,H=bot+dy*5.6,w2=Math.min(fw*.2,dy*.62),w1=w2*1.3;
+ const mid=(tips[1].x+tips[4].x)/2,sp=Math.max(w1*1.75,Math.min(fw*.72,(tips[4].x-tips[1].x)/3*.85));
+ const K={};for(let d=1;d<=4;d++)K[d]={x:mid+(d-2.5)*sp,y:bot+dy*[0,3.3,3,3.1,3.5][d]};
+ let s=`<svg viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="Mano izquierda sobre el mástil: ${esc(st.name)}"><defs>`;
+ for(let d=1;d<=4;d++)s+=`<linearGradient id="htg${d}" gradientUnits="userSpaceOnUse" x1="${K[d].x}" y1="${K[d].y}" x2="${tips[d].x}" y2="${tips[d].y}"><stop offset=".18" stop-color="#6d7787" stop-opacity="0"/><stop offset=".6" stop-color="${FC[d]}"/></linearGradient>`;
+ s+='</defs>';
+ for(let f=1;f<=N;f++)s+=`<rect x="${x0+(f-1)*fw}" y="${y0-dy*.6}" width="${fw}" height="${dy*6.2}" fill="${f%2?'#23272f':'#343a45'}"/><text x="${x0+(f-.5)*fw}" y="20" text-anchor="middle" font-size="19" fill="#fff">${G.B+f-1}</text>`;
+ const tk={x:K[1].x-w1*.2,y:K[1].y+dy*1.6},tt={x:K[1].x-w1*2.6,y:bot+dy*1.5},thumb=htFinger(tk,tt,w1*1.25,w2*1.15);
+ const l=K[1].x-w1,rr=K[4].x+w1,palm=`M${l} ${K[1].y}Q${l} ${K[1].y-dy*.75} ${K[1].x} ${K[1].y-dy*.75}L${K[4].x} ${K[4].y-dy*.75}Q${rr} ${K[4].y-dy*.75} ${rr} ${K[4].y}Q${rr+w1*.2} ${H-dy} ${rr-w1*.7} ${H+6}L${l+w1*.6} ${H+6}Q${l-w1*.9} ${H-dy} ${l} ${K[1].y}Z`;
+ for(let f=0;f<=N;f++)s+=`<line x1="${x0+f*fw}" x2="${x0+f*fw}" y1="${y0-dy*.6}" y2="${bot+dy*.6}" stroke="${f||G.B>1?'#aeb6c1':'#fff'}" stroke-width="${f||G.B>1?2.5:8}"/>`;
+ const hit=new Map(dots.map(p=>[p.c,p]));
+ for(let c=6;c>=1;c--){const h=hit.has(c);s+=`<line x1="${x0}" x2="${W}" y1="${y(c)}" y2="${y(c)}" stroke="${h?'#ffe27a':'#c6ccd5'}" stroke-width="${.8+c*.38+(h?.8:0)}"/><text x="4" y="${y(c)+5}" font-size="15" fill="${h?'#ffe27a':'#a9b1bb'}">${c}</text>`;
+  if(!h&&st.ch)s+=`<text x="${x0-14}" y="${y(c)+6}" text-anchor="middle" font-size="17" fill="#ff6577">×</text>`}
+ const F={};for(let d=1;d<=4;d++)F[d]=htFinger(K[d],{x:tips[d].x,y:tips[d].y+w2*.35},w1,w2);
+ const all=[thumb,palm,F[1],F[2],F[3],F[4]];
+ s+=`<g opacity=".62">${all.map(p=>`<path d="${p}" fill="none" stroke="#e3e8ef" stroke-width="3"/>`).join('')}${all.map(p=>`<path d="${p}" fill="#6d7787"/>`).join('')}</g>`;
+ for(let d=1;d<=4;d++)if(tips[d].on)s+=`<path d="${F[d]}" fill="url(#htg${d})" opacity=".78"/>`;
+ const dot=(x,yy,d,on)=>`<circle cx="${x}" cy="${yy}" r="${dy*.44}" fill="${on?FC[d]:'#8b94a1'}" stroke="#fff" stroke-width="${on?2.5:1}"/><text x="${x}" y="${yy+dy*.2}" text-anchor="middle" font-size="${dy*.58}" fill="${on?'#fff':'#15181d'}">${d}</text>`;
+ for(let d=1;d<=4;d++)if(!tips[d].on)s+=dot(tips[d].x,tips[d].y,d,0);
+ dots.forEach(p=>{if(!p.f)s+=`<circle cx="${p.x}" cy="${p.y}" r="${dy*.27}" fill="#0b0d11" stroke="#ffe27a" stroke-width="2.5"/>`;else s+=dot(p.x,p.y,p.d,1)});
+ return s+'</svg>'}
+function htTab(P,beat,G){
+ const W=G.W,x0=34,gap=26,y0=52,H=y0+5*gap+24,pg=Math.floor(Math.max(0,beat)/8)*8,bw=(W-x0-6)/2;
+ const X=t=>{const b=Math.floor((t-pg)/4);return x0+b*bw+20+((t-pg)-b*4)/4*(bw-22)};
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tab con cursor"><rect width="${W}" height="1.5" fill="#35d3bd"/>`;
+ for(let c=1;c<=6;c++){const yy=y0+(c-1)*gap;s+=`<line x1="${x0}" x2="${W}" y1="${yy}" y2="${yy}" stroke="#59616d"/><text x="4" y="${yy+5}" font-size="14" fill="#c3cad3">${c}<tspan dx="3" font-size="13" fill="#8b94a1">${HTLET[c]}</tspan></text>`}
+ for(let b=0;b<2;b++){const x=x0+b*bw,t=pg+b*4;if(t<P.total||b===0)s+=`<line x1="${x}" x2="${x}" y1="${y0-10}" y2="${y0+5*gap+10}" stroke="#aeb6c1" stroke-width="2"/><text x="${x+3}" y="19" font-size="14" fill="#8b94a1">${t/4+1}</text>`}
+ const px=X(Math.max(pg,beat));
+ s+=`<rect x="${px-7}" y="26" width="14" height="${H-26}" fill="#d9f25a" opacity=".22"/><rect x="${px-1.5}" y="26" width="3" height="${H-26}" fill="#d9f25a"/>`;
+ const shown=new Set();
+ P.evs.filter(e=>e.t>=pg&&e.t<pg+8).forEach((e,k,a)=>{const st=P.steps[e.i],x=X(e.t),nx=a[k+1],dur=nx?nx.t-e.t:1,on=beat>=e.t-.02&&beat<e.t+Math.min(1,dur)-.02,past=beat>e.t;
+  if(st.ch&&!shown.has(e.i)){shown.add(e.i);s+=`<text x="${x+9}" y="40" font-size="17" fill="#ffe27a">${esc(st.ch)}</text>`}
+  if(e.lab&&!st.ch)s+=`<text x="${x}" y="38" text-anchor="middle" font-size="15" fill="#c3cad3">${e.lab}</text>`;
+  (e.pos||st.pos).forEach(p=>{const yy=y0+(p.c-1)*gap,k2=on||past?(p.f?HTFD[p.d]||'#fff':'#ffe27a'):'#d5dae1';
+   s+=`<rect x="${x-9}" y="${yy-11}" width="18" height="22" fill="#0b0d11"/><text x="${x}" y="${yy+(on?8:7)}" text-anchor="middle" font-size="${on?24:19}" fill="${k2}" opacity="${past&&!on?.6:1}">${p.f}</text>`});
+  if(e.lab&&st.ch)s+=`<text x="${x}" y="${H-4}" text-anchor="middle" font-size="14" fill="#8b94a1">${e.lab}</text>`});
+ return s+'</svg>'}
+function htMount(el){el.innerHTML='<div class="ht"><div class="htn"><b class="htnow"></b><span class="htnx"></span></div><div class="htm"></div><div class="htt"></div></div>';return {el,P:null,si:-2,lt:null}}
+function htSet(H,P){H.P=P;H.si=-2;H.lt=null;htDraw(H,-1)}
+function htDraw(H,beat){const P=H.P;if(!P||!H.el.isConnected||!P.steps.length)return;const G=htGeo(H,P);
+ let i=P.steps.findIndex(st=>beat>=st.t-.04&&beat<st.t+st.b-.04);if(i<0)i=beat<0?0:P.steps.length-1;
+ if(i!==H.si||H.w!==G.W){H.si=i;H.w=G.W;const st=P.steps[i],{tips,dots}=htTips(P,st,G);H.el.querySelector('.htm').innerHTML=htHand(P,st,tips,dots,G);
+  const nx=P.steps[i+1];H.el.querySelector('.htnow').textContent=st.name;H.el.querySelector('.htnx').textContent=nx?'luego '+nx.name:''}
+ const q=Math.round(beat*16)/16;if(q!==H.lt){H.lt=q;H.el.querySelector('.htt').innerHTML=htTab(P,beat,G)}}
 let PL=null;
 function mountPlayer(host,ex,onDone){
  if(PL)PL.stop();
  const P={ex,bpm:ex.bpm,run:false,guide:!MIC,metro:true,list:[],ev:[],on:-9,pr:0};PL=P;
- host.innerHTML=`<div class="stage"><canvas class="hw" role="img" aria-label="Pista de notas: ${esc(ex.t)}"></canvas></div>
+ host.classList.toggle('vht',htView()==='ht');host.classList.toggle('vpista',htView()!=='ht');
+ host.innerHTML=`<div class="htw"></div><div class="stage"><canvas class="hw" role="img" aria-label="Pista de notas: ${esc(ex.t)}"></canvas></div>
  <div class="ctl">
   <button type="button" class="go pgo">▶ Empezar</button>
   <label class="row">Velocidad <input type="range" class="pbpm" min="40" max="160" step="5" value="${ex.bpm}" aria-label="Velocidad en pulsos por minuto"><b class="pbv">${ex.bpm}</b> BPM</label>
+  <button type="button" class="tg pvw ghost" aria-pressed="${htView()==='ht'}">${htView()==='ht'?'Vista: mano y tab':'Vista: pista'}</button>
   <button type="button" class="tg pmt ghost" aria-pressed="true">Metrónomo</button>
   <button type="button" class="tg pgd ghost" aria-pressed="${P.guide}">Sonido guía</button>
   <button type="button" class="tg micbtn ghost" aria-pressed="${!!MIC}">${MIC?'Micrófono: sí':'Micrófono: no'}</button>
@@ -831,7 +929,8 @@ function mountPlayer(host,ex,onDone){
  </div>
  <p class="hud soft">${MIC?'Te escucho. Toca cada nota o rasgueo cuando llegue a la línea amarilla. En los rasgueos puntúo que suenen a tiempo. Con micrófono, mejor con el sonido guía apagado o con auriculares.':'Practica con la pista y valórate al final, o sube una grabación tuya.'}</p>
  <div class="res"></div>`;
- const q=s=>host.querySelector(s),cv=q('canvas'),g=cv.getContext('2d');
+ const q=s=>host.querySelector(s),cv=q('canvas'),g=cv.getContext('2d'),HT=htMount(q('.htw'));htSet(HT,htFromEv(ex.ev));
+ q('.pvw').onclick=e=>{S.view=htView()==='ht'?'pista':'ht';save();const v=htView()==='ht';host.classList.toggle('vht',v);host.classList.toggle('vpista',!v);e.currentTarget.setAttribute('aria-pressed',v);e.currentTarget.textContent=v?'Vista: mano y tab':'Vista: pista';HT.si=-2;HT.lt=null;draw(P.run?(AC.currentTime-P.t0)/P.spb:-1.5)};
  P.last=Math.max(...ex.ev.map(e=>e.b+(e.n||1)));
  q('.pbpm').oninput=e=>{P.bpm=+e.target.value;q('.pbv').textContent=P.bpm};
  q('.pmt').onclick=e=>{P.metro=!P.metro;e.currentTarget.setAttribute('aria-pressed',P.metro)};
@@ -871,6 +970,7 @@ function mountPlayer(host,ex,onDone){
  }
  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
  function draw(beat){
+  if(htView()==='ht')htDraw(HT,beat);
   const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#20150e';g.fillRect(0,0,W,H);
@@ -1272,6 +1372,7 @@ function guideTab(T,sg,pf,sh){
  const patRow=(n,cur)=>{const bp=bassPos(n);return st.pat.map((x,k)=>`<div class="${k===cur?'on':''}"><small>${cnt[k]}</small><b>${x==='B'?chip(bp&&bp.b):x==='B5'?chip(bp&&bp.a):x||'·'}</b></div>`).join('')};
  T.innerHTML=`${pf.capo?`<p class="note">Pon el capo en el traste ${pf.capo} antes de empezar.</p>`:''}
  <div class="row" role="group" aria-label="Parte">${sg.parts.map((p,i)=>`<button type="button" class="ghost tg gpart" data-i="${i}" aria-pressed="${i===pi}">${esc(p[0])}</button>`).join('')}</div>
+ <div class="htw" id="gHT"></div>
  <div class="gnow">
   <div class="gbig"><button type="button" class="dg" id="gD" data-ch="${esc(seq[0])}" aria-label="Escuchar ${esc(seq[0])}">${chordSVG(shape(seq[0]))}</button><p class="soft" style="margin:4px 0 0">Cuerda 6 (la gruesa) arriba, cuerda 1 (la fina) abajo. El aro amarillo marca las cuerdas que suenan en cada golpe.</p></div>
   <div class="gside"><div class="gnm" id="gN">${esc(seq[0])}</div><small class="soft">luego</small><div class="gnx" id="gNx">${esc(seq[1]||'fin')}</div><div class="gmini" id="gM">${seq[1]?chordSVG(shape(seq[1])):''}</div></div>
@@ -1285,9 +1386,12 @@ function guideTab(T,sg,pf,sh){
   <label class="row" for="gbpm">Tempo <input type="range" id="gbpm" min="50" max="160" step="5" value="${pf.bpm}"><b id="gbv">${pf.bpm}</b></label>
  </div>
  <div class="row" role="group" aria-label="Pulsos por acorde" style="margin-top:8px">${[2,4,8].map(p=>`<button type="button" class="ghost tg gper" data-p="${p}" aria-pressed="${GD.per===p}">${p} pulsos por acorde</button>`).join('')}</div>
- <div class="row" style="margin-top:8px"><button type="button" class="ghost tg" id="gband" aria-pressed="${GD.band}">Banda de fondo</button><button type="button" class="ghost tg" id="ggtr" aria-pressed="${GD.gtr}">Guitarra guía</button><button type="button" class="ghost tg" id="gclk" aria-pressed="${GD.click}">Clic</button></div>
+ <div class="row" style="margin-top:8px"><button type="button" class="ghost tg" id="gview" aria-pressed="${htView()==='ht'}">${htView()==='ht'?'Vista: mano y tab':'Vista: diagrama'}</button><button type="button" class="ghost tg" id="gband" aria-pressed="${GD.band}">Banda de fondo</button><button type="button" class="ghost tg" id="ggtr" aria-pressed="${GD.gtr}">Guitarra guía</button><button type="button" class="ghost tg" id="gclk" aria-pressed="${GD.click}">Clic</button></div>
  <button type="button" class="go" id="ggo" style="width:100%;margin-top:12px">${GD.band?'▶ Tocar con guía y banda':'▶ Tocar con guía'}</button>
  <p class="soft" style="margin-top:8px">Entran 4 pulsos de cuenta y cambias cuando cambia el acorde. La banda (bajo, güira y bongó) sigue los acordes al tempo que elijas. Es un ritmo típico del estilo, no la grabación.</p>`;
+ T.classList.toggle('gvht',htView()==='ht');$('#gHT').hidden=htView()!=='ht';
+ const GH=htMount($('#gHT'));htSet(GH,htFromSong(seq,GD.per,st.pat));
+ $('#gview').onclick=()=>{S.view=htView()==='ht'?'pista':'ht';save();re()};
  const re=()=>{guideStop();guideTab(T,sg,pf,sh)};
  T.querySelectorAll('.gpart').forEach(b=>b.onclick=()=>{GD.part=+b.dataset.i;re()});
  T.querySelectorAll('.gper').forEach(b=>b.onclick=()=>{GD.per=+b.dataset.p;re()});
@@ -1304,6 +1408,7 @@ function guideTab(T,sg,pf,sh){
     me.q.push([t,k]);me.k++}},40);
   $('#ggo').textContent='■ Parar';
   const paint=()=>{if(GP!==me)return;if(!$('#gD')){guideStop();return}
+   if(htView()==='ht')htDraw(GH,(AC.currentTime-me.t0)/spb);
    while(me.q.length&&me.q[0][0]<=AC.currentTime){const [,k]=me.q.shift();
     if(k<0){if(k%2===0)$('#gN').textContent=String(-k/2);continue}
     const i=Math.floor(k/slots),n=seq[i],sl=k%8;
@@ -2139,7 +2244,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=26;let UPDS=false;
+const APPV=27;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
