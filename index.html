@@ -311,6 +311,35 @@ main h2{position:relative}
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #micChip,.micbtn,#cpLis,#gtrW{display:none!important}
 .ht{background:#0b0d11;border-radius:16px;padding:8px 6px;overflow:hidden;color:#fff;margin-bottom:10px}.ht svg{display:block;width:100%;height:auto;font-family:Rubik,Inter,sans-serif}.htn{display:flex;gap:10px;align-items:baseline;padding:2px 6px 4px}.htnow{font-size:26px}.htnx{color:#a9b1bb;font-size:15px}.vht .stage{display:none}.vpista .htw{display:none}.gvht .gbig{display:none}
+
+/* ===== viaje: de cero (inspirado en Guitar Zero) ===== */
+.vjtop{background:radial-gradient(110% 120% at 85% 0%,#3a2f7a,transparent 62%),#16142a;color:#eef0f7;border-radius:20px;padding:20px 16px 16px;margin-bottom:18px}
+.vjtop p{color:#c9c8dc}.vjtop h1{margin-bottom:.2em}
+.vjneck{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:9px solid #e8dcc0;background:linear-gradient(#5a3822,#3d2413);position:relative;border-radius:3px 8px 8px 3px;margin-top:14px;isolation:isolate}
+.vjneck::before{content:'';position:absolute;inset:9px 0;z-index:0;pointer-events:none;background:linear-gradient(#d9d2c4 2px,transparent 2px) 0 0/100% calc((100% - 2px)/5)}
+.vjf{position:relative;z-index:1;min-height:118px;border-radius:0;background:none;border-right:4px solid #c9ced6;padding:0;color:#fff}
+.vjf i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 18px Rubik,sans-serif;background:#0f0e17;border:3px solid #8f8cb5}
+.vjf.ok1 i{background:#1b998b;border-color:#1b998b}.vjf[aria-pressed=true] i{background:#ffd23f;border-color:#ffd23f;color:#16121f}
+.vjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;align-items:start;margin:14px 0}
+.vjch>h2{font-size:clamp(26px,5vw,38px)}
+.vjpic{background:#fbfaff;color:#20150e;border-radius:16px;padding:12px;margin-top:12px}.vjpic svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}.vjpic p{margin:8px 0 0}.vjpic .ghost{background:#fff;color:#20150e;border-color:#cfcbe0}.vjpic .ghost[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f}
+.vjthink{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.vjthink p{margin:0;border-radius:14px;padding:12px 14px;border:1px solid var(--line);font-size:18px;line-height:1.35}.vjthink b{display:block;font-size:14px}
+.vjthink .old{color:var(--soft)}.vjthink .new{background:#ffd23f;color:#16121f;border-color:#ffd23f}
+.vjbig{font:800 56px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
+.vjten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px 0}.vjten i{aspect-ratio:1;border-radius:50%;border:2px solid var(--soft)}.vjten .y{background:#1b998b;border-color:#1b998b}.vjten .n{background:#d7263d;border-color:#d7263d}
+.vjtap{width:100%;min-height:130px;font-size:24px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.vjmsg{min-height:1.5em;font-weight:600;margin:10px 0 0}
+.vjch textarea{width:100%;min-height:96px;margin-top:6px}
+.vjslide{transition:transform .7s ease}
+.vjdays{display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}.vjdays button{width:100%;justify-content:flex-start;text-align:left;font-weight:400}.vjdays button[aria-pressed=true]{background:#1b998b;color:#fff;border-color:#1b998b}
+.vjslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.vjslots button{min-height:64px;font-size:22px;padding:4px}.vjslots .now{outline:4px solid #ffd23f}
+@media(max-width:480px){.vjf{min-height:96px;border-right-width:3px}.vjf i{width:32px;height:32px;font-size:16px}}
+.vjhub{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}.vjhub h3{margin:4px 0 6px}
+.vjses{margin-top:24px}.vjst{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.vjst li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px;line-height:1.3}.vjst b{display:block;font-size:19px}
+@media(max-width:600px){.vjst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vsb{min-height:70vh;display:grid;gap:14px;align-content:center;justify-items:center;text-align:center;border-radius:20px;padding:20px;transition:background .5s}.vsb p{font-size:20px;max-width:34ch;margin:0}.vsb h1{margin:0}
+.vsd{display:none;width:26px;height:26px;border-radius:50%;background:#ffd23f}.vsb[data-f=mira] .vsd{display:block;margin-bottom:30px}.vsb[data-f=pausa]{background:#1b998b;color:#fff}.vsb[data-f=quieto]{background:#08080d;color:#8f8cb5}
 </style>
 </head>
 <body>
@@ -322,18 +351,19 @@ main h2{position:relative}
  </div>
 </div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap" id="tabs">
- <a href="#hoy">Hoy</a><a href="#aprender">Aprender</a><a href="#tocar">Tocar</a><a href="#canciones">Canciones</a><a href="#mastil">Mástil</a><a href="#herramientas">Acordes</a><a href="#profe">Profe</a>
+ <a href="#hoy">Hoy</a><a href="#aprender">Aprender</a><a href="#viaje">Viaje</a><a href="#tocar">Tocar</a><a href="#canciones">Canciones</a><a href="#mastil">Mástil</a><a href="#herramientas">Acordes</a><a href="#profe">Profe</a>
 </div></nav>
 <main class="wrap">
  <section class="view" id="v-hoy"><h1>Hoy</h1></section>
  <section class="view" id="v-aprender" hidden><h1>Aprender</h1></section>
+ <section class="view" id="v-viaje" hidden><h1>De cero</h1></section>
  <section class="view" id="v-tocar" hidden><h1>Tocar</h1></section>
  <section class="view" id="v-canciones" hidden><h1>Canciones</h1></section>
  <section class="view" id="v-mastil" hidden><h1>Conoce el mástil</h1></section>
 <section class="view" id="v-herramientas" hidden><h1>Acordes y metrónomo</h1></section>
 <section class="view" id="v-profe" hidden><h1>Tu profe</h1></section>
 </main>
-<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft">Sonido de guitarra: muestras de acústica de acero “MusyngKite” (CC BY-SA 3.0), vía midi-js-soundfonts.</p><p class="soft" id="appv">Versión <b>23</b> · 19 dic 2026</p></footer>
+<footer class="wrap"><p>Notación de tu plan: cuerda 1 = la más fina, <b>cuerda-traste</b> (2-1 = cuerda 2, traste 1). Colores por dedo: 1 rojo, 2 verde, 3 azul, 4 naranja. Las progresiones de las canciones son transcripciones de usuarios: compruébalas con tu oído.</p><p id="saved"></p><p class="soft">Sonido de guitarra: muestras de acústica de acero “MusyngKite” (CC BY-SA 3.0), vía midi-js-soundfonts.</p><p class="soft" id="appv">Versión <b>28</b> · 23 dic 2026</p></footer>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false"></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="Lección"></div>
 
@@ -814,7 +844,7 @@ function openChord(n){
 }
 
 /* ============ parar todo lo que suena ============ */
-function stopAll(){if(PL)PL.stop();cpStop();zoneStop();songStop();metroStop();pvStop();guideStop();if(LP||LW)lightStop()}
+function stopAll(){if(PL)PL.stop();cpStop();zoneStop();songStop();metroStop();pvStop();guideStop();vjStop();if(LP||LW)lightStop()}
 
 /* ============ la pista (motor de juego) ============ */
 
@@ -1250,7 +1280,8 @@ function renderHoy(){
  <div class="grid">
   <a class="card" href="#tocar" id="daily"><span class="tag" style="background:var(--red)">Reto del día</span><h2>${esc(exd.t)}</h2><p>${esc(exd.desc)}</p><p class="stars">${starStr(S.ex[exd.id])}</p></a>
   <a class="card" href="#canciones" id="hoySong"><span class="tag" style="background:var(--teal)">Canción en práctica</span><h2>${esc(sg.t)}</h2><p class="soft">${esc(sg.a)}</p><div class="chips">${uniq(seqOf(sg)).map(c=>`<span class="${isMinor(c)?'m':''}">${esc(c)}</span>`).join('')}</div></a>
-  <a class="card" href="#mastil"><span class="tag" style="background:var(--teal)">Nuevo</span><h2>Conoce el mástil</h2><p>Encuentra la nota, escalas para el requinto y tus requintos paso a paso, con estrellas y XP.</p></a>
+  <a class="card" href="#viaje"><span class="tag" style="background:var(--red)">Nuevo</span><h2>De cero</h2><p>La historia de Guitar Zero en 7 capítulos: una idea para pensar distinto y un experimento con tu guitarra en cada uno.</p></a>
+  <a class="card" href="#mastil"><span class="tag" style="background:var(--teal)">Mástil</span><h2>Conoce el mástil</h2><p>Encuentra la nota, escalas para el requinto y tus requintos paso a paso, con estrellas y XP.</p></a>
   <a class="card" href="#herramientas"><span class="tag" style="background:var(--blue)">Antes de tocar</span><h2>Acordes</h2><p>Cada acorde con 3 ejercicios: básico, en bachata y en corrido. Y el metrónomo.</p></a>
  </div>
  <section style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tu profe dice</h2><a href="#profe">Ver todos</a></div>${profeCard(PROFE_ALL[dayNum%PROFE_ALL.length],1)}</section>
@@ -2227,14 +2258,188 @@ function renderMastil(){
 }
 addEventListener('keydown',e=>{if(e.code==='Space'&&LW&&location.hash==='#mastil'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement?.tagName)){e.preventDefault();$('#lnext')?.click()}});
 
+/* ============ vista: Viaje (de cero) ============ */
+/* Historia contada con palabras propias a partir de entrevistas y reseñas de "Guitar Zero" (Gary Marcus, 2012). Sin texto del libro.
+   Guarda en S.vj: n notas del cuaderno, d capítulos hechos, m medidas de cambios por minuto, y lo elegido en cada experimento. */
+const VJ=()=>S.vj=Object.assign({c:0,n:{},d:{},m:[],pair:'Am E',goal:80,rung:0,weak:0,z:[],zb:60,days:{},ses:[],min:10,song:['Am','G','F','E'],st:'bachata'},S.vj);
+const VJC=[
+ {t:'La puerta no se cierra',old:'Hay una edad para aprender. Si no tienes talento, no lo intentes.',nw:'Todavía no me sale. Mido desde dónde salgo y vuelvo a medir.',
+  p:['Gary Marcus estudiaba cómo aprende la mente. De niño le habían aconsejado dejar la flauta, y de adulto seguía sin ritmo. Con 38 años se enganchó a Guitar Hero, un videojuego con una guitarra de plástico, y al principio no conseguía pasar una canción.',
+   'Cuando por fin la pasó, se hizo una pregunta: ¿y si pruebo con una de verdad? Aprovechó un año sabático y se usó a sí mismo como experimento.',
+   'Se decía que después de cierta edad una habilidad ya no se aprende bien. Marcus defiende otra cosa: la facilidad baja poco a poco, pero no desaparece. Tampoco dice que el talento no exista: ayuda a ir más rápido, pero no hace falta para empezar.'],
+  q:'¿Qué has dejado de intentar porque “no eres de esas personas”?'},
+ {t:'El búho y los escalones',old:'Si no me sale a velocidad normal, no valgo.',nw:'El salto era demasiado grande. Lo parto en escalones.',
+  p:['A unos búhos les pusieron gafas que desplazaban todo lo que veían 23 grados. Los jóvenes se adaptaron. Los adultos, con el salto entero, no.',
+   'Después repitieron la prueba con adultos, pero subiendo poco a poco: primero 6 grados, luego 11, y así. Entonces su cerebro sí cambió. También eran adultos: lo que cambió fue el tamaño del paso.',
+   'Marcus usa esa historia para explicar cómo empezó él: con un método que lo dividía todo en pasos muy pequeños. Es una analogía: un búho no es un guitarrista, pero la idea se puede probar hoy.'],
+  q:'¿Qué trozo de tu canción puedes partir por la mitad?'},
+ {t:'Toca lo que no te sale',old:'Practicar es tocar lo que ya me sale bonito.',nw:'Practicar es buscar el punto débil y quedarme un rato ahí.',
+  p:['El punto débil de Marcus era el ritmo. Cuenta que, si no lo hubiera atacado directamente, seguiría sonando fatal.',
+   'A eso se le llama práctica deliberada: elegir un fallo concreto, trabajarlo en pequeño y comprobar si mejora. Repetir la canción entera esconde el fallo; aislarlo lo enseña.',
+   'También insiste en la constancia. Un poco cada día da para avanzar; una vez por semana, casi no.'],
+  q:'¿En qué segundo exacto se te rompe la canción?'},
+ {t:'La zona del 80 %',old:'Si fallo, voy mal. Si no fallo, voy bien.',nw:'Unos pocos fallos me dicen que la dificultad es la buena.',
+  p:['Hay un punto entre aburrirse y agobiarse: un poco por encima de lo que ya sabes hacer. En psicología se llama zona de desarrollo próximo.',
+   'Una referencia que recoge el libro es acertar alrededor del 80 % de las veces. No es una ley exacta, pero sirve de termómetro: si aciertas siempre, sube; si fallas mucho, baja.',
+   'Así un fallo deja de ser una nota sobre ti y pasa a ser información sobre la velocidad.'],
+  q:'¿Qué te dices cuando fallas? ¿Qué te diría el termómetro?'},
+ {t:'Una forma, no tres dedos',old:'La menor son tres dedos que tengo que colocar.',nw:'La menor es una sola forma, y ya la conozco de otro acorde.',
+  p:['Tu atención solo puede con unas pocas cosas a la vez. La salida es agrupar: letras en palabras, dedos en acordes, acordes en canciones. Marcus compara tocar con leer: nadie nace con ello, se construye.',
+   'Aquí una persona adulta tiene ventaja. Los niños suelen repetir con más paciencia, pero un adulto puede entender el patrón y usarlo como atajo.',
+   'Prueba con el acorde que más cuesta. Mueve la forma y mira qué cambia.'],
+  q:'¿Qué otra cosa que ves como muchas piezas es en realidad una sola?'},
+ {t:'El ritmo es adivinar',old:'El ritmo se tiene o no se tiene.',nw:'El ritmo es una predicción, y puedo entrenarla.',
+  p:['Al escuchar música, tu cerebro apuesta por cuándo llega el siguiente golpe. Acertar gusta, y una sorpresa bien puesta gusta también. Marcus explica así parte del placer de la música.',
+   'La bachata juega a eso: tres tiempos te preparan y el cuarto te golpea.',
+   'El metrónomo te da la respuesta antes de que apuestes. Por eso aquí se calla a la mitad: tienes que llevar el pulso por dentro.'],
+  q:'¿Dónde más en tu día te adelantas o te atrasas?'},
+ {t:'Una banda en cinco días',old:'Ya haré música cuando toque bien.',nw:'Hago música con lo que tengo hoy.',
+  p:['Marcus se apuntó a un campamento de rock para niños. Le tocó el bajo en una banda con chavales de 11 años. El lunes empezaron una canción y el viernes la tocaron en un escenario.',
+   'Pasó miedo y se divirtió. Los niños tenían los dedos más rápidos; él llevaba décadas escuchando canciones y sabía qué les faltaba.',
+   'No terminó siendo una estrella, y él mismo lo cuenta con humor. Terminó tocando con otros e inventando su propia música. Ahora te toca a ti: cuatro acordes y cinco días.'],
+  q:'¿Qué piensas hoy de ti y la guitarra que no pensabas en el primer capítulo?'}];
+const VJW=[['El cambio llega tarde','Toca solo el cambio, sin ritmo: 10 veces despacio, soltando y volviendo a poner todos los dedos a la vez.','emc'],['Una cuerda suena apagada','Pon el acorde y toca cuerda por cuerda de la 6 a la 1. Arquea el dedo que tapa y repite solo esa cuerda.','em4'],['Pierdo el ritmo','Apaga las cuerdas con la mano izquierda y rasguea solo el ritmo. Añade el acorde cuando la derecha vaya sola.','bach_base'],['La menor me cuesta','Forma de Mi mayor, levanta los tres dedos juntos y bájala una cuerda. Ida y vuelta, 10 veces.','amdm'],['La púa se engancha','Asoma solo la punta de la púa. Cuerda 3 al aire, ↓↑ muy pequeño, 1 minuto.','aire'],['No sé qué nota piso','Sube por la cuerda 6 con un solo dedo y di cada nota en voz alta.','notas6']];
+const VJR=[6,11,17,23];
+let VT=null,VK=null;
+function vjStop(){if(VT){clearInterval(VT.tm);VT.list?.forEach(s=>{try{s.stop()}catch(e){}});VT=null}if(VK){clearInterval(VK);VK=null}}
+function vjClick(bpm){stopAll();ac();if(!AC)return;const me={t:AC.currentTime+.1,n:0,list:[]};VT=me;me.tm=setInterval(()=>{while(me.t<AC.currentTime+.15){click(me.t,me.n%4===0,me.list);me.t+=60/bpm;me.n++}},25)}
+const vjOwl=d=>`<svg viewBox="0 0 400 210" role="img" aria-label="Búho con gafas: ve el objetivo desplazado ${d} grados">
+ <g stroke-width="3" fill="none"><path d="M200 128 200 26" stroke="#1b998b"/><path d="M200 128 ${(200+Math.sin(d*Math.PI/180)*330).toFixed(0)} ${(128-Math.cos(d*Math.PI/180)*102).toFixed(0)}" stroke="#d7263d" stroke-dasharray="7 6"/></g>
+ <text x="190" y="24" text-anchor="end" font-size="15" font-weight="700" fill="#11695f">donde suena</text>${d?`<text x="${(d>15?186+Math.sin(d*Math.PI/180)*330:212+Math.sin(d*Math.PI/180)*330).toFixed(0)}" y="${d>15?18:30}" font-size="15" font-weight="700" fill="#b01c30">lo ve a ${d}°</text>`:''}
+ <path d="M132 206C118 150 130 96 200 96s82 54 68 110Z" fill="#a9743f"/><path d="M150 206c-6-34 14-52 50-52s56 18 50 52Z" fill="#e9cfa2"/>
+ <path d="M200 98C168 74 134 92 140 128c5 28 38 38 60 22 22 16 55 6 60-22 6-36-28-54-60-30Z" fill="#fff6e3"/>
+ <g fill="#fff" stroke="#3a5bd9" stroke-width="5"><circle cx="172" cy="124" r="20"/><circle cx="228" cy="124" r="20"/><path d="M192 122h16"/></g>
+ <g fill="#20150e"><circle cx="${172+d*.4}" cy="124" r="9"/><circle cx="${228+d*.4}" cy="124" r="9"/></g><path d="M193 138h14l-7 16Z" fill="#e09a00"/></svg>`;
+const vjShape=on=>{const y=s=>22+(6-s)*26,x=f=>50+(f-.5)*95;return `<svg viewBox="0 0 350 186" role="img" aria-label="La misma forma en Mi mayor y en La menor"><rect x="50" y="8" width="285" height="158" fill="#f4ead9"/><rect x="45" y="8" width="8" height="158" fill="#8a7a62"/>${[1,2,3].map(f=>`<line x1="${50+f*95}" x2="${50+f*95}" y1="8" y2="166" stroke="#b0b0b0" stroke-width="3"/><text x="${x(f)}" y="182" text-anchor="middle" font-size="14" fill="#6e5845">${f}</text>`).join('')}${[1,2,3,4,5,6].map(s=>`<line x1="26" x2="335" y1="${y(s)}" y2="${y(s)}" stroke="#666" stroke-width="${1+(s-1)*.5}"/><text x="6" y="${y(s)+5}" font-size="14" font-weight="700" fill="#6e5845">${s}</text>`).join('')}<g class="vjslide" id="vjsh" style="transform:translateY(${on?26:0}px)"><path d="M${x(1)} ${y(3)}L${x(2)-14} ${y(5)}L${x(2)+14} ${y(4)}Z" fill="#ffd23f" fill-opacity=".55" stroke="#c99a00" stroke-width="3" stroke-linejoin="round"/>${[[1,3,1,0],[2,5,2,-14],[2,4,3,14]].map(([f,s,d,k])=>`<circle cx="${x(f)+k}" cy="${y(s)}" r="13" fill="${FC[d]}"/><text x="${x(f)+k}" y="${y(s)+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${d}</text>`).join('')}</g></svg>`};
+const vjWin=()=>`<svg viewBox="0 0 400 190" role="img" aria-label="La facilidad para aprender baja poco a poco con la edad, no se corta de golpe. Dibujo de la idea, sin datos medidos."><path d="M30 20V150H390" fill="none" stroke="#20150e" stroke-width="2"/><path d="M30 34H150V148H385" fill="none" stroke="#d7263d" stroke-width="3" stroke-dasharray="8 6"/><path d="M30 34C120 38 170 66 240 86S340 104 385 108" fill="none" stroke="#1b998b" stroke-width="6" stroke-linecap="round"/><text x="158" y="140" font-size="15" font-weight="700" fill="#b01c30">lo que se creía</text><text x="222" y="68" font-size="15" font-weight="700" fill="#11695f">lo que defiende Marcus</text><text x="30" y="174" font-size="14" fill="#5b4a3b">infancia</text><text x="388" y="174" text-anchor="end" font-size="14" fill="#5b4a3b">edad adulta</text></svg>`;
+function vjMeasure(v,last){const [a,b]=v.pair.split(' '),m=v.m;return `<h3>${last?'Vuelve a medir':'Tu punto de partida'}</h3><p>Pon ${esc(a)}, rasguea una vez, cambia a ${esc(b)}, rasguea, y vuelve. Cuenta los cambios limpios en 1 minuto.</p>
+ <div class="row" role="group" aria-label="Pareja de acordes">${['Am E','Em C','G D','Am Dm'].map(p=>`<button type="button" class="ghost tg" data-pair="${p}" aria-pressed="${p===v.pair}">${p.replace(' ',' ↔ ')}</button>`).join('')}</div>
+ <div class="dgs">${dgCard(a)}${dgCard(b)}</div>
+ <div class="row"><span class="vjbig" id="vjsec">60</span><button type="button" class="go" id="vjgo60">Empezar 1 minuto</button></div>
+ <div class="row" style="margin-top:12px"><label for="vjnum">Cambios limpios</label><input id="vjnum" type="number" inputmode="numeric" min="0" max="200" style="width:96px"><button type="button" class="ok" id="vjsave">Guardar</button></div>
+ <p class="vjmsg" id="vjmsg" role="status">${vjMsg(v)}</p>`}
+function vjMsg(v){const m=v.m.filter(x=>x.p===v.pair);if(!m.length)return 'Un número bajo es perfecto: es tu cero, y desde ahí se cuenta.';const a=m[0],b=m[m.length-1];return m.length===1?`Punto de partida: ${a.v} cambios (${a.d}). Vuelve a medir en el capítulo 7.`:`Empezaste en ${a.v} y la última vez hiciste ${b.v}: ${b.v>a.v?'+'+(b.v-a.v)+' cambios por minuto.':b.v===a.v?'igual que al principio. Prueba más despacio y más limpio.':'hoy menos. Un día suelto no dice nada; mira varias semanas.'}`}
+const VJX=[
+ v=>vjMeasure(v),
+ v=>{const b=VJR.map((_,i)=>Math.round(v.goal*(.55+i*.15)));return `<h3>Tu canción en cuatro escalones</h3><p>Elige la velocidad a la que quieres llegar. En cada escalón, toca el cambio limpio 3 veces seguidas antes de subir.</p>
+ <div class="row"><label for="vjgoal">Meta</label><input id="vjgoal" type="range" min="60" max="140" step="5" value="${v.goal}"><b><span id="vjgv">${v.goal}</span> BPM</b></div>
+ <div class="vjslots">${b.map((x,i)=>`<button type="button" class="ghost tg" data-rung="${i}" aria-pressed="${i===v.rung}">${x}</button>`).join('')}</div>
+ <div class="row"><button type="button" class="go" id="vjclk" data-b="${b[v.rung]}">Metrónomo a ${b[v.rung]}</button><button type="button" class="ghost" data-stop>Parar</button></div><p class="vjmsg">Escalón ${v.rung+1} de 4. ${v.rung===3?'Es tu meta. Si se rompe, baja uno: no pierdes nada.':'Cuando salga 3 veces, toca el siguiente número.'}</p>`},
+ v=>{const w=VJW[v.weak];return `<h3>Elige un solo punto débil</h3><p>El que más te frene esta semana. Cinco minutos al día, antes de la canción.</p><div class="row" role="group" aria-label="Punto débil">${VJW.map((x,i)=>`<button type="button" class="ghost tg" data-weak="${i}" aria-pressed="${i===v.weak}">${x[0]}</button>`).join('')}</div><p class="note" style="color:#20150e;margin-top:14px;font-size:18px">${w[1]}</p><button type="button" class="go" data-ex="${w[2]}">Practicar: ${esc(EX[w[2]].t)}</button>`},
+ v=>{const n=v.z.length,k=v.z.filter(Boolean).length;return `<h3>Tu termómetro: 10 intentos</h3><p>Elige un cambio o un trozo corto. Tócalo 10 veces y marca con sinceridad cómo salió.</p>
+ <div class="row"><span class="vjbig">${v.zb}</span><b>BPM</b><button type="button" class="ghost" data-zb="-5" aria-label="5 más lento">−</button><button type="button" class="ghost" data-zb="5" aria-label="5 más rápido">+</button><button type="button" class="ghost" id="vjclk" data-b="${v.zb}">Metrónomo</button><button type="button" class="ghost" data-stop>Parar</button></div>
+ <div class="vjten" role="img" aria-label="${k} de ${n} intentos bien">${Array.from({length:10},(_,i)=>`<i class="${i<n?(v.z[i]?'y':'n'):''}"></i>`).join('')}</div>
+ ${n<10?`<div class="row"><button type="button" class="ok" data-z="1">Salió</button><button type="button" class="go" data-z="0">Falló</button>${n?'<button type="button" class="ghost" data-z="u">Deshacer</button>':''}</div><p class="vjmsg" role="status">${n} de 10</p>`:
+ `<p class="vjmsg" role="status">${k} de 10. ${k>=9?'Demasiado fácil: sube 5 BPM.':k>=7?'Estás en la zona. Quédate en esta velocidad.':'Demasiado salto: baja 10 BPM y busca que salga limpio.'}</p><button type="button" class="go" data-zr="${k>=9?5:k>=7?0:-10}">${k>=9?'Subir y repetir':k>=7?'Otra ronda igual':'Bajar y repetir'}</button>`}`},
+ v=>`<h3>Aterriza con toda la forma</h3><ol class="steps" style="color:inherit"><li>Pon Mi mayor (E) y rasguea.</li><li>Levanta los tres dedos un centímetro sin deshacer la forma.</li><li>Bájala una cuerda y aterriza con los tres a la vez: La menor (Am).</li><li>Vuelve. Diez viajes, sin prisa.</li></ol><div class="dgs">${dgCard('E')}${dgCard('Am')}</div><button type="button" class="go" data-ex="bachata">Úsalo en la vuelta de bachata</button>`,
+ v=>`<h3>El metrónomo se calla</h3><p>Suenan 8 clics y luego hay 8 en silencio. Toca el botón en cada tiempo, también en el silencio.</p><button type="button" class="go vjtap" id="vjtap">Empezar</button><p class="vjmsg" id="vjmsg" role="status">${v.tap!=null?'Tu mejor marca: '+v.tap+' ms de desvío medio.':'Mide tu pulso interior.'}</p><p class="soft">Después, lo mismo con la guitarra: cuerdas apagadas, golpe fuerte en el 4.</p><button type="button" class="ghost" data-ex="bach_base">Bachata básica</button>`,
+ v=>`<h3>Tu canción de cuatro acordes</h3><p>Toca una casilla para cambiar el acorde. Todos encajan entre sí.</p><div class="vjslots">${v.song.map((c,i)=>`<button type="button" class="ghost" data-slot="${i}" aria-label="Acorde ${i+1}: ${c}">${c}</button>`).join('')}</div>
+ <div class="row">${['bachata','corrido'].map(s=>`<button type="button" class="ghost tg" data-st="${s}" aria-pressed="${s===v.st}">${STY[s].t}</button>`).join('')}<button type="button" class="go" id="vjplay">Escuchar</button><button type="button" class="ghost" data-stop>Parar</button></div>
+ <ul class="vjdays">${['Lunes: elige los cuatro acordes','Martes: el ritmo, con cuerdas apagadas','Miércoles: los cambios, en la zona del 80 %','Jueves: tararea o escribe una frase encima','Viernes: tócala para alguien, aunque sea una persona'].map((t,i)=>`<li><button type="button" class="ghost" data-day="${i}" aria-pressed="${!!v.days[i]}">${v.days[i]?'✓ ':''}${t}</button></li>`).join('')}</ul>
+ <button type="button" class="ok" id="vjadd">Guardar en Canciones</button><p class="vjmsg" id="vjadm" role="status"></p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">${vjMeasure(v,1)}`];
+const VJP=[()=>vjWin()+'<p>Dibujo de la idea, sin datos medidos.</p>',v=>`<div id="vjowl">${vjOwl(23)}</div><div class="row" role="group" aria-label="Desvío de las gafas">${[0,...VJR].map(d=>`<button type="button" class="ghost" data-owl="${d}" aria-pressed="${d===23}">${d}°</button>`).join('')}</div><p id="vjowt">De golpe, el búho adulto no se adapta.</p>`,null,null,v=>`<div id="vjshw">${vjShape(0)}</div><div class="row"><button type="button" class="ghost" id="vjmv">Bajar una cuerda</button><b id="vjsn">Mi mayor (E)</b></div>`,null,null];
+/* Huberman: qué propone y qué respaldo tiene. e: 0 con estudios, 1 discutido, 2 solo su recomendación */
+const VJE=[['Con estudios detrás','#1b998b'],['En discusión','#b7791f'],['Consejo suyo','#5b5cdb']];
+const VJH=[
+ {e:2,t:'Clava la vista antes de empezar',s:'Mira un punto fijo entre 30 y 60 segundos y luego toca. Para él, la atención es la puerta de entrada: sin ella no hay cambio.',k:'No he encontrado una prueba hecha con guitarra. Cuesta medio minuto, así que compruébalo tú.'},
+ {e:2,t:'Pequeño no es ultralento',s:'Deja la cámara superlenta para cuando ya aciertes 1 de cada 4 veces. Antes casi no fallas, y sin fallos hay poco que corregir.',k:'No choca con el búho: parte el trozo, pero tócalo a una velocidad en la que se escape algún error.'},
+ {e:2,t:'Una sola cosa en la cabeza',s:'Al principio deja que el error te diga dónde mirar. Cuando ya salga, elige un único detalle por sesión y no lo cambies.',k:'Encaja con el punto débil que elijas aquí.'},
+ {e:1,t:'Falla un 15 %',s:'Propone una dificultad en la que falles más o menos 1 de cada 7 veces.',k:'El número sale de un modelo matemático, no de guitarristas. Se parece al 80 % de este capítulo: usa los dos como orientación.'},
+ {e:0,t:'Ensaya con la mente',s:'Imaginar el movimiento ayuda, pero menos que hacerlo.',k:'En el estudio que él cita (2004, sobre fuerza) mejoró quien solo imaginaba, y mejoró más quien entrenaba de verdad. Cierra los ojos, imagina la forma bajando una cuerda y después hazlo.'},
+ {e:2,t:'El metrónomo, un poco por delante',s:'Cuando ya tengas algo de nivel, ponlo un poco más rápido de lo cómodo para sacar más repeticiones.',k:'Solo si el cambio ya te sale. Si no, vuelve a los escalones.'},
+ {e:0,t:'La canción se termina durmiendo',s:'Después de practicar, descansa sin hacer nada unos minutos. Y duerme bien esa noche.',k:'En un estudio con 40 estudiantes que tecleaban una secuencia, mejoró un 22 % el grupo que durmió y un 12 % el que siguió despierto. Era pequeño y unos entrenaban de noche y otros por la mañana.'}];
+const vjHub=h=>`<aside class="vjhub"><span class="tag" style="background:${VJE[h.e][1]}">${VJE[h.e][0]}</span><h3>Huberman: ${esc(h.t)}</h3><p>${esc(h.s)}</p><p class="soft" style="margin:0">${esc(h.k)}</p></aside>`;
+const vjSes=v=>{const l=v.ses[v.ses.length-1],m=v.m[v.m.length-1],due=l&&l.d<TODAY&&!(m&&m.d===TODAY);return `<section class="card vjses" aria-labelledby="vjst"><h2 id="vjst">Sesión guiada</h2><p>El orden que propone Andrew Huberman, con tu punto débil: <b>${esc(VJW[v.weak][0].toLowerCase())}</b>.</p>
+ <ol class="vjst"><li><b>30 s</b>Mira el punto</li><li><b>${v.min} min</b>Toca, con pausas de 10 s</li><li><b>1 min</b>Quietud, ojos cerrados</li><li><b>Esta noche</b>Duerme</li></ol>
+ <div class="row" role="group" aria-label="Minutos de práctica">${[5,10,20].map(n=>`<button type="button" class="ghost tg" data-min="${n}" aria-pressed="${n===v.min}">${n} min</button>`).join('')}<button type="button" class="go" id="vjsgo">Empezar sesión</button></div>
+ ${due?'<p class="vjmsg">Ya has dormido desde la última sesión. <button type="button" class="ok" data-c="0">Mide tus cambios antes de calentar</button></p>':v.ses.length?`<p class="vjmsg">Sesiones completas: ${v.ses.length}. Vuelve a medir tus cambios mañana, antes de calentar.</p>`:''}
+ <p class="soft" style="margin:12px 0 0"><b>Las pausas de 10 segundos, en discusión.</b> Un estudio de 2019 vio que se mejora justo en los descansos. Otro posterior, con más gente, vio que esa ventaja desaparece a los pocos segundos de terminar. Úsalas para soltar la mano; no enseñan solas.</p></section>`};
+let VS=null;
+function vjSesStop(){if(VS){clearInterval(VS.tm);try{VS.wl?.release()}catch(e){}VS=null}}
+function openSesion(){
+ stopAll();ac();const v=VJ(),ov=$('#ov'),me={i:0};VS=me;ov.hidden=false;document.body.style.overflow='hidden';
+ navigator.wakeLock?.request?.('screen').then(w=>{if(VS===me)me.wl=w;else w.release()}).catch(()=>{});
+ const Q=[['mira',30]];let left=v.min*60;while(left>170){const g=90+Math.floor(Math.random()*61);Q.push(['toca',g],['pausa',10]);left-=g}Q.push(['toca',left],['quieto',60]);
+ const T={mira:['Mira el punto','Respira con calma y no apartes la vista. Puedes parpadear.'],toca:['Toca',VJW[v.weak][1]],pausa:['Para','Suelta la mano. No hagas nada.'],quieto:['Quietud','Guitarra a un lado y ojos cerrados. Un sonido te avisa.']};
+ const bell=n=>{if(AC)[64,71,76].slice(0,n).forEach((m,k)=>pluck(m,AC.currentTime+.03+k*.16,.4))};
+ ov.innerHTML=`<div class="ovin"><div class="row ovtop"><button type="button" class="ghost ox" aria-label="Cerrar sesión">✕</button><div class="prog"><i id="vsp"></i></div></div><div class="vsb" id="vsb"><i class="vsd" id="vsd"></i><h1 id="vsh" role="status"></h1><div class="vjbig" id="vst"></div><p id="vsx"></p><div class="row" style="justify-content:center"><button type="button" class="ghost" id="vspa">Pausar</button><button type="button" class="ghost" id="vsn">Saltar</button></div></div></div>`;
+ const close=()=>{vjSesStop();ov.hidden=true;ov.innerHTML='';ov.onkeydown=null;document.body.style.overflow='';route()};
+ ov.querySelector('.ox').onclick=close;ov.onkeydown=e=>{if(e.key==='Escape')close()};ov.querySelector('.ox').focus();
+ const tot=Q.reduce((a,x)=>a+x[1],0);let end,rest=null;
+ const go=()=>{const q=Q[me.i];if(!q){vjSesStop();v.ses.push({d:dkey(new Date()),m:v.min});addXP(15);$('#vsb').dataset.f='fin';$('#vsp').style.width='100%';$('#vsb').innerHTML='<h1>Sesión completa</h1><p>+15 XP. Lo que falta lo hace la noche. Mañana, antes de calentar, vuelve a medir tus cambios.</p><button type="button" class="go" id="vsf">Volver al viaje</button>';$('#vsf').onclick=close;$('#vsf').focus();bell(3);return}
+  end=Date.now()+q[1]*1000;$('#vsb').dataset.f=q[0];$('#vsh').textContent=T[q[0]][0];$('#vsx').textContent=T[q[0]][1];if(me.i)bell(q[0]==='toca'?2:1);tick()};
+ const tick=()=>{if(VS!==me||rest!==null)return;const s=Math.ceil((end-Date.now())/1000);if(s<=0){me.i++;go();return}$('#vst').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#vsp').style.width=(Q.slice(0,me.i+1).reduce((a,x)=>a+x[1],0)-s)/tot*100+'%'};
+ $('#vsn').onclick=()=>{rest=null;$('#vspa').textContent='Pausar';me.i++;go()};
+ $('#vspa').onclick=e=>{if(rest===null){rest=end-Date.now();e.target.textContent='Seguir'}else{end=Date.now()+rest;rest=null;e.target.textContent='Pausar';tick()}};
+ me.tm=setInterval(tick,200);go();
+}
+function renderViaje(){
+ const v=VJ(),i=v.c,c=VJC[i],n=VJC.length,dn=Object.keys(v.d).length,notes=VJC.map((x,k)=>[x,v.n[k],k]).filter(x=>x[1]&&x[1].trim());
+ $('#v-viaje').innerHTML=`<div class="vjtop"><h1>De cero</h1><p>El traste 0 es la cuerda al aire: ahí empieza toda nota. Un científico sin ritmo aprendió guitarra casi a los 40 y contó cómo cambia la mente por el camino. Siete ideas que salen de su historia, cada una con un experimento para tu guitarra. Un capítulo cada dos o tres días va bien.</p>
+ <div class="vjneck" role="group" aria-label="Capítulos">${VJC.map((x,k)=>`<button type="button" class="vjf${v.d[k]?' ok1':''}" data-c="${k}" aria-pressed="${k===i}" aria-label="Capítulo ${k+1}: ${esc(x.t)}${v.d[k]?', hecho':''}"><i>${v.d[k]&&k!==i?'✓':k+1}</i></button>`).join('')}</div><p style="margin:10px 0 0">${dn} de ${n} capítulos hechos</p></div>
+ <article class="vjch"><h2 id="vjt">${i+1}. ${esc(c.t)}</h2>
+ <div class="vjthink"><p class="old"><b>Antes pensaba</b>${esc(c.old)}</p><p class="new"><b>Ahora pruebo a pensar</b>${esc(c.nw)}</p></div>
+ <div class="vjgrid"><div>${c.p.map(t=>`<p>${esc(t)}</p>`).join('')}${VJP[i]?`<div class="vjpic">${VJP[i](v)}</div>`:''}${vjHub(VJH[i])}
+ <label for="vjnote" style="display:block;margin-top:18px">${esc(c.q)}</label><textarea id="vjnote" placeholder="Escríbelo para ti. Se guarda solo.">${esc(v.n[i]||'')}</textarea></div>
+ <section class="card" aria-label="Experimento">${VJX[i](v)}</section></div>
+ <div class="row" style="justify-content:space-between">${i?'<button type="button" class="ghost" id="vjprev">Capítulo anterior</button>':'<span></span>'}<button type="button" class="go" id="vjdone">${v.d[i]?(i<n-1?'Siguiente capítulo':'Volver al primero'):'He probado el experimento (+20 XP)'}</button></div></article>${vjSes(v)}
+ ${notes.length?`<section style="margin-top:28px"><h2>Tu cuaderno</h2><div class="grid">${notes.map(([x,t,k])=>`<div class="card"><b>${k+1}. ${esc(x.q)}</b><p style="margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(t)}</p></div>`).join('')}</div></section>`:''}
+ <details class="card" style="margin-top:22px"><summary>De dónde sale</summary><p style="margin-top:8px">Inspirado en <i>Guitar Zero</i>, de Gary Marcus (2012). Está contado con palabras propias a partir de entrevistas y reseñas; los experimentos con guitarra son de Traste. Si te engancha, lee el libro.</p><p>Las notas de Andrew Huberman resumen su pódcast y su boletín; la etiqueta de cada una dice cuánto respaldo he encontrado.</p><p><a href="https://www.npr.org/transcripts/145461770">Entrevista en NPR</a> · <a href="https://healthland.time.com/?p=59279">Entrevista en TIME</a> · <a href="https://www.themarginalian.org/2012/02/15/guitar-zero-gary-marcus/">Reseña en The Marginalian</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/12239566/">Estudio de los búhos (2002)</a> · <a href="https://www.hubermanlab.com/episode/how-to-learn-skills-faster">Huberman: aprender habilidades</a> · <a href="https://hubermanlab.com/newsletter/teach-and-learn-better-with-a-neuroplasticity-super-protocol">Huberman: su protocolo</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6482074">Pausas: a favor (2019)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12595466/">Pausas: en contra</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6831579">Regla del 85 % (2019)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4966959">Dormir y teclear (2016)</a></p></details>`;
+ bindViaje(v,i);
+}
+function bindViaje(v,i){
+ const R=$('#v-viaje'),on=(q,f)=>R.querySelectorAll(q).forEach(b=>b.onclick=()=>f(b.dataset,b)),re=()=>{save();const y=scrollY;stopAll();renderViaje();scrollTo(0,y)};
+ const goC=k=>{v.c=k;save();stopAll();renderViaje();$('#vjt').scrollIntoView({block:'start',behavior:reduced?'auto':'smooth'})};
+ on('[data-c]',d=>goC(+d.c));if(i)$('#vjprev').onclick=()=>goC(i-1);
+ $('#vjdone').onclick=()=>{if(v.d[i])return goC((i+1)%VJC.length);v.d[i]=TODAY;addXP(20);re()};
+ $('#vjnote').oninput=e=>{v.n[i]=e.target.value;save()};
+ on('[data-ex]',d=>{curEx=d.ex;save();location.hash='tocar'});on('[data-stop]',()=>stopAll());
+ const ck=$('#vjclk');if(ck)ck.onclick=()=>vjClick(+ck.dataset.b);
+ /* 1 y 7: cambios en un minuto */
+ on('[data-pair]',d=>{v.pair=d.pair;re()});
+ const g=$('#vjgo60');if(g)g.onclick=()=>{stopAll();ac();const end=Date.now()+6e4;g.textContent='Empezar de nuevo';VK=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=$('#vjsec');if(el)el.textContent=s;if(!s){vjStop();if(AC){click(AC.currentTime+.02,1);click(AC.currentTime+.25,1)}$('#vjnum')?.focus()}},200)};
+ const sv=$('#vjsave');if(sv)sv.onclick=()=>{const x=$('#vjnum').value,k=Math.round(+x);if(x===''||!(k>=0&&k<=200)){$('#vjmsg').textContent='Escribe cuántos cambios contaste, de 0 a 200.';return}v.m.push({p:v.pair,v:k,d:dkey(new Date())});re()};
+ /* 2: escalones y búho */
+ const gl=$('#vjgoal');if(gl){gl.oninput=()=>{$('#vjgv').textContent=gl.value};gl.onchange=()=>{v.goal=+gl.value;re()}}
+ on('[data-rung]',d=>{v.rung=+d.rung;re()});
+ on('[data-owl]',(d,b)=>{const k=+d.owl;$('#vjowl').innerHTML=vjOwl(k);R.querySelectorAll('[data-owl]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#vjowt').textContent=k===0?'Sin gafas, lo que oye y lo que ve coinciden.':k===23?'De golpe, el búho adulto no se adapta. Paso a paso, puede llegar hasta aquí.':'Un escalón: el desvío es pequeño y el cerebro adulto lo corrige.'});
+ on('[data-min]',d=>{v.min=+d.min;re()});$('#vjsgo').onclick=openSesion;
+ /* 3 y 4 */
+ on('[data-weak]',d=>{v.weak=+d.weak;re()});
+ on('[data-zb]',d=>{v.zb=Math.max(40,Math.min(200,v.zb+ +d.zb));v.z=[];re()});
+ on('[data-z]',d=>{if(d.z==='u')v.z.pop();else v.z.push(+d.z);save();const y=scrollY,c=VT;VT=null;renderViaje();VT=c;scrollTo(0,y)});
+ on('[data-zr]',d=>{v.zb=Math.max(40,Math.min(200,v.zb+ +d.zr));v.z=[];re()});
+ /* 5: la forma que se mueve */
+ const mv=$('#vjmv');if(mv){let am=0;mv.onclick=()=>{am^=1;$('#vjsh').style.transform=`translateY(${am?26:0}px)`;mv.textContent=am?'Subir una cuerda':'Bajar una cuerda';$('#vjsn').textContent=am?'La menor (Am)':'Mi mayor (E)';ac();if(AC)strum(am?'Am':'E',AC.currentTime+.05,.3)}}
+ /* 6: pulso en silencio. Los toques con clic (del 3 al 8) miden el retraso del aparato y de la persona; el silencio se compara con eso */
+ const tp=$('#vjtap');if(tp)tp.onpointerdown=e=>{e.preventDefault();if(VT&&VT.tap){VT.tap.push(AC.currentTime);return}tapStart(v,tp)};
+ if(tp)tp.onkeydown=e=>{if(e.repeat||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();if(VT&&VT.tap)VT.tap.push(AC.currentTime);else tapStart(v,tp)};
+ /* 7: canción propia */
+ const POOL=['Am','C','Dm','E','F','G'];
+ on('[data-slot]',d=>{const k=+d.slot;v.song[k]=POOL[(POOL.indexOf(v.song[k])+1)%POOL.length];re();ac();if(AC)strum(v.song[k],AC.currentTime+.05,.3)});
+ on('[data-st]',d=>{v.st=d.st;re()});on('[data-day]',d=>{v.days[d.day]=!v.days[d.day];re()});
+ const pl=$('#vjplay');if(pl)pl.onclick=()=>{stopAll();ac();if(!AC)return;const me={list:[]},spb=60/STY[v.st].bpm,t0=AC.currentTime+.12;VT=me;for(let k=0;k<8;k++)playBar(v.song[k%4],t0+k*4*spb,spb,v.st,me.list);me.tm=setInterval(()=>{const k=Math.floor((AC.currentTime-t0)/(4*spb));R.querySelectorAll('[data-slot]').forEach((b,x)=>b.classList.toggle('now',k<8&&x===k%4));if(k>=8)vjStop()},60)};
+ const ad=$('#vjadd');if(ad)ad.onclick=()=>{const s={id:'viaje-mia',t:'Mi canción de cinco días',a:'Mía',k:v.song[0],capo:0,bpm:STY[v.st].bpm,style:v.st,note:'La canción de tu viaje.',parts:[['Vuelta',v.song.concat(v.song).join(' ')]]},k=S.my.findIndex(x=>x.id===s.id);if(k<0)S.my.push(s);else S.my[k]=s;delete S.pref[s.id];save();$('#vjadm').innerHTML='Guardada. <a href="#canciones">Ábrela en Canciones</a>'};
+}
+function tapStart(v,tp){
+ stopAll();ac();if(!AC)return;const spb=60/90,t0=AC.currentTime+.6,me={list:[],tap:[]};VT=me;tp.textContent='Toca en cada clic';$('#vjmsg').textContent='';
+ for(let k=0;k<8;k++)click(t0+k*spb,k%4===0,me.list);
+ me.tm=setInterval(()=>{const b=(AC.currentTime-t0)/spb;if(b>7.5&&b<15.6)tp.textContent='Silencio: sigue tú';if(b<15.7)return;
+  const near=k=>{const e=me.tap.map(x=>x-(t0+k*spb)).filter(x=>Math.abs(x)<spb/2);return e.length?e.reduce((a,x)=>Math.abs(x)<Math.abs(a)?x:a):null},R=(a,b)=>Array.from({length:b-a},(_,j)=>near(a+j)).filter(x=>x!==null),h=R(2,8).sort((a,b)=>a-b),q=R(8,16);
+  vjStop();tp.textContent='Otra vez';const m=$('#vjmsg');if(!m)return;
+  if(h.length<4||q.length<6){m.textContent='Faltan toques para medir. Toca una vez en cada tiempo, los 16.';return}
+  const o=h[Math.floor(h.length/2)],d=q.map(x=>(x-o)*1000),avg=Math.round(d.reduce((a,x)=>a+Math.abs(x),0)/d.length),bias=d.reduce((a,x)=>a+x,0)/d.length;
+  v.tap=v.tap==null?avg:Math.min(v.tap,avg);save();m.textContent=`${avg} ms de desvío medio en el silencio. ${bias<-25?'Tiendes a correr: respira y espera el golpe.':bias>25?'Tiendes a quedarte atrás: subdivide, “1 y 2 y”.':'Muy centrado.'} Mejor marca: ${v.tap} ms.`},40);
+}
+
 /* ============ navegación ============ */
-const VIEWS=['hoy','aprender','tocar','canciones','mastil','herramientas','profe'];
+const VIEWS=['hoy','aprender','viaje','tocar','canciones','mastil','herramientas','profe'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';
  stopAll();closeSheet();
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- ({hoy:renderHoy,aprender:renderLearn,tocar:renderTocar,canciones:renderSongs,mastil:renderMastil,herramientas:renderTools,profe:renderProfe})[v]();
+ ({hoy:renderHoy,aprender:renderLearn,viaje:renderViaje,tocar:renderTocar,canciones:renderSongs,mastil:renderMastil,herramientas:renderTools,profe:renderProfe})[v]();
  renderTop();snap();
 }
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
@@ -2244,7 +2449,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-close]'))closeSheet();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
-const APPV=27;let UPDS=false;
+const APPV=28;let UPDS=false;
 async function checkUpdate(){if(UPDS||location.protocol!=='https:'||/claude/.test(location.hostname))return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v>APPV)showUpd()}catch(e){}}
 function showUpd(){UPDS=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<b>Hay una versión nueva de Traste</b><button type="button" class="go">Actualizar ahora</button>';
  d.querySelector('button').onclick=async()=>{try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=navigator.serviceWorker&&await navigator.serviceWorker.getRegistrations();if(rs)await Promise.all(rs.map(x=>x.unregister()))}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};document.body.appendChild(d)}
